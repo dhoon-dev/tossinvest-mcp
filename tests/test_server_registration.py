@@ -139,6 +139,25 @@ async def test_mcp_tool_descriptions_expose_rate_limit_groups() -> None:
         "get_stock": "STOCK",
         "get_stocks": "STOCK",
         "get_stock_warnings": "STOCK",
+        "list_stocks": "STOCK_ALL",
+        "get_stock_investor_trading": "STOCK_TRADING_TREND",
+        "get_stock_program_trades": "STOCK_TRADING_TREND",
+        "get_stock_short_selling": "STOCK_TRADING_TREND",
+        "get_stock_credit_trades": "STOCK_TRADING_TREND",
+        "get_stock_securities_lending": "STOCK_TRADING_TREND",
+        "get_rankings": "RANKING",
+        "get_investor_trading_rankings": "RANKING",
+        "get_market_indicator_prices": "MARKET_INDICATOR",
+        "get_market_indicator_candles": "MARKET_INDICATOR_CHART",
+        "get_market_indicator_investor_trading": "MARKET_INDICATOR",
+        "list_sectors": "SECTOR",
+        "get_sector_rankings": "SECTOR_RANKING",
+        "get_sector": "SECTOR",
+        "get_sector_stocks": "SECTOR",
+        "get_sector_etfs": "SECTOR",
+        "get_transactions": "TRANSACTION",
+        "list_conditional_orders": "CONDITIONAL_ORDER_HISTORY",
+        "get_conditional_order": "CONDITIONAL_ORDER_HISTORY",
         "get_orderbook": "MARKET_DATA",
         "get_price": "MARKET_DATA",
         "get_prices": "MARKET_DATA",
@@ -180,11 +199,24 @@ async def test_live_order_tools_require_explicit_opt_in() -> None:
         )
     )
 
-    default_tool_names = {tool.name for tool in await default_server.list_tools()}
+    default_tools = {tool.name: tool for tool in await default_server.list_tools()}
     live_tools = {tool.name: tool for tool in await live_server.list_tools()}
+    assert len(default_tools) == 43
+    assert len(live_tools) == 46
+    assert live_tools.keys() - default_tools.keys() == {
+        "create_order",
+        "modify_order",
+        "cancel_order",
+    }
+    for tool in default_tools.values():
+        assert tool.annotations is not None
+        assert tool.annotations.readOnlyHint is True
+    assert {
+        "create_conditional_order",
+        "modify_conditional_order",
+        "cancel_conditional_order",
+    }.isdisjoint(live_tools)
 
-    assert {"create_order", "modify_order", "cancel_order"}.isdisjoint(default_tool_names)
-    assert {"create_order", "modify_order", "cancel_order"} <= live_tools.keys()
     assert live_tools["create_order"].annotations is not None
     assert live_tools["create_order"].annotations.readOnlyHint is False
     assert live_tools["create_order"].annotations.destructiveHint is True
@@ -242,7 +274,7 @@ async def test_live_order_tool_schemas_expose_sdk_enums() -> None:
     create_order_schema = tools["create_order"].inputSchema
     assert _property_enum(create_order_schema, "side") == ["BUY", "SELL"]
     assert _property_enum(create_order_schema, "order_type") == ["LIMIT", "MARKET"]
-    assert _property_enum(create_order_schema, "time_in_force") == ["DAY", "CLS"]
+    assert _property_enum(create_order_schema, "time_in_force") == ["DAY", "CLS", "OPG"]
     assert "account_seq" in create_order_schema["properties"]
 
 

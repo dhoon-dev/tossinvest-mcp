@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from mcp.server.auth.middleware.auth_context import get_access_token
 from mcp.types import ToolAnnotations
@@ -11,10 +11,20 @@ from pydantic import Field
 from tossinvest import (
     CandleInterval,
     CurrencyCode,
+    InvestorTradingInterval,
+    MarketCountry,
     OrderListStatus,
     OrderSide,
     OrderTimeInForce,
     OrderType,
+    RankingDuration,
+    RankingType,
+    SectorRankingDuration,
+    SectorRankingType,
+    SecurityType,
+    StockMarket,
+    StockStatus,
+    TransactionType,
 )
 from tossinvest_extensions import CommentSortType, ReplySortType
 
@@ -38,13 +48,14 @@ ACCOUNT_NO_DESCRIPTION = (
 )
 READ_ONLY_SERVER_INSTRUCTIONS = (
     "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect "
-    "stocks, retrieve market data and market information, read stock community comments, and "
-    "view account-scoped information."
+    "stocks, sectors, rankings and market indicators, retrieve market data and information, "
+    "read stock community comments, and view account data, transactions and conditional orders."
 )
 LIVE_ORDER_SERVER_INSTRUCTIONS = (
     "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect "
-    "stocks, retrieve market data and market information, read stock community comments, view "
-    "account-scoped information, and place, modify, or cancel live orders."
+    "stocks, sectors, rankings and market indicators, retrieve market data and information, "
+    "read stock community comments, view account data, transactions and conditional orders, "
+    "and place, modify, or cancel live orders. Conditional orders are read-only."
 )
 READ_ONLY_TOOL_ANNOTATIONS = ToolAnnotations(readOnlyHint=True)
 LIVE_ORDER_TOOL_ANNOTATIONS = ToolAnnotations(
@@ -95,6 +106,11 @@ def create_server(
     _register_openapi_tools(server, tools)
     _register_account_tools(server, tools)
     _register_stock_tools(server, tools)
+    _register_stock_research_tools(server, tools)
+    _register_rankings_tools(server, tools)
+    _register_market_indicators_tools(server, tools)
+    _register_sectors_tools(server, tools)
+    _register_account_history_tools(server, tools)
     _register_community_tools(server, tools)
     _register_market_data_tools(server, tools)
     _register_market_info_tools(server, tools)
@@ -186,6 +202,313 @@ def _register_stock_tools(server: FastMCP, tools: TossInvestMCPTools) -> None:
         Rate limit group: STOCK. On 429, respect Retry-After or X-RateLimit-Reset.
         """
         return tools.get_stock_warnings(symbol)
+
+
+def _register_stock_research_tools(server: FastMCP, tools: TossInvestMCPTools) -> None:
+    """Register stock listings and trading trends."""
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def list_stocks(
+        market: StockMarket,
+        *,
+        status: StockStatus | None = None,
+        security_type: SecurityType | None = None,
+        common_share: bool | None = None,
+        query: str | None = None,
+        limit: int = Field(default=50, ge=1, le=100),
+        offset: int = Field(default=0, ge=0),
+    ) -> dict[str, object]:
+        """List stocks on one exchange, defaulting to active listings.
+
+        Filter by a case-insensitive name or symbol substring with query. Each call fetches the
+        full exchange result and slices it locally in symbol order. Use nextOffset as offset.
+        Listings can change between calls.
+        Rate limit group: STOCK_ALL. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.list_stocks(
+            market=market,
+            status=status,
+            security_type=security_type,
+            common_share=common_share,
+            query=query,
+            limit=limit,
+            offset=offset,
+        )
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_stock_investor_trading(
+        symbol: str, count: int | None = Field(default=None, ge=1, le=100), until: str | None = None
+    ) -> dict[str, object]:
+        """Return daily investor volumes in shares for a Korean stock.
+
+        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.
+        Rate limit group: STOCK_TRADING_TREND. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_stock_investor_trading(symbol=symbol, count=count, until=until)
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_stock_program_trades(
+        symbol: str, count: int | None = Field(default=None, ge=1, le=100), until: str | None = None
+    ) -> dict[str, object]:
+        """Return daily KRX program trading volumes for a Korean stock.
+
+        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.
+        Rate limit group: STOCK_TRADING_TREND. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_stock_program_trades(symbol=symbol, count=count, until=until)
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_stock_short_selling(
+        symbol: str, count: int | None = Field(default=None, ge=1, le=100), until: str | None = None
+    ) -> dict[str, object]:
+        """Return daily short sale volumes, amounts and ratios for a Korean stock.
+
+        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.
+        Rate limit group: STOCK_TRADING_TREND. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_stock_short_selling(symbol=symbol, count=count, until=until)
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_stock_credit_trades(
+        symbol: str, count: int | None = Field(default=None, ge=1, le=100), until: str | None = None
+    ) -> dict[str, object]:
+        """Return daily margin and stock loan activity for a Korean stock.
+
+        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.
+        Rate limit group: STOCK_TRADING_TREND. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_stock_credit_trades(symbol=symbol, count=count, until=until)
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_stock_securities_lending(
+        symbol: str, count: int | None = Field(default=None, ge=1, le=100), until: str | None = None
+    ) -> dict[str, object]:
+        """Return daily securities lending activity and balances for a Korean stock.
+
+        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.
+        Rate limit group: STOCK_TRADING_TREND. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_stock_securities_lending(symbol=symbol, count=count, until=until)
+
+
+def _register_rankings_tools(server: FastMCP, tools: TossInvestMCPTools) -> None:
+    """Register stock and investor rankings."""
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_rankings(
+        ranking_type: RankingType,
+        market_country: MarketCountry,
+        duration: RankingDuration,
+        *,
+        exclude_investment_caution: bool | None = None,
+        count: int | None = Field(default=None, ge=1, le=100),
+    ) -> dict[str, object]:
+        """Rank KR or US stocks by trading activity or price change.
+
+        TOP_GAINERS and TOP_LOSERS require a duration other than realtime.
+        Rate limit group: RANKING. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_rankings(
+            ranking_type=ranking_type,
+            market_country=market_country,
+            duration=duration,
+            exclude_investment_caution=exclude_investment_caution,
+            count=count,
+        )
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_investor_trading_rankings(
+        count: int = Field(default=10, ge=1, le=100),
+    ) -> dict[str, object]:
+        """Return Korean net buy and net sell rankings by investor group.
+
+        Count applies separately to each of six lists. Check rankedAt for each group.
+        Rate limit group: RANKING. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_investor_trading_rankings(count=count)
+
+
+def _register_market_indicators_tools(server: FastMCP, tools: TossInvestMCPTools) -> None:
+    """Register market indicator tools."""
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_market_indicator_prices(
+        symbols: list[str] = Field(min_length=1, max_length=200),
+    ) -> list[dict[str, object]]:
+        """Return Korean index levels and government bond yields.
+
+        Use KOSPI, KOSDAQ or KR_BOND_ followed by 2Y, 3Y, 5Y, 10Y, 20Y or 30Y.
+        Rate limit group: MARKET_INDICATOR. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_market_indicator_prices(symbols=symbols)
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_market_indicator_candles(
+        symbol: str,
+        interval: CandleInterval,
+        count: int | None = Field(default=None, ge=1, le=200),
+        before: str | None = None,
+    ) -> dict[str, object]:
+        """Return candles for a Korean index or government bond yield.
+
+        Only KOSPI and KOSDAQ support 1m. Use 1d for bonds.
+        Pass nextBefore unchanged as the inclusive before timestamp.
+        Rate limit group: MARKET_INDICATOR_CHART. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_market_indicator_candles(
+            symbol=symbol, interval=interval, count=count, before=before
+        )
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_market_indicator_investor_trading(
+        symbol: Literal["KOSPI", "KOSDAQ"],
+        interval: InvestorTradingInterval,
+        count: int | None = Field(default=None, ge=1, le=100),
+        until: str | None = None,
+    ) -> dict[str, object]:
+        """Return investor trading amounts in KRW for KOSPI or KOSDAQ.
+
+        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.
+        Rate limit group: MARKET_INDICATOR. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_market_indicator_investor_trading(
+            symbol=symbol, interval=interval, count=count, until=until
+        )
+
+
+def _register_sectors_tools(server: FastMCP, tools: TossInvestMCPTools) -> None:
+    """Register sector tools."""
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def list_sectors(
+        query: str | None = None,
+        depth: Literal[0, 1, 2] | None = None,
+        parent_sector_id: str | None = None,
+        limit: int = Field(default=50, ge=1, le=100),
+        offset: int = Field(default=0, ge=0),
+    ) -> dict[str, object]:
+        """Find sectors by name and hierarchy and return a page of matching items.
+
+        Match query anywhere in the name, ignoring case. Use depth 0 for top-level sectors,
+        1 for intermediate sectors or 2 for leaf sectors. Set parent_sector_id to a sectorId
+        for direct children only. All filters apply together before paging. Pass nextOffset
+        as offset with the same filters. Each call fetches a fresh directory.
+        Rate limit group: SECTOR. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.list_sectors(
+            query=query,
+            depth=depth,
+            parent_sector_id=parent_sector_id,
+            limit=limit,
+            offset=offset,
+        )
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_sector_rankings(
+        ranking_type: SectorRankingType,
+        market_country: MarketCountry,
+        duration: SectorRankingDuration,
+    ) -> dict[str, object]:
+        """Rank KR or US sectors by gains or trading amount.
+
+        Rate limit group: SECTOR_RANKING. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_sector_rankings(
+            ranking_type=ranking_type, market_country=market_country, duration=duration
+        )
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_sector(sector_id: str, market_country: MarketCountry) -> dict[str, object]:
+        """Return sector details and performance for one market.
+
+        Rate limit group: SECTOR. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_sector(sector_id=sector_id, market_country=market_country)
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_sector_stocks(
+        sector_id: str,
+        market_country: MarketCountry,
+        limit: int = Field(default=50, ge=1, le=100),
+        offset: int = Field(default=0, ge=0),
+    ) -> dict[str, object]:
+        """List sector stocks including subsectors by descending market capitalization.
+
+        Each call fetches the full list and slices it locally. Use nextOffset as offset.
+        Changes between calls can cause duplicate or missing stocks.
+        Rate limit group: SECTOR. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_sector_stocks(
+            sector_id=sector_id, market_country=market_country, limit=limit, offset=offset
+        )
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_sector_etfs(sector_id: str, market_country: MarketCountry) -> dict[str, object]:
+        """Return all related ETF symbols and names, excluding subsectors.
+
+        Rate limit group: SECTOR. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_sector_etfs(sector_id=sector_id, market_country=market_country)
+
+
+def _register_account_history_tools(server: FastMCP, tools: TossInvestMCPTools) -> None:
+    """Register read-only account history tools."""
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_transactions(
+        transaction_types: list[TransactionType] | None = None,
+        from_date: str | None = None,
+        to_date: str | None = None,
+        cursor: str | None = None,
+        limit: int | None = Field(default=None, ge=1, le=100),
+        account_seq: str | None = Field(default=None, description=ACCOUNT_SEQ_DESCRIPTION),
+    ) -> dict[str, object]:
+        """Return account transactions filtered by KST settlement date (inclusive).
+
+        Dates include expected settlement dates for unsettled transactions.
+        Match any listed transaction type. Reuse nextCursor with the same filters and account.
+        Rate limit group: TRANSACTION. On 429, respect Retry-After or X-RateLimit-Reset.
+        """
+        return tools.get_transactions(
+            transaction_types=transaction_types,
+            from_date=from_date,
+            to_date=to_date,
+            cursor=cursor,
+            limit=limit,
+            account_seq=account_seq,
+        )
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def list_conditional_orders(
+        status: OrderListStatus,
+        symbol: str | None = None,
+        cursor: str | None = None,
+        limit: int | None = Field(default=None, ge=1, le=100),
+        account_seq: str | None = Field(default=None, description=ACCOUNT_SEQ_DESCRIPTION),
+    ) -> dict[str, object]:
+        """List open or closed conditional orders, including those placed in the app.
+
+        Pass nextCursor as cursor with the same status, symbol and account.
+        Rate limit group: CONDITIONAL_ORDER_HISTORY. On 429, respect Retry-After or
+        X-RateLimit-Reset.
+        """
+        return tools.list_conditional_orders(
+            status=status, symbol=symbol, cursor=cursor, limit=limit, account_seq=account_seq
+        )
+
+    @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+    def get_conditional_order(
+        conditional_order_id: str,
+        account_seq: str | None = Field(default=None, description=ACCOUNT_SEQ_DESCRIPTION),
+    ) -> dict[str, object]:
+        """Return the current status and conditions of one conditional order.
+
+        Rate limit group: CONDITIONAL_ORDER_HISTORY. On 429, respect Retry-After or
+        X-RateLimit-Reset.
+        """
+        return tools.get_conditional_order(
+            conditional_order_id=conditional_order_id, account_seq=account_seq
+        )
 
 
 def _register_community_tools(server: FastMCP, tools: TossInvestMCPTools) -> None:
@@ -295,6 +618,7 @@ def _register_market_data_tools(server: FastMCP, tools: TossInvestMCPTools) -> N
     ) -> dict[str, object]:
         """Return candle data for a symbol and interval.
 
+        Pass nextBefore unchanged as the inclusive before timestamp for older candles.
         Rate limit group: MARKET_DATA_CHART. On 429, respect Retry-After or
         X-RateLimit-Reset. Avoid tight polling loops.
         """
@@ -371,6 +695,8 @@ def _register_account_scoped_tools(server: FastMCP, tools: TossInvestMCPTools) -
     ) -> dict[str, object]:
         """List orders using the configured default accountSeq or an account_seq override.
 
+        Dates filter by order creation date in KST. For CLOSED orders, pass nextCursor
+        as cursor with the same filters. OPEN orders ignore cursor and limit.
         Rate limit group: ORDER_HISTORY. On 429, respect Retry-After or
         X-RateLimit-Reset. Prefer status=OPEN when only active orders are needed.
         """
@@ -453,6 +779,7 @@ def _register_live_order_tools(
     ) -> dict[str, object]:
         """Submit a live order using the configured default accountSeq or an override.
 
+        OPG is for Korean opening auctions (LIMIT or MARKET). CLS requires a US limit order.
         Rate limit group: ORDER. On 429, respect Retry-After or X-RateLimit-Reset.
         """
         _authorize_live_order(required_scopes, allow_local_live_orders=allow_local_live_orders)

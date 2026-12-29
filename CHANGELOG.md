@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Update the SDK to v1.3.0 for TossInvest REST OpenAPI 1.2.32.
+- Add 19 read-only tools covering stock listings and trends, rankings, market
+  indicators, sectors, transactions and conditional orders.
+- Add local search for stock and sector names, sector hierarchy filters and
+  pagination for stock listings, sectors and sector stocks without caching.
+- Document closed order history and inclusive candle pagination. Support ETFs
+  without English names and Korean opening auctions on the opt-in order tool.
 - Add stock community comment lookup via `tossinvest-extensions`.
 
 ## 0.2.0

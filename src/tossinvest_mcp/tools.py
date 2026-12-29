@@ -12,12 +12,22 @@ from tossinvest import (
     Account,
     CandleInterval,
     CurrencyCode,
+    InvestorTradingInterval,
+    MarketCountry,
     OrderCreateRequest,
     OrderListStatus,
     OrderModifyRequest,
     OrderSide,
     OrderTimeInForce,
     OrderType,
+    RankingDuration,
+    RankingType,
+    SectorRankingDuration,
+    SectorRankingType,
+    SecurityType,
+    StockMarket,
+    StockStatus,
+    TransactionType,
 )
 from tossinvest_extensions import CommentSortType, ReplySortType, TossInvestExtensionsClient
 
@@ -84,6 +94,261 @@ class TossInvestMCPTools:
         """Return trading warnings for a symbol."""
         with self.client_factory() as client:
             return _dump_model_list(client.stocks.get_stock_warnings(symbol))
+
+    def list_stocks(
+        self,
+        *,
+        market: StockMarket,
+        status: StockStatus | None = None,
+        security_type: SecurityType | None = None,
+        common_share: bool | None = None,
+        query: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, object]:
+        """List stocks on one exchange, defaulting to active listings."""
+        _validate_pagination(limit, offset)
+        with self.client_factory() as client:
+            stocks = client.stocks.list_stocks(
+                market=market, status=status, security_type=security_type, common_share=common_share
+            )
+        if query:
+            needle = query.strip().casefold()
+            stocks = [
+                stock
+                for stock in stocks
+                if needle in stock.symbol.casefold() or needle in stock.name.casefold()
+            ]
+        return _paginate(stocks, limit=limit, offset=offset)
+
+    def get_stock_investor_trading(
+        self, symbol: str, *, count: int | None = None, until: str | None = None
+    ) -> dict[str, object]:
+        """Return daily investor volumes in shares for a Korean stock."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.stocks.get_stock_investor_trading(symbol=symbol, count=count, until=until)
+            )
+
+    def get_stock_program_trades(
+        self, symbol: str, *, count: int | None = None, until: str | None = None
+    ) -> dict[str, object]:
+        """Return daily KRX program trading volumes for a Korean stock."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.stocks.get_stock_program_trades(symbol=symbol, count=count, until=until)
+            )
+
+    def get_stock_short_selling(
+        self, symbol: str, *, count: int | None = None, until: str | None = None
+    ) -> dict[str, object]:
+        """Return daily short sale volumes, amounts and ratios for a Korean stock."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.stocks.get_stock_short_selling(symbol=symbol, count=count, until=until)
+            )
+
+    def get_stock_credit_trades(
+        self, symbol: str, *, count: int | None = None, until: str | None = None
+    ) -> dict[str, object]:
+        """Return daily margin and stock loan activity for a Korean stock."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.stocks.get_stock_credit_trades(symbol=symbol, count=count, until=until)
+            )
+
+    def get_stock_securities_lending(
+        self, symbol: str, *, count: int | None = None, until: str | None = None
+    ) -> dict[str, object]:
+        """Return daily securities lending activity and balances for a Korean stock."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.stocks.get_stock_securities_lending(symbol=symbol, count=count, until=until)
+            )
+
+    def get_rankings(
+        self,
+        *,
+        ranking_type: RankingType,
+        market_country: MarketCountry,
+        duration: RankingDuration,
+        exclude_investment_caution: bool | None = None,
+        count: int | None = None,
+    ) -> dict[str, object]:
+        """Rank KR or US stocks by trading activity or price change."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.rankings.get_rankings(
+                    ranking_type=ranking_type,
+                    market_country=market_country,
+                    duration=duration,
+                    exclude_investment_caution=exclude_investment_caution,
+                    count=count,
+                )
+            )
+
+    def get_investor_trading_rankings(self, *, count: int = 10) -> dict[str, object]:
+        """Return Korean net buy and net sell rankings by investor group."""
+        with self.client_factory() as client:
+            return _dump_model(client.rankings.get_investor_trading_rankings(count=count))
+
+    def get_market_indicator_prices(self, symbols: Sequence[str]) -> list[dict[str, object]]:
+        """Return Korean index levels and government bond yields."""
+        with self.client_factory() as client:
+            return _dump_model_list(client.market_indicators.get_prices(symbols=symbols))
+
+    def get_market_indicator_candles(
+        self,
+        symbol: str,
+        *,
+        interval: CandleInterval,
+        count: int | None = None,
+        before: str | None = None,
+    ) -> dict[str, object]:
+        """Return candles for a Korean index or government bond yield."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.market_indicators.get_candles(
+                    symbol=symbol, interval=interval, count=count, before=before
+                )
+            )
+
+    def get_market_indicator_investor_trading(
+        self,
+        symbol: str,
+        *,
+        interval: InvestorTradingInterval,
+        count: int | None = None,
+        until: str | None = None,
+    ) -> dict[str, object]:
+        """Return investor trading amounts in KRW for KOSPI or KOSDAQ."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.market_indicators.get_investor_trading(
+                    symbol=symbol, interval=interval, count=count, until=until
+                )
+            )
+
+    def list_sectors(
+        self,
+        *,
+        query: str | None = None,
+        depth: int | None = None,
+        parent_sector_id: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, object]:
+        """Filter the sector directory by name, depth and direct parent before paging."""
+        _validate_pagination(limit, offset)
+        if depth is not None and depth not in (0, 1, 2):
+            raise ValueError("Expected depth 0, 1 or 2.")
+        with self.client_factory() as client:
+            directory = client.sectors.list_sectors()
+        needle = (query or "").strip().casefold()
+        matches = [
+            sector
+            for sector in directory.sectors
+            if (depth is None or sector.depth == depth)
+            and (parent_sector_id is None or sector.parent_sector_id == parent_sector_id)
+            and (not needle or needle in sector.name.casefold())
+        ]
+        return _paginate(matches, limit=limit, offset=offset)
+
+    def get_sector_rankings(
+        self,
+        *,
+        ranking_type: SectorRankingType,
+        market_country: MarketCountry,
+        duration: SectorRankingDuration,
+    ) -> dict[str, object]:
+        """Rank KR or US sectors by gains or trading amount."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.sectors.get_sector_rankings(
+                    ranking_type=ranking_type, market_country=market_country, duration=duration
+                )
+            )
+
+    def get_sector(self, sector_id: str, *, market_country: MarketCountry) -> dict[str, object]:
+        """Return sector details and performance for one market."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.sectors.get_sector(sector_id=sector_id, market_country=market_country)
+            )
+
+    def get_sector_stocks(
+        self, sector_id: str, *, market_country: MarketCountry, limit: int = 50, offset: int = 0
+    ) -> dict[str, object]:
+        """List sector stocks including subsectors by descending market capitalization."""
+        _validate_pagination(limit, offset)
+        with self.client_factory() as client:
+            result = client.sectors.get_sector_stocks(
+                sector_id=sector_id, market_country=market_country
+            )
+        return _paginate(result.stocks, limit=limit, offset=offset)
+
+    def get_sector_etfs(
+        self, sector_id: str, *, market_country: MarketCountry
+    ) -> dict[str, object]:
+        """Return all related ETF symbols and names, excluding subsectors."""
+        with self.client_factory() as client:
+            return _dump_model(
+                client.sectors.get_sector_etfs(sector_id=sector_id, market_country=market_country)
+            )
+
+    def get_transactions(
+        self,
+        *,
+        transaction_types: Sequence[TransactionType] | None = None,
+        from_date: str | None = None,
+        to_date: str | None = None,
+        cursor: str | None = None,
+        limit: int | None = None,
+        account_seq: str | int | None = None,
+    ) -> dict[str, object]:
+        """Return account transactions filtered by KST settlement date (inclusive)."""
+        account = self._account_for_tool(account_seq)
+        with self.client_factory() as client:
+            return _dump_model(
+                client.transactions.get_transactions(
+                    transaction_types=transaction_types,
+                    from_date=from_date,
+                    to_date=to_date,
+                    cursor=cursor,
+                    limit=limit,
+                    account=account,
+                )
+            )
+
+    def list_conditional_orders(
+        self,
+        *,
+        status: OrderListStatus,
+        symbol: str | None = None,
+        cursor: str | None = None,
+        limit: int | None = None,
+        account_seq: str | int | None = None,
+    ) -> dict[str, object]:
+        """List open or closed conditional orders, including those placed in the app."""
+        account = self._account_for_tool(account_seq)
+        with self.client_factory() as client:
+            return _dump_model(
+                client.conditional_orders.list_conditional_orders(
+                    status=status, symbol=symbol, cursor=cursor, limit=limit, account=account
+                )
+            )
+
+    def get_conditional_order(
+        self, conditional_order_id: str, *, account_seq: str | int | None = None
+    ) -> dict[str, object]:
+        """Return the current status and conditions of one conditional order."""
+        account = self._account_for_tool(account_seq)
+        with self.client_factory() as client:
+            return _dump_model(
+                client.conditional_orders.get_conditional_order(
+                    conditional_order_id=conditional_order_id, account=account
+                )
+            )
 
     def get_stock_comments(
         self,
@@ -345,6 +610,25 @@ class TossInvestMCPTools:
         if self.extensions_client_factory is None:
             return TossInvestExtensionsClient()
         return self.extensions_client_factory()
+
+
+def _validate_pagination(limit: int, offset: int) -> None:
+    if not 1 <= limit <= 100 or offset < 0:
+        raise ValueError("Expected limit between 1 and 100 and a nonnegative offset.")
+
+
+def _paginate(items: Sequence[BaseModel], *, limit: int, offset: int) -> dict[str, object]:
+    """Slice a fresh SDK response without changing its order."""
+    total = len(items)
+    end = offset + limit
+    return {
+        "total": total,
+        "limit": limit,
+        "offset": offset,
+        "hasNext": end < total,
+        "nextOffset": end if end < total else None,
+        "items": _dump_model_list(items[offset:end]),
+    }
 
 
 def _dump_model(value: object) -> dict[str, object]:

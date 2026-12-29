@@ -159,10 +159,10 @@ class _FakeClient:
         self.closed = False
 
     def get_supported_openapi_version(self) -> str:
-        return "1.1.5"
+        return "1.2.32"
 
     def get_latest_openapi_version(self) -> str:
-        return "1.1.5"
+        return "1.2.32"
 
 
 class _FakeClientContext(AbstractContextManager[_FakeClient]):
@@ -292,8 +292,8 @@ def test_openapi_version_tools_call_sdk_client() -> None:
     client = _FakeClient()
     tools = TossInvestMCPTools(cast(ClientContextFactory, lambda: _FakeClientContext(client)))
 
-    assert tools.get_supported_openapi_version() == "1.1.5"
-    assert tools.get_latest_openapi_version() == "1.1.5"
+    assert tools.get_supported_openapi_version() == "1.2.32"
+    assert tools.get_latest_openapi_version() == "1.2.32"
 
 
 def test_account_scoped_tools_forward_account_override() -> None:
@@ -327,6 +327,7 @@ def test_live_order_tools_build_sdk_requests_and_forward_account() -> None:
         order_type="LIMIT",
         quantity="1",
         price="72000",
+        time_in_force="OPG",
         client_order_id="client-1",
         account_seq="7",
     )
@@ -351,6 +352,7 @@ def test_live_order_tools_build_sdk_requests_and_forward_account() -> None:
         "orderType": "LIMIT",
         "quantity": "1",
         "price": "72000",
+        "timeInForce": "OPG",
     }
     assert client.orders.modified_order_id == "order-1"
     assert client.orders.modified_request is not None

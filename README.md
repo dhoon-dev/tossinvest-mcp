@@ -25,7 +25,7 @@ Development currently uses the public HTTPS Git dependency pinned to the SDK rel
 
 ```toml
 dependencies = [
-  "tossinvest-openapi @ git+https://github.com/dhoon-dev/tossinvest-openapi.git@v1.2.0",
+  "tossinvest-openapi @ git+https://github.com/dhoon-dev/tossinvest-openapi.git@v1.3.0",
   "tossinvest-extensions @ git+https://github.com/dhoon-dev/tossinvest-extensions.git@v0.2.0",
 ]
 ```
@@ -34,7 +34,7 @@ When a matching PyPI package is published, deployments can use PyPI:
 
 ```toml
 dependencies = [
-  "tossinvest-openapi>=1.2.0",
+  "tossinvest-openapi>=1.3.0",
 ]
 ```
 
@@ -196,20 +196,65 @@ See [docs/codex.md](docs/codex.md).
 
 ## Tools
 
-The default tool list is read-only:
+The server registers 43 read-only tools by default. SDK v1.3.0 models
+[TossInvest REST OpenAPI 1.2.32](https://openapi.tossinvest.com/openapi-docs/latest/openapi.json).
 
-- OpenAPI metadata: `get_supported_openapi_version`, `get_latest_openapi_version`
-- account lookup: `list_accounts`, `find_account_by_number`
-- stock information: `get_stock`, `get_stocks`, `get_stock_warnings`
-- stock community: `get_stock_comments`, `get_comment_replies`
-- market data: `get_orderbook`, `get_price`, `get_prices`, `get_trades`,
-  `get_price_limit`, `get_candles`
-- market information: `get_exchange_rate`, `get_kr_market_calendar`,
-  `get_us_market_calendar`
-- account data: `get_holdings`, `list_orders`, `get_order`, `get_buying_power`,
-  `get_sellable_quantity`, `get_commissions`
+| Group | Tools |
+| --- | --- |
+| OpenAPI metadata | `get_supported_openapi_version`, `get_latest_openapi_version` |
+| Account lookup | `list_accounts`, `find_account_by_number` |
+| Stock information | `list_stocks`, `get_stock`, `get_stocks`, `get_stock_warnings` |
+| Korean stock trading trends | `get_stock_investor_trading`, `get_stock_program_trades`, `get_stock_short_selling`, `get_stock_credit_trades`, `get_stock_securities_lending` |
+| Rankings | `get_rankings`, `get_investor_trading_rankings` |
+| Market indicators | `get_market_indicator_prices`, `get_market_indicator_candles`, `get_market_indicator_investor_trading` |
+| Sectors | `list_sectors`, `get_sector_rankings`, `get_sector`, `get_sector_stocks`, `get_sector_etfs` |
+| Stock community | `get_stock_comments`, `get_comment_replies` |
+| Market data | `get_orderbook`, `get_price`, `get_prices`, `get_trades`, `get_price_limit`, `get_candles` |
+| Market information | `get_exchange_rate`, `get_kr_market_calendar`, `get_us_market_calendar` |
+| Account data | `get_holdings`, `get_transactions`, `list_orders`, `get_order`, `get_buying_power`, `get_sellable_quantity`, `get_commissions` |
+| Conditional orders | `list_conditional_orders`, `get_conditional_order` |
 
-Live order creation, modification, and cancellation are opt-in:
+### Search and pagination
+
+`list_stocks` matches `query` anywhere in a stock name or symbol. `list_sectors`
+matches `query` anywhere in a sector name. Both searches ignore case.
+Use `depth=0` for top-level sectors, `depth=1` for intermediate sectors and
+`depth=2` for the lowest level. Set `parent_sector_id` to a returned `sectorId`
+to list its direct children. All supplied filters must match.
+
+`list_stocks`, `list_sectors` and `get_sector_stocks` fetch a fresh list per call,
+filter before paging and apply `limit` (default 50, range 1–100) and
+`offset` (default 0) locally. The result contains `items`, `total`, `limit`,
+`offset`, `hasNext` and `nextOffset`. Use `nextOffset` as the next `offset`
+until it is null. The API sorts listings by symbol, sectors by depth then numeric
+sector ID, and sector stocks by descending market capitalization. Changing data
+can cause missing or repeated rows across pages.
+
+Investor rankings default to 10 entries per list in MCP. The API defaults to 100.
+Each of the three investor groups has separate net buy and net sell lists.
+Stock investor trading reports shares. Market indicator investor trading reports KRW.
+
+For older data, pass `nextUntil` as `until` for trading trends and `nextBefore`
+as `before` for candles. Both bounds are inclusive. Keep the returned value unchanged.
+For transactions, closed orders and conditional orders, pass `nextCursor` as
+`cursor` with the same account and filters while `hasNext` is true.
+Transaction dates refer to settlement (expected for unsettled trades). Order
+dates refer to order creation. Both use KST. Ordinary open orders ignore paging.
+
+### Measuring sector responses
+
+Run `uv run --locked python scripts/sector_live.py` in a terminal to measure the
+first directory page and the first sector's KR and US ETF and stock results.
+The script prompts for credentials and calls the live read-only APIs. It reports
+the serialized MCP result size including text and structured content.
+Use `--sector-id 1 --etfs-only` to measure just the ETFs for sector 1 in both
+markets. ETF results exclude subsectors and can be empty.
+
+### Live orders
+
+Conditional orders remain read-only in all modes. Ordinary live orders require
+explicit opt-in. Korean opening auctions accept `time_in_force="OPG"` for limit
+and market orders. US closing auctions require `"CLS"` and a limit order.
 
 - `create_order`
 - `modify_order`

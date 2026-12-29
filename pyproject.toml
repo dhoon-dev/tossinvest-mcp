@@ -25,7 +25,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 dependencies = [
-  "tossinvest-openapi @ git+https://github.com/dhoon-dev/tossinvest-openapi.git@v1.2.0",
+  "tossinvest-openapi @ git+https://github.com/dhoon-dev/tossinvest-openapi.git@v1.3.0",
   "tossinvest-extensions @ git+https://github.com/dhoon-dev/tossinvest-extensions.git@v0.2.0",
   "httpx>=0.27,<1",
   "pydantic>=2.6,<3",
