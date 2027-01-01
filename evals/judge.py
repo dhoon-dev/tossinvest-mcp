@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 import httpx
 
 from .api import judge_text
-from .dataset import dataset_path, load_dataset, plan_for
+from .dataset import DATASET_V12, dataset_path, load_dataset, plan_for
 from .gate import require_approval
 from .models import ProviderError
 from .scoring import USAGE, matching_plan
@@ -210,6 +210,8 @@ async def judge_runs(
     transport: httpx.AsyncBaseTransport | None = None,
 ) -> int:
     """Check all target identities and the trial budget before contacting the judge."""
+    if report["dataset"] == DATASET_V12.name:
+        raise ValueError("ko-v1.2 supports tool-only scoring")
     if not isinstance(transport, httpx.MockTransport):
         require_approval(report["dataset"].removesuffix(".jsonl"))
     meta = _metadata(profile, report)

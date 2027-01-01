@@ -15,7 +15,7 @@ from .contracts import CATEGORIES, WRITES, equal_json
 from .runner import read_cases
 from .session import open_session
 from .snapshot import CURRENT_SPEC_ID, load_reference, specification
-from .transport import SCENARIOS, STATES, V11
+from .transport import SCENARIOS, STATES, V11, V12
 from .validate import measure_size, reference_tokenizer
 
 if TYPE_CHECKING:
@@ -24,14 +24,15 @@ if TYPE_CHECKING:
 
 DATASET = Path(__file__).with_name("datasets") / "ko-v1.jsonl"
 DATASET_V11 = DATASET.with_name(f"{V11}.jsonl")
+DATASET_V12 = DATASET.with_name(f"{V12}.jsonl")
 
 
 def dataset_path(manifest: Json) -> Path:
     """Resolve only registered datasets, including manifests predating versioning."""
     version = manifest.get("dataset_version", "ko-v1")
-    if version not in ("ko-v1", V11):
+    if version not in ("ko-v1", V11, V12):
         raise ValueError("Unrecognized dataset version")
-    return DATASET_V11 if version == V11 else DATASET
+    return DATASET.with_name(f"{version}.jsonl")
 
 
 MODES = ("read_only", "live_orders")
@@ -96,7 +97,7 @@ ROW = Draft202012Validator(
                 "minItems": 1,
                 "uniqueItems": True,
             },
-            "version": {"const": V11},
+            "version": {"enum": [V11, V12]},
             "order_state": {"enum": list(STATES + SCENARIOS)},
             "resolve_account": {"type": "boolean"},
             "expected": PLAN,

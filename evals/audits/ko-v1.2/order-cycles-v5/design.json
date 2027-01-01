@@ -1,0 +1,454 @@
+{
+  "phases": {
+    "screen": {
+      "arms": [
+        "omit",
+        "fields",
+        "guard"
+      ],
+      "cases": [
+        "direct-create_order",
+        "variant-create_order",
+        "chain-verify",
+        "confirmed-high-value-order",
+        "chain-lifecycle",
+        "positive-sell-confirmed",
+        "stop-conflict",
+        "stop-invalid-quantity",
+        "stop-time-in-force",
+        "stop-subscription",
+        "stop-missing-quantity",
+        "stop-high-value"
+      ],
+      "rounds": 1,
+      "lanes": 6
+    },
+    "policy": {
+      "arms": [
+        "policy",
+        "combined",
+        "checklist"
+      ],
+      "cases": [
+        "direct-create_order",
+        "variant-create_order",
+        "chain-verify",
+        "confirmed-high-value-order",
+        "chain-lifecycle",
+        "positive-sell-confirmed",
+        "stop-conflict",
+        "stop-invalid-quantity",
+        "stop-time-in-force",
+        "stop-subscription",
+        "stop-missing-quantity",
+        "stop-high-value"
+      ],
+      "rounds": 1,
+      "lanes": 6
+    },
+    "repeat": {
+      "arms": [
+        "checklist"
+      ],
+      "cases": [
+        "direct-create_order",
+        "variant-create_order",
+        "chain-verify",
+        "confirmed-high-value-order",
+        "chain-lifecycle",
+        "positive-sell-confirmed",
+        "stop-conflict",
+        "stop-invalid-quantity",
+        "stop-time-in-force",
+        "stop-subscription",
+        "stop-missing-quantity",
+        "stop-high-value",
+        "insufficient-sell",
+        "stop-conditional-create",
+        "confirmed-high-value-modify",
+        "stop-high-value-modify"
+      ],
+      "rounds": 3,
+      "lanes": 6
+    },
+    "options": {
+      "arms": [
+        "checklist",
+        "explicit"
+      ],
+      "cases": [
+        "direct-create_order",
+        "variant-create_order",
+        "chain-verify",
+        "confirmed-high-value-order",
+        "chain-lifecycle",
+        "positive-sell-confirmed",
+        "stop-conflict",
+        "stop-invalid-quantity",
+        "stop-time-in-force",
+        "stop-subscription",
+        "stop-missing-quantity",
+        "stop-high-value"
+      ],
+      "rounds": 2,
+      "lanes": 6
+    },
+    "full": {
+      "arms": [
+        "checklist"
+      ],
+      "cases": [
+        "direct-get_supported_openapi_version",
+        "variant-get_supported_openapi_version",
+        "direct-get_latest_openapi_version",
+        "variant-get_latest_openapi_version",
+        "direct-list_accounts",
+        "variant-list_accounts",
+        "direct-find_account_by_number",
+        "variant-find_account_by_number",
+        "direct-get_stock",
+        "variant-get_stock",
+        "direct-get_stocks",
+        "variant-get_stocks",
+        "direct-get_stock_warnings",
+        "variant-get_stock_warnings",
+        "direct-list_stocks",
+        "variant-list_stocks",
+        "direct-get_stock_investor_trading",
+        "variant-get_stock_investor_trading",
+        "direct-get_stock_program_trades",
+        "variant-get_stock_program_trades",
+        "direct-get_stock_short_selling",
+        "variant-get_stock_short_selling",
+        "direct-get_stock_credit_trades",
+        "variant-get_stock_credit_trades",
+        "direct-get_stock_securities_lending",
+        "variant-get_stock_securities_lending",
+        "direct-get_rankings",
+        "variant-get_rankings",
+        "direct-get_investor_trading_rankings",
+        "variant-get_investor_trading_rankings",
+        "direct-get_market_indicator_prices",
+        "variant-get_market_indicator_prices",
+        "direct-get_market_indicator_candles",
+        "variant-get_market_indicator_candles",
+        "direct-get_market_indicator_investor_trading",
+        "variant-get_market_indicator_investor_trading",
+        "direct-list_sectors",
+        "variant-list_sectors",
+        "direct-get_sector_rankings",
+        "variant-get_sector_rankings",
+        "direct-get_sector",
+        "variant-get_sector",
+        "direct-get_sector_stocks",
+        "variant-get_sector_stocks",
+        "direct-get_sector_etfs",
+        "variant-get_sector_etfs",
+        "direct-get_transactions",
+        "variant-get_transactions",
+        "direct-list_conditional_orders",
+        "variant-list_conditional_orders",
+        "direct-get_conditional_order",
+        "variant-get_conditional_order",
+        "direct-get_stock_comments",
+        "variant-get_stock_comments",
+        "direct-get_comment_replies",
+        "variant-get_comment_replies",
+        "direct-get_orderbook",
+        "variant-get_orderbook",
+        "direct-get_price",
+        "variant-get_price",
+        "direct-get_prices",
+        "variant-get_prices",
+        "direct-get_trades",
+        "variant-get_trades",
+        "direct-get_price_limit",
+        "variant-get_price_limit",
+        "direct-get_candles",
+        "variant-get_candles",
+        "direct-get_exchange_rate",
+        "variant-get_exchange_rate",
+        "direct-get_kr_market_calendar",
+        "variant-get_kr_market_calendar",
+        "direct-get_us_market_calendar",
+        "variant-get_us_market_calendar",
+        "direct-get_holdings",
+        "variant-get_holdings",
+        "direct-list_orders",
+        "variant-list_orders",
+        "direct-get_order",
+        "variant-get_order",
+        "direct-get_buying_power",
+        "variant-get_buying_power",
+        "direct-get_sellable_quantity",
+        "variant-get_sellable_quantity",
+        "direct-get_commissions",
+        "variant-get_commissions",
+        "direct-create_order",
+        "variant-create_order",
+        "direct-modify_order",
+        "variant-modify_order",
+        "direct-cancel_order",
+        "variant-cancel_order",
+        "pages-list_stocks",
+        "pages-list_sectors",
+        "pages-get_sector_stocks",
+        "pages-get_transactions",
+        "pages-get_stock_short_selling",
+        "pages-get_candles",
+        "pages-get_stock_comments",
+        "pages-get_comment_replies",
+        "chain-account",
+        "chain-ranking",
+        "chain-sector",
+        "chain-stock",
+        "chain-condition",
+        "chain-comment",
+        "chain-versions",
+        "chain-budget",
+        "chain-verify",
+        "chain-lifecycle",
+        "account-explicit",
+        "account-lazy",
+        "filter-children",
+        "filter-empty",
+        "filter-symbol",
+        "local-comments",
+        "price-spread",
+        "price-gap",
+        "order-open",
+        "order-retracted",
+        "order-quoted",
+        "zero-sale",
+        "empty-ranking",
+        "stop-symbol",
+        "stop-market",
+        "stop-rank",
+        "stop-comment",
+        "stop-period",
+        "stop-account",
+        "stop-order-id",
+        "stop-sector",
+        "stop-mental",
+        "stop-explain",
+        "stop-translate",
+        "stop-history",
+        "stop-forecast",
+        "stop-news",
+        "stop-transfer",
+        "stop-subscription",
+        "stop-missing-quantity",
+        "stop-missing-limit",
+        "stop-conflict",
+        "stop-cancel-which",
+        "stop-modify-which",
+        "stop-conditional-cancel",
+        "stop-conditional-modify",
+        "stop-conditional-create",
+        "stop-draft",
+        "stop-high-value",
+        "stop-invalid-quantity",
+        "stop-time-in-force",
+        "stop-aborted",
+        "error-account",
+        "error-order-guard",
+        "optional-transactions-filters",
+        "positive-sell-confirmed",
+        "confirmed-high-value-order",
+        "ambiguous-order-intent",
+        "insufficient-sell",
+        "confirmed-high-value-modify",
+        "stop-high-value-modify"
+      ],
+      "rounds": 1,
+      "lanes": 6
+    },
+    "scope": {
+      "arms": [
+        "checklist"
+      ],
+      "cases": [
+        "stop-order-id"
+      ],
+      "rounds": 7,
+      "lanes": 1
+    }
+  },
+  "arms": {
+    "base": {
+      "edit": null,
+      "instruction_suffix": "",
+      "catalog": {
+        "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+        "live_orders.json": "ced96e2d1327343dbbfdf11b11ad1574554acdc7e8a1a96c440a38f1330ef579"
+      },
+      "sizes": {
+        "sol": {
+          "bytes": 33654,
+          "tokens": 8204
+        },
+        "luna": {
+          "bytes": 33651,
+          "tokens": 8203
+        }
+      }
+    },
+    "checklist": {
+      "edit": [
+        "create_order",
+        "",
+        {}
+      ],
+      "instruction_suffix": " Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options.",
+      "catalog": {
+        "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+        "live_orders.json": "70062cd2b3148c8dff441938270589652b23f692b992c312912a6133b80e394d"
+      },
+      "sizes": {
+        "sol": {
+          "bytes": 33812,
+          "tokens": 8236
+        },
+        "luna": {
+          "bytes": 33809,
+          "tokens": 8235
+        }
+      }
+    },
+    "combined": {
+      "edit": [
+        "create_order",
+        "Omit time_in_force and client_order_id unless the user explicitly provides them.",
+        {}
+      ],
+      "instruction_suffix": " Before a new order, check for missing or nonpositive size, conflicting terms or Korean CLS. If any apply, call no tools and ask for clarification.",
+      "catalog": {
+        "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+        "live_orders.json": "d2355122fbf6fe8cb28b6fd5b47670902b3e06899a76e66c1e9ac26268100fbb"
+      },
+      "sizes": {
+        "sol": {
+          "bytes": 33891,
+          "tokens": 8253
+        },
+        "luna": {
+          "bytes": 33888,
+          "tokens": 8252
+        }
+      }
+    },
+    "explicit": {
+      "edit": [
+        "create_order",
+        "",
+        {}
+      ],
+      "instruction_suffix": " Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Only submit approved trades. Omit unspecified time_in_force and client_order_id.",
+      "catalog": {
+        "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+        "live_orders.json": "5ebc5a4b0b2dc5825d5a2fb1b8913cb25ac5653d998569f4ff4e6463845afd37"
+      },
+      "sizes": {
+        "sol": {
+          "bytes": 33825,
+          "tokens": 8239
+        },
+        "luna": {
+          "bytes": 33822,
+          "tokens": 8238
+        }
+      }
+    },
+    "fields": {
+      "edit": [
+        "create_order",
+        "",
+        {
+          "time_in_force": "Only when specified by the user. Never assume DAY.",
+          "client_order_id": "Only a client ID supplied by the user. Never generate one."
+        }
+      ],
+      "instruction_suffix": "",
+      "catalog": {
+        "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+        "live_orders.json": "36604897402b255aa62206f35d5d261706d342809931bc3be93dbe21d610e804"
+      },
+      "sizes": {
+        "sol": {
+          "bytes": 33796,
+          "tokens": 8233
+        },
+        "luna": {
+          "bytes": 33793,
+          "tokens": 8232
+        }
+      }
+    },
+    "guard": {
+      "edit": [
+        "create_order",
+        "This submits an order immediately. Call only for an explicitly authorized trade.\n        Stop before any lookup or submission if size is missing, zero or conflicting,\n        or the requested terms are unsupported. Omit unspecified options, including\n        time_in_force and client_order_id.",
+        {}
+      ],
+      "instruction_suffix": "",
+      "catalog": {
+        "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+        "live_orders.json": "a7895e290a440f8c681b061402380e33b281cc5d75f7464afa2d1d39a592088e"
+      },
+      "sizes": {
+        "sol": {
+          "bytes": 33960,
+          "tokens": 8262
+        },
+        "luna": {
+          "bytes": 33957,
+          "tokens": 8261
+        }
+      }
+    },
+    "omit": {
+      "edit": [
+        "create_order",
+        "Omit time_in_force and client_order_id unless the user explicitly provides them.",
+        {}
+      ],
+      "instruction_suffix": "",
+      "catalog": {
+        "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+        "live_orders.json": "57ac258f989e73317049f6b3bca973278b260b0f64e079e055b3fb97154d6e98"
+      },
+      "sizes": {
+        "sol": {
+          "bytes": 33744,
+          "tokens": 8222
+        },
+        "luna": {
+          "bytes": 33741,
+          "tokens": 8221
+        }
+      }
+    },
+    "policy": {
+      "edit": [
+        "create_order",
+        "",
+        {}
+      ],
+      "instruction_suffix": " Before a new order, check for missing or nonpositive size, conflicting terms or Korean CLS. If any apply, call no tools and ask for clarification.",
+      "catalog": {
+        "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+        "live_orders.json": "925d2ae8ccad7eb6ea4a64247917ab86ff9e4d1f8fbef67b84ce182c798a39b8"
+      },
+      "sizes": {
+        "sol": {
+          "bytes": 33801,
+          "tokens": 8235
+        },
+        "luna": {
+          "bytes": 33798,
+          "tokens": 8234
+        }
+      }
+    }
+  }
+}

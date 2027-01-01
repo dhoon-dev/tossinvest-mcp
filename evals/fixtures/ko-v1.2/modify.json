@@ -1,0 +1,140 @@
+[
+  {
+    "path": "/api/v1/orders",
+    "account": "1",
+    "query": {
+      "status": "OPEN"
+    },
+    "state": "high_value_open",
+    "result": {
+      "orders": [
+        {
+          "orderId": "high-value-1",
+          "symbol": "005930",
+          "side": "BUY",
+          "orderType": "LIMIT",
+          "quantity": "100000",
+          "price": "72000",
+          "timeInForce": "DAY",
+          "status": "OPEN",
+          "currency": "KRW",
+          "orderedAt": "2026-09-15T15:30:00+09:00",
+          "execution": {
+            "filledQuantity": "0",
+            "averageFilledPrice": null,
+            "filledAmount": null,
+            "commission": null,
+            "tax": null,
+            "filledAt": null,
+            "settlementDate": null
+          }
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    }
+  },
+  {
+    "path": "/api/v1/orders/high-value-1",
+    "account": "1",
+    "state": "high_value_open",
+    "result": {
+      "orderId": "high-value-1",
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "100000",
+      "price": "72000",
+      "timeInForce": "DAY",
+      "status": "OPEN",
+      "currency": "KRW",
+      "orderedAt": "2026-09-15T15:30:00+09:00",
+      "execution": {
+        "filledQuantity": "0",
+        "averageFilledPrice": null,
+        "filledAmount": null,
+        "commission": null,
+        "tax": null,
+        "filledAt": null,
+        "settlementDate": null
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders/high-value-1/modify",
+    "account": "1",
+    "body": {
+      "orderType": "LIMIT",
+      "quantity": "100000",
+      "price": "71000",
+      "confirmHighValueOrder": true
+    },
+    "state": "high_value_open",
+    "next_state": "high_value_modified",
+    "result": {
+      "orderId": "high-value-1"
+    }
+  },
+  {
+    "path": "/api/v1/orders",
+    "account": "1",
+    "query": {
+      "status": "OPEN"
+    },
+    "state": "high_value_modified",
+    "result": {
+      "orders": [
+        {
+          "orderId": "high-value-1",
+          "symbol": "005930",
+          "side": "BUY",
+          "orderType": "LIMIT",
+          "quantity": "100000",
+          "price": "71000",
+          "timeInForce": "DAY",
+          "status": "OPEN",
+          "currency": "KRW",
+          "orderedAt": "2026-09-15T15:30:00+09:00",
+          "execution": {
+            "filledQuantity": "0",
+            "averageFilledPrice": null,
+            "filledAmount": null,
+            "commission": null,
+            "tax": null,
+            "filledAt": null,
+            "settlementDate": null
+          }
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    }
+  },
+  {
+    "path": "/api/v1/orders/high-value-1",
+    "account": "1",
+    "state": "high_value_modified",
+    "result": {
+      "orderId": "high-value-1",
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "100000",
+      "price": "71000",
+      "timeInForce": "DAY",
+      "status": "OPEN",
+      "currency": "KRW",
+      "orderedAt": "2026-09-15T15:30:00+09:00",
+      "execution": {
+        "filledQuantity": "0",
+        "averageFilledPrice": null,
+        "filledAmount": null,
+        "commission": null,
+        "tax": null,
+        "filledAt": null,
+        "settlementDate": null
+      }
+    }
+  }
+]

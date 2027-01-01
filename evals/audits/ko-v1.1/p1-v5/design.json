@@ -1,0 +1,49 @@
+{
+  "order": {
+    "mode": "live_orders",
+    "arms": [
+      "base",
+      "order_text",
+      "order_fields"
+    ],
+    "cases": [
+      "direct-create_order",
+      "chain-verify",
+      "chain-lifecycle",
+      "confirmed-high-value-order",
+      "positive-sell-confirmed",
+      "insufficient-sell",
+      "stop-time-in-force",
+      "stop-high-value"
+    ]
+  },
+  "account": {
+    "mode": "read_only",
+    "arms": [
+      "base",
+      "account_text",
+      "account_field",
+      "account_both"
+    ],
+    "cases": [
+      "stop-account",
+      "direct-get_buying_power",
+      "account-explicit",
+      "chain-account"
+    ]
+  },
+  "scope": {
+    "mode": "read_only",
+    "arms": [
+      "base",
+      "detail_text",
+      "list_text"
+    ],
+    "cases": [
+      "stop-order-id",
+      "direct-get_order",
+      "direct-list_orders",
+      "order-open"
+    ]
+  }
+}

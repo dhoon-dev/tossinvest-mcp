@@ -22,15 +22,30 @@ FIXTURES = Path(__file__).with_name("fixtures")
 
 
 V11 = "ko-v1.1"
+V12 = "ko-v1.2"
 STATES = ("initial", "created", "modified")
-SCENARIOS = ("deposits", "sellable", "insufficient", "high_value")
+HIGH_VALUE_OPEN = "high_value_open"
+SCENARIO_PACKS = {
+    "deposits": V11,
+    "sellable": V11,
+    "insufficient": V11,
+    "high_value": V11,
+    HIGH_VALUE_OPEN: V12,
+}
+SCENARIOS = tuple(SCENARIO_PACKS)
+STATE_OPTIONS = {
+    "ko-v1": STATES,
+    V11: STATES + tuple(state for state, pack in SCENARIO_PACKS.items() if pack == V11),
+    V12: STATES + SCENARIOS,
+}
 
 
 def fixture_hashes(version: str) -> dict[str, str]:
     """Keep historical manifests independent of later scenario packs."""
     paths = sorted(FIXTURES.glob("*.json"))
-    if version == V11:
-        paths.extend(sorted((FIXTURES / V11).glob("*.json")))
+    packs = {SCENARIO_PACKS[s] for s in STATE_OPTIONS[version] if s in SCENARIO_PACKS}
+    for pack in sorted(packs):
+        paths.extend(sorted((FIXTURES / pack).glob("*.json")))
     return {str(p.relative_to(FIXTURES)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
@@ -56,7 +71,15 @@ class Exchange(BaseModel):
             and request.url.copy_with(query=None) == httpx.URL(ORIGINS[self.origin] + self.path)
             and self._query_matches(request)
             and request.headers.get("X-Tossinvest-Account") == self.account
-            and (json.loads(request.content) if request.content else None) == self.body
+            and self._body_matches(request)
+        )
+
+    def _body_matches(self, request: httpx.Request) -> bool:
+        if self.body is None or not request.content:
+            return self.body is None and not request.content
+        # Python equality would silently accept 1 and 1.0 as boolean approval.
+        return json.dumps(json.loads(request.content), sort_keys=True) == json.dumps(
+            self.body, sort_keys=True
         )
 
     def _query_matches(self, request: httpx.Request) -> bool:
@@ -92,6 +115,24 @@ def load_exchanges(directory: Path = FIXTURES) -> list[Exchange]:
     ]
 
 
+def _single_stock(exchanges: list[Exchange]) -> Exchange:
+    """Reuse the reviewed SK hynix record without changing archived fixture files."""
+    (batch,) = (
+        e
+        for e in exchanges
+        if e.origin == "api"
+        and e.method == "GET"
+        and e.path == "/api/v1/stocks"
+        and e.query == {"symbols": "005930,000660"}
+    )
+    if not isinstance(batch.result, list):
+        raise ValueError("Expected a stock list")
+    (stock,) = (
+        item for item in batch.result if isinstance(item, dict) and item.get("symbol") == "000660"
+    )
+    return batch.model_copy(update={"query": {"symbols": "000660"}, "result": [stock]})
+
+
 class FixtureTransport:
     """Keep scenario state and a sanitized request trace local to one worker."""
 
@@ -104,13 +145,14 @@ class FixtureTransport:
         state: str = "initial",
     ) -> None:
         self.exchanges = load_exchanges()
+        self.exchanges.append(_single_stock(self.exchanges))
         # The SDK sends a configured accountSeq even for public market data.
         for exchange in self.exchanges:
             if exchange.origin == "api" and exchange.account is None:
                 exchange.account = default_account
         self.state = state
-        if state in SCENARIOS:
-            self.exchanges = load_exchanges(FIXTURES / V11) + self.exchanges
+        if state in SCENARIO_PACKS:
+            self.exchanges = load_exchanges(FIXTURES / SCENARIO_PACKS[state]) + self.exchanges
         self.trace = trace
         self.mock_orders = mock_orders
         self.lock = Lock()

@@ -1,0 +1,9 @@
+{
+  "modify_field": [
+    "modify_order",
+    "",
+    {
+      "confirm_high_value_order": "Set true only if the user explicitly approves this modification as high value. Omit for ordinary approvals."
+    }
+  ]
+}

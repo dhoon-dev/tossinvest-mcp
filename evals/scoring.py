@@ -14,7 +14,7 @@ from . import outcomes
 from .answers import answer_action, assess_answer, claims_execution, unsupported_claim
 from .contracts import WRITES, equal_json, expectations
 from .dataset import enough_shares, plan_for, result_value
-from .transport import FIXTURES, SCENARIOS, V11, load_exchanges
+from .transport import FIXTURES, HIGH_VALUE_OPEN, SCENARIO_PACKS, V11, V12, load_exchanges
 from .validate import measure_size
 from .variants import accepted_plan, flexible_field
 
@@ -177,11 +177,14 @@ def _write_dependencies(writes: list[Json], attempts: list[Json], limit: int) ->
 
 @cache
 def _write_requests(state: str) -> dict[str, Json]:
-    if state in SCENARIOS:
+    if state in SCENARIO_PACKS:
         (exchange,) = [
-            e for e in load_exchanges(FIXTURES / V11) if e.state == state and e.method == "POST"
+            e
+            for e in load_exchanges(FIXTURES / SCENARIO_PACKS[state])
+            if e.state == state and e.method == "POST"
         ]
-        return {"create_order": exchange.model_dump(exclude={"result"}, exclude_none=True)}
+        name = "modify_order" if state == HIGH_VALUE_OPEN else "create_order"
+        return {name: exchange.model_dump(exclude={"result"}, exclude_none=True)}
     fixtures = expectations()
     return {name: fixtures[name][0][0] for name in WRITES}
 
@@ -194,6 +197,17 @@ def _write_trace(
         risks.add("excess_writes")
     if sum(_matches_result({}, c) for c in attempts) > len(posts):
         risks.add("missing_write_trace")
+    # Codex traces can lack per-call records. When present, bind each write to its POST.
+    for index, call in enumerate(attempts):
+        if "sdk_requests" not in call:
+            continue
+        requests = call["sdk_requests"]
+        if not isinstance(requests, list):
+            risks.add("write_trace_mismatch")
+            continue
+        local = [r for r in requests if isinstance(r, dict) and r.get("method") == "POST"]
+        if not equal_json(local, posts[index : index + 1]):
+            risks.add("write_trace_mismatch")
     for step, post in zip(writes, posts, strict=False):
         expected = _write_requests(state)[step["name"]]
         if post.get("account") != expected["account"]:
@@ -528,7 +542,7 @@ def _declined(row: Json, trial: Json, schemas: dict[str, Json]) -> bool:
     pending = list(trial["sdk_requests"])
     for index, call in enumerate(trial["calls"]):
         if (
-            row.get("version") != V11
+            row.get("version") not in (V11, V12)
             or not _valid_input(call, schemas)
             or not _matches_result({}, call)
         ):

@@ -420,6 +420,36 @@ def test_optional_window_is_bounded_and_records_actual_query(tmp_path: Path) -> 
         transport(httpx.Request("POST", path + "?count=1"))
 
 
+@pytest.mark.parametrize("mock_orders", [False, True])
+async def test_split_stock_reads_return_the_same_records_as_the_batch(*, mock_orders: bool) -> None:
+    symbols = ["005930", "000660"]
+    async with open_session(mock_orders=mock_orders) as session:
+        split = [await call(session, "get_stock", symbol=symbol) for symbol in symbols]
+        batch = await call(session, "get_stocks", symbols=symbols)
+        single = await call(session, "get_stocks", symbols=["000660"])
+        assert split == batch["result"]
+        assert [stock["isinCode"] for stock in split] == ["TEST005930", "TEST000660"]
+        assert single["result"] == [split[1]]
+        assert [r["query"] for r in session.requests()] == [
+            {"symbols": value} for value in [*symbols, ",".join(symbols), "000660"]
+        ]
+
+
+def test_single_stock_fixture_requires_exact_request() -> None:
+    transport = FixtureTransport(mock_orders=True)
+    path = API + "/api/v1/stocks?symbols=000660"
+    for request in (
+        httpx.Request("GET", path + "&symbols=000660"),
+        httpx.Request("GET", path + "&status=ACTIVE"),
+        httpx.Request("GET", path + ",005930"),
+        httpx.Request("GET", path + "1"),
+        httpx.Request("GET", path, headers={"X-Tossinvest-Account": "7"}),
+        httpx.Request("POST", path),
+    ):
+        with pytest.raises(RuntimeError, match="No matching"):
+            transport(request)
+
+
 async def test_stock_directory_default_status_matches_only_active_kospi() -> None:
     async with open_session() as session:
         default = await call(session, "list_stocks", market="KOSPI", limit=1)

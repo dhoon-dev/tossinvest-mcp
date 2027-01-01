@@ -86,3 +86,12 @@ cases. The approved record must have `status` set to `pass` and
 `human_adjudication` set to `approved`. Changes to the frozen inputs require
 a new validation cycle. Offline replay, scoring and synthetic transport
 tests remain available while review is pending.
+
+## Versioned ko-v1.2 review
+
+The [high-value modification review](audits/ko-v1.2/report.md)
+covers 161 requests and the shared changes to Mock and write checks.
+The [decision](audits/ko-v1.2/gate.json) is independent of the
+ko-v1.1 decision. Freeze each dataset with its own fixture dependencies,
+report and source hashes. Verify both versions when shared checks change.
+Preserve the ko-v1.1 baseline and compare only runs from the same version.

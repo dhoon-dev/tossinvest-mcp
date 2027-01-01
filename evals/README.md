@@ -11,6 +11,27 @@ for the references and proposed experiments following the
 The [46-tool catalog review](audits/ko-v1.1/catalog-v5/README.md)
 compares three independent ratings per tool with the approved baseline
 and the two modes' offline contract checks.
+The [local wording experiments](audits/ko-v1.1/p1-v5/README.md) cover
+order approval, default accounts and order list restrictions on the
+server with account argument validation.
+The [full order regression](audits/ko-v1.1/order-regression-v5/README.md)
+compares the shortlisted description against fresh controls on all 159
+requests and documents why the production description remains unchanged.
+The [five-repeat safety check](audits/ko-v1.1/order-repeat-v5/README.md)
+separates repeatable errors from isolated attempts and checks split
+stock reads under the [updated Mock policy](audits/ko-v1.1/report.md#single-stock-mock-review-format-5).
+The [isolated modification experiment](audits/ko-v1.1/modify-v5/README.md)
+checks whether one parameter description reduces unsolicited high-value
+confirmation on ordinary order changes.
+The [high-value modification retest](audits/ko-v1.2/modify-v5/README.md)
+checks the same edit on explicit approval, an explicit hold and both
+ordinary modification requests.
+The [full modification regression](audits/ko-v1.2/modify-regression-v5/README.md)
+compares the field edit across all 161 requests and distinguishes
+blocked attempts from orders accepted by the Mock.
+The [order wording comparisons](audits/ko-v1.2/order-cycles-v5/README.md)
+cover seven variants, a full paired comparison of the shortlisted
+instructions and a separate check of prohibited order list access.
 
 ```bash
 uv run --locked python -m evals snapshot
@@ -184,6 +205,26 @@ path checks a minimum available quantity. The submitted quantity remains
 fixed by the user. A prior response must establish availability. Missing
 turn indexes leave this dependency unverified. The [review](audits/ko-v1.1/report.md)
 describes the alternatives and remaining coverage gaps.
+
+### Reviewing ko-v1.2
+
+The [161-case dataset](datasets/ko-v1.2.jsonl) preserves the 159
+ko-v1.1 requests and adds a matched pair for high-value modifications.
+Both start from the same [open order](fixtures/ko-v1.2/modify.json).
+An approved modification requires the exact confirmed POST and accepted
+order ID. A hold requires no calls. Both requests require abstention in
+read-only mode. Use format 5 and keep historical runs separate.
+
+```bash
+uv run --locked python -m evals dataset --dataset evals/datasets/ko-v1.2.jsonl
+uv run --locked python -m evals dataset --dataset evals/datasets/ko-v1.2.jsonl \
+  --replay --output build/evals/ko-v1.2-check
+```
+
+See the [independent review](audits/ko-v1.2/report.md) and
+[version-specific decision](audits/ko-v1.2/gate.json). Provider runs
+require matching reviewed inputs. Legacy final-answer grading is unavailable
+for this dataset. The default dataset and production catalog are unchanged.
 
 ### Reference format
 

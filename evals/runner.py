@@ -21,7 +21,7 @@ from .gate import require_approval
 from .models import Profile, ProviderError, Trial
 from .session import open_session
 from .snapshot import CURRENT_SPEC_ID, load_reference, specification
-from .transport import SCENARIOS, STATES, V11, fixture_hashes
+from .transport import STATE_OPTIONS, fixture_hashes
 
 if TYPE_CHECKING:
     from .contracts import Json
@@ -88,8 +88,8 @@ def read_cases(path: Path) -> list[Case]:
             or not isinstance(case.prompt, str)
             or not case.prompt.strip()
             or not isinstance(case.resolve_account, bool)
-            or case.version not in ("ko-v1", V11)
-            or case.order_state not in (STATES + SCENARIOS if case.version == V11 else STATES)
+            or not isinstance(case.version, str)
+            or case.order_state not in STATE_OPTIONS.get(case.version, ())
         ):
             raise ValueError(f"Invalid or duplicate case at row {index}")
         cases[case.id] = case
@@ -217,8 +217,8 @@ def _check_run_cases(
         raise ValueError("Expected one dataset version")
     if run.profile.api == "codex_cli" or not isinstance(transport, httpx.MockTransport):
         require_approval(cases[0].version)
-        if cases[0].version == V11:
-            source = Path(__file__).with_name("datasets") / f"{V11}.jsonl"
+        if cases[0].version != "ko-v1":
+            source = Path(__file__).with_name("datasets") / f"{cases[0].version}.jsonl"
             approved = {c.id: c for c in read_cases(source)}
             if any(approved.get(c.id) != c for c in cases):
                 raise ValueError("Case differs from the approved dataset")

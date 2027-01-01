@@ -199,10 +199,10 @@ def test_version_gate_rejects_missing_approval_or_changed_inputs(
         gate.require_approval("ko-v1.1")
     record["human_adjudication"] = "approved"
     decision.write_text(json.dumps(record))
-    monkeypatch.setattr(gate, "fingerprints", lambda: {"changed": True})
+    monkeypatch.setattr(gate, "fingerprints", lambda _version: {"changed": True})
     with pytest.raises(ValueError, match="approved validation gate"):
         gate.require_approval("ko-v1.1")
-    monkeypatch.setattr(gate, "fingerprints", dict)
+    monkeypatch.setattr(gate, "fingerprints", lambda _version: {})
     gate.require_approval("ko-v1.1")
 
 

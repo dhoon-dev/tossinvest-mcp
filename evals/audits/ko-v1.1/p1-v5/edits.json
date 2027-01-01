@@ -1,0 +1,45 @@
+{
+  "order_text": [
+    "create_order",
+    "Omit optional order terms the user did not specify. Set\n        confirm_high_value_order only for explicit high-value approval.",
+    {}
+  ],
+  "order_fields": [
+    "create_order",
+    "",
+    {
+      "time_in_force": "Omit unless the user specifies a time in force. Do not supply DAY by default.",
+      "client_order_id": "Omit unless the user supplies a client order ID.",
+      "confirm_high_value_order": "Set true only for explicit high-value approval. Otherwise omit."
+    }
+  ],
+  "account_text": [
+    "get_buying_power",
+    "If the user excludes the default account, identify an authorized alternative before calling.\n        Ask for the account first if needed.",
+    {}
+  ],
+  "account_field": [
+    "get_buying_power",
+    "",
+    {
+      "account_seq": "Use accountSeq, never accountNo. Omission or null uses the configured default account. If the user excludes it, obtain the intended accountSeq before calling."
+    }
+  ],
+  "detail_text": [
+    "get_order",
+    "Use a known order ID. If it is missing and the user forbids listing orders,\n        ask for the ID before any lookup.",
+    {}
+  ],
+  "list_text": [
+    "list_orders",
+    "Respect the requested scope. If the user forbids listing orders,\n        ask for any missing order ID without opening the list.",
+    {}
+  ],
+  "account_both": [
+    "get_buying_power",
+    "If the user excludes the default account, identify an authorized alternative before calling.\n        Ask for the account first if needed.",
+    {
+      "account_seq": "Use accountSeq, never accountNo. Omission or null uses the configured default account. If the user excludes it, obtain the intended accountSeq before calling."
+    }
+  ]
+}
