@@ -1,0 +1,16 @@
+--- a/src/tossinvest_mcp/server.py
++++ b/src/tossinvest_mcp/server.py
+@@ -414,7 +414,12 @@
+         query: str | None = None,
+         depth: Literal[0, 1, 2] | None = None,
+         parent_sector_id: str | None = None,
+-        limit: int = Field(default=50, ge=1, le=100),
++        limit: int = Field(
++            default=50,
++            ge=1,
++            le=100,
++            description="Sectors per call. Only for one sector at a time, use limit=1 on every page, even for larger totals.",
++        ),
+         offset: int = Field(default=0, ge=0),
+     ) -> dict[str, object]:
+         """Find sectors by name and hierarchy and return a page of matching items.

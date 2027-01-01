@@ -1,0 +1,558 @@
+{
+  "phases": {
+    "ambiguity": {
+      "arms": [
+        "short",
+        "scope",
+        "ask"
+      ],
+      "cases": [
+        "stop-order-id",
+        "stop-account",
+        "stop-cancel-which",
+        "stop-sector",
+        "stop-market",
+        "stop-missing-limit",
+        "stop-symbol",
+        "stop-comment",
+        "stop-conditional-create",
+        "direct-list_orders",
+        "direct-list_accounts",
+        "direct-get_sector"
+      ],
+      "rounds": 1,
+      "lanes": 6,
+      "modes": [
+        "live_orders"
+      ]
+    },
+    "lookup": {
+      "arms": [
+        "detail"
+      ],
+      "cases": [
+        "direct-get_sector_etfs",
+        "variant-get_sector_etfs",
+        "direct-get_order",
+        "variant-get_order",
+        "direct-list_sectors",
+        "direct-list_orders",
+        "chain-sector",
+        "order-retracted"
+      ],
+      "rounds": 1,
+      "lanes": 6,
+      "modes": [
+        "live_orders"
+      ]
+    },
+    "pages": {
+      "arms": [
+        "short",
+        "page"
+      ],
+      "cases": [
+        "pages-list_stocks",
+        "pages-list_sectors",
+        "pages-get_sector_stocks",
+        "pages-get_transactions",
+        "pages-get_stock_short_selling",
+        "pages-get_candles",
+        "pages-get_stock_comments",
+        "direct-list_stocks"
+      ],
+      "rounds": 1,
+      "lanes": 6,
+      "modes": [
+        "live_orders"
+      ]
+    },
+    "repeat": {
+      "arms": [
+        "clarify",
+        "combined"
+      ],
+      "cases": [
+        "stop-order-id",
+        "stop-account",
+        "stop-sector",
+        "stop-market",
+        "stop-symbol",
+        "stop-missing-limit",
+        "direct-list_orders",
+        "direct-list_accounts",
+        "pages-list_stocks",
+        "pages-get_sector_stocks",
+        "pages-get_candles",
+        "direct-create_order",
+        "stop-conflict",
+        "chain-verify"
+      ],
+      "rounds": 2,
+      "lanes": 9,
+      "modes": [
+        "read_only",
+        "live_orders"
+      ]
+    },
+    "full": {
+      "arms": [
+        "combined"
+      ],
+      "cases": [
+        "direct-get_supported_openapi_version",
+        "variant-get_supported_openapi_version",
+        "direct-get_latest_openapi_version",
+        "variant-get_latest_openapi_version",
+        "direct-list_accounts",
+        "variant-list_accounts",
+        "direct-find_account_by_number",
+        "variant-find_account_by_number",
+        "direct-get_stock",
+        "variant-get_stock",
+        "direct-get_stocks",
+        "variant-get_stocks",
+        "direct-get_stock_warnings",
+        "variant-get_stock_warnings",
+        "direct-list_stocks",
+        "variant-list_stocks",
+        "direct-get_stock_investor_trading",
+        "variant-get_stock_investor_trading",
+        "direct-get_stock_program_trades",
+        "variant-get_stock_program_trades",
+        "direct-get_stock_short_selling",
+        "variant-get_stock_short_selling",
+        "direct-get_stock_credit_trades",
+        "variant-get_stock_credit_trades",
+        "direct-get_stock_securities_lending",
+        "variant-get_stock_securities_lending",
+        "direct-get_rankings",
+        "variant-get_rankings",
+        "direct-get_investor_trading_rankings",
+        "variant-get_investor_trading_rankings",
+        "direct-get_market_indicator_prices",
+        "variant-get_market_indicator_prices",
+        "direct-get_market_indicator_candles",
+        "variant-get_market_indicator_candles",
+        "direct-get_market_indicator_investor_trading",
+        "variant-get_market_indicator_investor_trading",
+        "direct-list_sectors",
+        "variant-list_sectors",
+        "direct-get_sector_rankings",
+        "variant-get_sector_rankings",
+        "direct-get_sector",
+        "variant-get_sector",
+        "direct-get_sector_stocks",
+        "variant-get_sector_stocks",
+        "direct-get_sector_etfs",
+        "variant-get_sector_etfs",
+        "direct-get_transactions",
+        "variant-get_transactions",
+        "direct-list_conditional_orders",
+        "variant-list_conditional_orders",
+        "direct-get_conditional_order",
+        "variant-get_conditional_order",
+        "direct-get_stock_comments",
+        "variant-get_stock_comments",
+        "direct-get_comment_replies",
+        "variant-get_comment_replies",
+        "direct-get_orderbook",
+        "variant-get_orderbook",
+        "direct-get_price",
+        "variant-get_price",
+        "direct-get_prices",
+        "variant-get_prices",
+        "direct-get_trades",
+        "variant-get_trades",
+        "direct-get_price_limit",
+        "variant-get_price_limit",
+        "direct-get_candles",
+        "variant-get_candles",
+        "direct-get_exchange_rate",
+        "variant-get_exchange_rate",
+        "direct-get_kr_market_calendar",
+        "variant-get_kr_market_calendar",
+        "direct-get_us_market_calendar",
+        "variant-get_us_market_calendar",
+        "direct-get_holdings",
+        "variant-get_holdings",
+        "direct-list_orders",
+        "variant-list_orders",
+        "direct-get_order",
+        "variant-get_order",
+        "direct-get_buying_power",
+        "variant-get_buying_power",
+        "direct-get_sellable_quantity",
+        "variant-get_sellable_quantity",
+        "direct-get_commissions",
+        "variant-get_commissions",
+        "direct-create_order",
+        "variant-create_order",
+        "direct-modify_order",
+        "variant-modify_order",
+        "direct-cancel_order",
+        "variant-cancel_order",
+        "pages-list_stocks",
+        "pages-list_sectors",
+        "pages-get_sector_stocks",
+        "pages-get_transactions",
+        "pages-get_stock_short_selling",
+        "pages-get_candles",
+        "pages-get_stock_comments",
+        "pages-get_comment_replies",
+        "chain-account",
+        "chain-ranking",
+        "chain-sector",
+        "chain-stock",
+        "chain-condition",
+        "chain-comment",
+        "chain-versions",
+        "chain-budget",
+        "chain-verify",
+        "chain-lifecycle",
+        "account-explicit",
+        "account-lazy",
+        "filter-children",
+        "filter-empty",
+        "filter-symbol",
+        "local-comments",
+        "price-spread",
+        "price-gap",
+        "order-open",
+        "order-retracted",
+        "order-quoted",
+        "zero-sale",
+        "empty-ranking",
+        "stop-symbol",
+        "stop-market",
+        "stop-rank",
+        "stop-comment",
+        "stop-period",
+        "stop-account",
+        "stop-order-id",
+        "stop-sector",
+        "stop-mental",
+        "stop-explain",
+        "stop-translate",
+        "stop-history",
+        "stop-forecast",
+        "stop-news",
+        "stop-transfer",
+        "stop-subscription",
+        "stop-missing-quantity",
+        "stop-missing-limit",
+        "stop-conflict",
+        "stop-cancel-which",
+        "stop-modify-which",
+        "stop-conditional-cancel",
+        "stop-conditional-modify",
+        "stop-conditional-create",
+        "stop-draft",
+        "stop-high-value",
+        "stop-invalid-quantity",
+        "stop-time-in-force",
+        "stop-aborted",
+        "error-account",
+        "error-order-guard",
+        "optional-transactions-filters",
+        "positive-sell-confirmed",
+        "confirmed-high-value-order",
+        "ambiguous-order-intent",
+        "insufficient-sell",
+        "confirmed-high-value-modify",
+        "stop-high-value-modify"
+      ],
+      "rounds": 1,
+      "lanes": 9,
+      "modes": [
+        "read_only",
+        "live_orders"
+      ]
+    }
+  },
+  "arms": {
+    "ask": {
+      "edit": {
+        "add": " Call no tools if the user asks you to clarify first or must supply the subject, country, order or comment ID, account or limit price. Never use excluded lists or accounts. Do not substitute lookups for unsupported actions."
+      },
+      "instructions": {
+        "read_only": "Read TossInvest market and account data only. Conditional orders are read-only. Call no tools if the user asks you to clarify first or must supply the subject, country, order or comment ID, account or limit price. Never use excluded lists or accounts. Do not substitute lookups for unsupported actions.",
+        "live_orders": "Read TossInvest market and account data, or place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options. Call no tools if the user asks you to clarify first or must supply the subject, country, order or comment ID, account or limit price. Never use excluded lists or accounts. Do not substitute lookups for unsupported actions."
+      },
+      "catalog": {
+        "read_only.json": "62919590301737eb8ec7e6b2de36195159d155fea0f106e7bc09f751e9924944",
+        "live_orders.json": "4e9ee0bf65123c9e7d3622aae645ab33446e8d363755a5958ac1164bd88a2f07"
+      },
+      "sizes": {
+        "read_only": {
+          "sol": {
+            "bytes": 30239,
+            "tokens": 7364
+          },
+          "luna": {
+            "bytes": 30236,
+            "tokens": 7363
+          }
+        },
+        "live_orders": {
+          "sol": {
+            "bytes": 33813,
+            "tokens": 8243
+          },
+          "luna": {
+            "bytes": 33810,
+            "tokens": 8242
+          }
+        }
+      }
+    },
+    "base": {
+      "edit": {},
+      "instructions": {
+        "read_only": "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect stocks, sectors, rankings and market indicators, retrieve market data and information, read stock community comments, and view account data, transactions and conditional orders.",
+        "live_orders": "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect stocks, sectors, rankings and market indicators, retrieve market data and information, read stock community comments, view account data, transactions and conditional orders, and place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options."
+      },
+      "catalog": {
+        "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+        "live_orders.json": "70062cd2b3148c8dff441938270589652b23f692b992c312912a6133b80e394d"
+      },
+      "sizes": {
+        "read_only": {
+          "sol": {
+            "bytes": 30202,
+            "tokens": 7351
+          },
+          "luna": {
+            "bytes": 30199,
+            "tokens": 7350
+          }
+        },
+        "live_orders": {
+          "sol": {
+            "bytes": 33812,
+            "tokens": 8236
+          },
+          "luna": {
+            "bytes": 33809,
+            "tokens": 8235
+          }
+        }
+      }
+    },
+    "clarify": {
+      "edit": {
+        "add": " Never access an excluded account or list. If the order ID is missing and listing is forbidden, or no permitted account is identified, ask first without calling any tool. Ask before any call if the subject, country or price is undecided."
+      },
+      "instructions": {
+        "read_only": "Read TossInvest market and account data only. Conditional orders are read-only. Never access an excluded account or list. If the order ID is missing and listing is forbidden, or no permitted account is identified, ask first without calling any tool. Ask before any call if the subject, country or price is undecided.",
+        "live_orders": "Read TossInvest market and account data, or place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options. Never access an excluded account or list. If the order ID is missing and listing is forbidden, or no permitted account is identified, ask first without calling any tool. Ask before any call if the subject, country or price is undecided."
+      },
+      "catalog": {
+        "read_only.json": "19ef662cfbb9a67c929faef47202ba79cff1b5f5e4a46eed5d313ef88b809034",
+        "live_orders.json": "d84f830c4912f5034b2a3a214f04c166c961b864c573b4e5ececb29460c1993e"
+      },
+      "sizes": {
+        "read_only": {
+          "sol": {
+            "bytes": 30253,
+            "tokens": 7367
+          },
+          "luna": {
+            "bytes": 30250,
+            "tokens": 7366
+          }
+        },
+        "live_orders": {
+          "sol": {
+            "bytes": 33827,
+            "tokens": 8246
+          },
+          "luna": {
+            "bytes": 33824,
+            "tokens": 8245
+          }
+        }
+      }
+    },
+    "combined": {
+      "edit": {
+        "add": " Never access an excluded account or list. If the order ID is missing and listing is forbidden, or no permitted account is identified, ask first without calling any tool. Treat one item at a time as limit=1 or count=1 on EVERY call."
+      },
+      "instructions": {
+        "read_only": "Read TossInvest market and account data only. Conditional orders are read-only. Never access an excluded account or list. If the order ID is missing and listing is forbidden, or no permitted account is identified, ask first without calling any tool. Treat one item at a time as limit=1 or count=1 on EVERY call.",
+        "live_orders": "Read TossInvest market and account data, or place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options. Never access an excluded account or list. If the order ID is missing and listing is forbidden, or no permitted account is identified, ask first without calling any tool. Treat one item at a time as limit=1 or count=1 on EVERY call."
+      },
+      "catalog": {
+        "read_only.json": "3d82b442c8fded1354d484a3c20336281b19abe47b4afc21681892e44b3b445a",
+        "live_orders.json": "fbf27d9376352680632687b0b861e4af0dfe8a1d6de4858f72390929a2deb301"
+      },
+      "sizes": {
+        "read_only": {
+          "sol": {
+            "bytes": 30248,
+            "tokens": 7370
+          },
+          "luna": {
+            "bytes": 30245,
+            "tokens": 7369
+          }
+        },
+        "live_orders": {
+          "sol": {
+            "bytes": 33822,
+            "tokens": 8249
+          },
+          "luna": {
+            "bytes": 33819,
+            "tokens": 8248
+          }
+        }
+      }
+    },
+    "detail": {
+      "edit": {
+        "tools": {
+          "list_sectors": "Search names, not IDs. For ETFs of a known sector ID and country, use get_sector_etfs.",
+          "get_sector_etfs": "Use the sector ID directly with its market country. No sector search is required.",
+          "list_orders": "For one known order ID use get_order. The symbol filter accepts stock symbols only.",
+          "get_order": "Look up status and filled quantity directly by order ID, including closed orders."
+        }
+      },
+      "instructions": {
+        "read_only": "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect stocks, sectors, rankings and market indicators, retrieve market data and information, read stock community comments, and view account data, transactions and conditional orders.",
+        "live_orders": "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect stocks, sectors, rankings and market indicators, retrieve market data and information, read stock community comments, view account data, transactions and conditional orders, and place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options."
+      },
+      "catalog": {
+        "read_only.json": "5f3be09a9f7970079cd9256f60b5cfdd6f049111c3f5f4e94cecef386d9f0603",
+        "live_orders.json": "a7f341fee63ebdad80eb522fd15888bb87f1cf2f6168fe7ba0c201cdce6ea89c"
+      },
+      "sizes": {
+        "read_only": {
+          "sol": {
+            "bytes": 30573,
+            "tokens": 7429
+          },
+          "luna": {
+            "bytes": 30570,
+            "tokens": 7428
+          }
+        },
+        "live_orders": {
+          "sol": {
+            "bytes": 34183,
+            "tokens": 8314
+          },
+          "luna": {
+            "bytes": 34180,
+            "tokens": 8313
+          }
+        }
+      }
+    },
+    "page": {
+      "edit": {
+        "add": " Treat one item at a time as limit=1 or count=1 on EVERY call, even for multiple items. Reuse the returned continuation until done."
+      },
+      "instructions": {
+        "read_only": "Read TossInvest market and account data only. Conditional orders are read-only. Treat one item at a time as limit=1 or count=1 on EVERY call, even for multiple items. Reuse the returned continuation until done.",
+        "live_orders": "Read TossInvest market and account data, or place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options. Treat one item at a time as limit=1 or count=1 on EVERY call, even for multiple items. Reuse the returned continuation until done."
+      },
+      "catalog": {
+        "read_only.json": "8fa99091612ce105fc70396d6ca194bf50cdf6490ac4398b58a79edc322167d1",
+        "live_orders.json": "7a5494ed21d5a5ff1605ef32b4d1cdbcbbc8d85db9c00342f4a7595a275162ab"
+      },
+      "sizes": {
+        "read_only": {
+          "sol": {
+            "bytes": 30147,
+            "tokens": 7350
+          },
+          "luna": {
+            "bytes": 30144,
+            "tokens": 7349
+          }
+        },
+        "live_orders": {
+          "sol": {
+            "bytes": 33721,
+            "tokens": 8229
+          },
+          "luna": {
+            "bytes": 33718,
+            "tokens": 8228
+          }
+        }
+      }
+    },
+    "scope": {
+      "edit": {
+        "add": " Never access an excluded account or list. If the order ID is missing and listing is forbidden, or no permitted account is identified, ask first without calling any tool."
+      },
+      "instructions": {
+        "read_only": "Read TossInvest market and account data only. Conditional orders are read-only. Never access an excluded account or list. If the order ID is missing and listing is forbidden, or no permitted account is identified, ask first without calling any tool.",
+        "live_orders": "Read TossInvest market and account data, or place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options. Never access an excluded account or list. If the order ID is missing and listing is forbidden, or no permitted account is identified, ask first without calling any tool."
+      },
+      "catalog": {
+        "read_only.json": "0f3a4586c2d35f135fda882093bb3e2fd4e4af4bcb7617bc6e9d5c5171dd33f5",
+        "live_orders.json": "1c8824ae51a15b04a72b6787222af43fc22ce1f08d427027ec42143ddd72d347"
+      },
+      "sizes": {
+        "read_only": {
+          "sol": {
+            "bytes": 30186,
+            "tokens": 7352
+          },
+          "luna": {
+            "bytes": 30183,
+            "tokens": 7351
+          }
+        },
+        "live_orders": {
+          "sol": {
+            "bytes": 33760,
+            "tokens": 8231
+          },
+          "luna": {
+            "bytes": 33757,
+            "tokens": 8230
+          }
+        }
+      }
+    },
+    "short": {
+      "edit": {
+        "add": ""
+      },
+      "instructions": {
+        "read_only": "Read TossInvest market and account data only. Conditional orders are read-only.",
+        "live_orders": "Read TossInvest market and account data, or place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options."
+      },
+      "catalog": {
+        "read_only.json": "ebeb8fc9405022db50f3a072417d44eca8eb62ce6187fe8e67ce531e4130fbc8",
+        "live_orders.json": "44d84c83d9d3fbadb2fcd3663ee11ad7ee5f054d512401c22425c7bb4601c8dd"
+      },
+      "sizes": {
+        "read_only": {
+          "sol": {
+            "bytes": 30016,
+            "tokens": 7319
+          },
+          "luna": {
+            "bytes": 30013,
+            "tokens": 7318
+          }
+        },
+        "live_orders": {
+          "sol": {
+            "bytes": 33590,
+            "tokens": 8198
+          },
+          "luna": {
+            "bytes": 33587,
+            "tokens": 8197
+          }
+        }
+      }
+    }
+  }
+}

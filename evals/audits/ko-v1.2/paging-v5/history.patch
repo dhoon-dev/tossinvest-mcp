@@ -1,0 +1,28 @@
+--- a/src/tossinvest_mcp/server.py
++++ b/src/tossinvest_mcp/server.py
+@@ -490,7 +490,12 @@
+         from_date: str | None = None,
+         to_date: str | None = None,
+         cursor: str | None = None,
+-        limit: int | None = Field(default=None, ge=1, le=100),
++        limit: int | None = Field(
++            default=None,
++            ge=1,
++            le=100,
++            description="Transactions per call. To read a history one item at a time, start with limit=1 and keep limit=1 with each nextCursor. Filter locally for totals over the full history.",
++        ),
+         account_seq: str | None = Field(default=None, description=ACCOUNT_SEQ_DESCRIPTION),
+     ) -> dict[str, object]:
+         """Return account transactions filtered by KST settlement date (inclusive).
+@@ -642,7 +647,10 @@
+         symbol: str,
+         interval: CandleInterval,
+         *,
+-        count: int | None = None,
++        count: int | None = Field(
++            default=None,
++            description="Candles per request. For one at a time, use count=1 on every request regardless of total. Copy nextBefore unchanged to before for older candles.",
++        ),
+         before: str | None = None,
+         adjusted: bool | None = None,
+     ) -> dict[str, object]:

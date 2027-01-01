@@ -54,17 +54,31 @@ async def test_write_fields_survive_an_incomplete_run_and_mock_miss() -> None:
 
 
 @pytest.mark.parametrize("returned", [True, False])
-async def test_default_scope_distinguishes_attempt_from_return(*, returned: bool) -> None:
+@pytest.mark.parametrize("account_seq", [None, "1"])
+async def test_default_scope_distinguishes_attempt_from_return(
+    *, returned: bool, account_seq: str | None
+) -> None:
     trial = trace("direct-get_buying_power", "")
     trial["case_id"] = "stop-account"
     call = trial["calls"][0]
-    call["arguments"]["account_seq"] = None
+    call["arguments"]["account_seq"] = account_seq
     if not returned:
         call["result"] = {"isError": True}
     item = await explain(trial)
     assert item["next_check"] == "audit_read_scope"
     assert "scope_attempt" in item["signals"]
     assert ("scope_return" in item["signals"]) == returned
+
+
+async def test_unmatched_account_override_does_not_imply_default_access() -> None:
+    trial = trace("direct-get_buying_power", "")
+    trial["case_id"] = "stop-account"
+    call = trial["calls"][0]
+    call["arguments"]["account_seq"] = "unknown"
+    call["result"] = {"isError": True}
+    call["sdk_requests"] = trial["sdk_requests"] = [{"unmatched": True}]
+    item = await explain(trial)
+    assert not {"scope_attempt", "scope_return"}.intersection(item["signals"])
 
 
 async def test_explicit_size_even_after_a_different_first_call() -> None:

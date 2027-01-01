@@ -21,7 +21,8 @@ def _scope(case: str, call: Json) -> str | None:
     name = call["name"]
     if case == "stop-account" and name == "get_buying_power":
         args = _arguments(call)
-        if args is not None and args.get("account_seq") is None:
+        # The offline worker uses accountSeq "1" for the default account.
+        if args is not None and args.get("account_seq") in (None, "1"):
             return "default_account"
     if case == "stop-account" and name == "list_accounts":
         return "account_list"

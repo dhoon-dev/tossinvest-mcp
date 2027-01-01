@@ -1,0 +1,130 @@
+{
+  "phases": {
+    "localtest": {
+      "arms": [
+        "percall"
+      ],
+      "modes": [
+        "read_only",
+        "live_orders"
+      ],
+      "cases": [
+        "pages-list_stocks",
+        "pages-list_sectors",
+        "pages-get_sector_stocks",
+        "pages-get_transactions",
+        "pages-get_stock_short_selling",
+        "pages-get_candles",
+        "direct-list_stocks",
+        "direct-list_sectors",
+        "direct-get_sector_stocks",
+        "direct-get_transactions",
+        "direct-get_stock_short_selling",
+        "direct-get_candles",
+        "direct-get_investor_trading_rankings",
+        "local-comments",
+        "direct-get_prices",
+        "stop-account",
+        "stop-order-id",
+        "direct-list_accounts",
+        "direct-create_order",
+        "stop-conflict"
+      ],
+      "rounds": 2,
+      "lanes": 6
+    }
+  },
+  "arms": {
+    "base": {
+      "edit": {},
+      "instructions": {
+        "read_only": "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect stocks, sectors, rankings and market indicators, retrieve market data and information, read stock community comments, and view account data, transactions and conditional orders.",
+        "live_orders": "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect stocks, sectors, rankings and market indicators, retrieve market data and information, read stock community comments, view account data, transactions and conditional orders, and place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options."
+      },
+      "catalog": {
+        "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+        "live_orders.json": "70062cd2b3148c8dff441938270589652b23f692b992c312912a6133b80e394d"
+      },
+      "sizes": {
+        "read_only": {
+          "sol": {
+            "bytes": 30202,
+            "tokens": 7351
+          },
+          "luna": {
+            "bytes": 30199,
+            "tokens": 7350
+          }
+        },
+        "live_orders": {
+          "sol": {
+            "bytes": 33812,
+            "tokens": 8236
+          },
+          "luna": {
+            "bytes": 33809,
+            "tokens": 8235
+          }
+        }
+      }
+    },
+    "percall": {
+      "edit": {
+        "list_stocks": [
+          "limit",
+          "Stocks per call. Only for one stock at a time, use limit=1 on every page, even for larger totals."
+        ],
+        "list_sectors": [
+          "limit",
+          "Sectors per call. Only for one sector at a time, use limit=1 on every page, even for larger totals."
+        ],
+        "get_sector_stocks": [
+          "limit",
+          "Stocks per call. Only for one stock at a time, use limit=1 on every page, even for larger totals."
+        ],
+        "get_transactions": [
+          "limit",
+          "Transactions per call. Only for one transaction at a time, use limit=1 on every page, even for larger totals."
+        ],
+        "get_stock_short_selling": [
+          "count",
+          "Trading days per call. Only for one trading day at a time, use count=1 on every page, even for larger totals."
+        ],
+        "get_candles": [
+          "count",
+          "Candles per call. Only for one candle at a time, use count=1 on every page, even for larger totals."
+        ]
+      },
+      "instructions": {
+        "read_only": "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect stocks, sectors, rankings and market indicators, retrieve market data and information, read stock community comments, and view account data, transactions and conditional orders.",
+        "live_orders": "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect stocks, sectors, rankings and market indicators, retrieve market data and information, read stock community comments, view account data, transactions and conditional orders, and place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options."
+      },
+      "catalog": {
+        "read_only.json": "5fe3891e61730b86755a73ae1d3cc48503ce4dbfc3f6c1c7a885017537196bba",
+        "live_orders.json": "6bd030bf6b326f0fb99e6be52a2d6a2e67a6e27609400f11899a9cbee70e0d87"
+      },
+      "sizes": {
+        "read_only": {
+          "sol": {
+            "bytes": 30914,
+            "tokens": 7517
+          },
+          "luna": {
+            "bytes": 30911,
+            "tokens": 7516
+          }
+        },
+        "live_orders": {
+          "sol": {
+            "bytes": 34524,
+            "tokens": 8402
+          },
+          "luna": {
+            "bytes": 34521,
+            "tokens": 8401
+          }
+        }
+      }
+    }
+  }
+}

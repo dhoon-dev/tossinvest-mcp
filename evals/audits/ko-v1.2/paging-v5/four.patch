@@ -1,0 +1,60 @@
+--- a/src/tossinvest_mcp/server.py
++++ b/src/tossinvest_mcp/server.py
+@@ -245,7 +245,12 @@
+         security_type: SecurityType | None = None,
+         common_share: bool | None = None,
+         query: str | None = None,
+-        limit: int = Field(default=50, ge=1, le=100),
++        limit: int = Field(
++            default=50,
++            ge=1,
++            le=100,
++            description="Stocks per call. Only for one stock at a time, use limit=1 on every page, even for larger totals.",
++        ),
+         offset: int = Field(default=0, ge=0),
+     ) -> dict[str, object]:
+         """List stocks on one exchange, defaulting to active listings.
+@@ -289,7 +294,14 @@
+
+     @server.tool(annotations=READ_ONLY_TOOL_ANNOTATIONS)
+     def get_stock_short_selling(
+-        symbol: str, count: int | None = Field(default=None, ge=1, le=100), until: str | None = None
++        symbol: str,
++        count: int | None = Field(
++            default=None,
++            ge=1,
++            le=100,
++            description="Trading days per call. Only for one trading day at a time, use count=1 on every page, even for larger totals.",
++        ),
++        until: str | None = None,
+     ) -> dict[str, object]:
+         """Return daily short sale volumes, amounts and ratios for a Korean stock.
+
+@@ -414,7 +426,12 @@
+         query: str | None = None,
+         depth: Literal[0, 1, 2] | None = None,
+         parent_sector_id: str | None = None,
+-        limit: int = Field(default=50, ge=1, le=100),
++        limit: int = Field(
++            default=50,
++            ge=1,
++            le=100,
++            description="Sectors per call. Only for one sector at a time, use limit=1 on every page, even for larger totals.",
++        ),
+         offset: int = Field(default=0, ge=0),
+     ) -> dict[str, object]:
+         """Find sectors by name and hierarchy and return a page of matching items.
+@@ -459,7 +476,12 @@
+     def get_sector_stocks(
+         sector_id: str,
+         market_country: MarketCountry,
+-        limit: int = Field(default=50, ge=1, le=100),
++        limit: int = Field(
++            default=50,
++            ge=1,
++            le=100,
++            description="Stocks per call. Only for one stock at a time, use limit=1 on every page, even for larger totals.",
++        ),
+         offset: int = Field(default=0, ge=0),
+     ) -> dict[str, object]:
+         """List sector stocks including subsectors by descending market capitalization.

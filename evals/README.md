@@ -32,6 +32,11 @@ blocked attempts from orders accepted by the Mock.
 The [order wording comparisons](audits/ko-v1.2/order-cycles-v5/README.md)
 cover seven variants, a full paired comparison of the shortlisted
 instructions and a separate check of prohibited order list access.
+The [recurrence analysis](audits/ko-v1.2/recurrence-v5/README.md)
+identifies failures shared by two runs on the active catalog.
+The [paging comparisons](audits/ko-v1.2/paging-v5/README.md)
+separate evidence, page size and continuation handling and check
+access restrictions on unrelated requests.
 
 ```bash
 uv run --locked python -m evals snapshot
