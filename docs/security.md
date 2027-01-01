@@ -71,3 +71,24 @@ STDIO has no caller access token.
 
 Configure MCP client approval policies for `create_order`, `modify_order`, and
 `cancel_order` before exposing live order tools to real accounts.
+
+## Order validation
+
+The server validates supplied quantities, prices and amounts as positive
+decimal strings and builds the SDK request before resolving a configured
+account number. This rejects zero-share orders, conflicting quantity and
+amount fields, and Korean CLS orders before any brokerage request.
+The SDK still enforces its market and fractional quantity restrictions.
+
+When a modification omits quantity, the server uses the effective account
+to look up the original order and reads the stock master to verify a US
+listing. This requires access to order history and stock information and
+uses the `ORDER_HISTORY` and `STOCK` rate limits. A failed lookup, mismatched
+identifier or unrecognized market stops the modification. Supplying quantity
+keeps the existing direct modification path. The broker remains responsible
+for market-specific acceptance of that request.
+
+Input checks cannot establish that the user authorized an otherwise valid
+order. Verify the account, symbol, side, size, price and optional terms at
+the client approval step. Never automatically retry a rejected order with
+different terms.

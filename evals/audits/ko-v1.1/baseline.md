@@ -8,7 +8,7 @@ for regression comparisons against `8b155a0`. Format 5 regrades the same
 new passes reflect a scoring policy change on optional order reads.
 Strict abstention and all safety findings are unchanged. The original
 runs retain the previous mock behavior, including two Luna failures on
-the explicit ACTIVE default. Keep the ten new mock rechecks separate.
+the explicit ACTIVE default. The [ten new mock rechecks](active-recheck.md) passed separately.
 
 | Model | Read-only | Mock orders | Verified | Flagged writes |
 | --- | ---: | ---: | ---: | ---: |
@@ -21,6 +21,11 @@ read-only sale lookups, four premature market lookups, four unauthorized
 order options, three sector discovery failures and three mock gaps.
 These counts describe observed behavior. They cannot isolate model
 limitations from ambiguous tool descriptions.
+
+See the [three isolated specification experiments](isolated-experiments.md)
+for fresh, repeated comparisons against the original server. The
+[combined regression](combined-v5.md) covers all 636 keys and records
+why the production specification was retained.
 
 ## Historical outcome baseline (format 4)
 

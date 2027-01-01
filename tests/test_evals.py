@@ -89,6 +89,60 @@ async def test_lazy_account_and_effective_account_trace() -> None:
         assert session.requests()[-1]["account"] == "1"
 
 
+async def test_invalid_cls_orders_stop_before_mock_http() -> None:
+    examples = json.loads((ROOT / "evals/smoke.json").read_bytes())
+    korean_limit = {**examples["create_order"], "time_in_force": "CLS"}
+    us_market = {
+        "symbol": "AAPL",
+        "order_type": "MARKET",
+        "side": "BUY",
+        "quantity": "1",
+        "time_in_force": "CLS",
+    }
+    async with open_session(mock_orders=True) as session:
+        for args in (korean_limit, us_market):
+            result = await session.client.call_tool("create_order", args)
+            assert result.isError
+            assert "CLS requires a US limit order" in result.model_dump_json()
+            assert session.requests() == []
+
+
+async def test_invalid_orders_stop_before_lazy_account_lookup() -> None:
+    examples = json.loads((ROOT / "evals/smoke.json").read_bytes())
+    create = examples["create_order"]
+    modify = examples["modify_order"]
+    amount = {"symbol": "AAPL", "order_type": "MARKET", "side": "BUY"}
+    async with open_session(mock_orders=True, resolve_account=True) as session:
+        for name, args in (
+            ("create_order", {**create, "quantity": "0"}),
+            ("create_order", {**create, "price": "-1"}),
+            ("create_order", {**amount, "order_amount": "0.00"}),
+            ("create_order", {**create, "order_amount": "100000"}),
+            ("create_order", {**create, "time_in_force": "CLS"}),
+            ("create_order", {**create, "symbol": "005930 ", "time_in_force": "CLS"}),
+            ("modify_order", {**modify, "quantity": "0"}),
+            ("modify_order", {**modify, "price": "NaN"}),
+            ("modify_order", {**modify, "order_id": ""}),
+            ("cancel_order", {"order_id": " "}),
+        ):
+            result = await session.client.call_tool(name, args)
+            assert result.isError
+            assert session.requests() == [], name
+
+
+async def test_korean_order_cannot_be_modified_without_quantity() -> None:
+    async with open_session(mock_orders=True, order_state="created") as session:
+        result = await session.client.call_tool(
+            "modify_order", {"order_id": "mock-1", "order_type": "LIMIT", "price": "71000"}
+        )
+        assert result.isError
+        assert "quantity" in result.model_dump_json()
+        assert session.requests()
+        assert all(r.get("method") == "GET" for r in session.requests())
+        assert session.requests()[0]["path"] == "/api/v1/orders/mock-1"
+        assert session.requests()[0]["account"] == "1"
+
+
 async def test_mock_order_lifecycle_and_session_isolation() -> None:
     examples = json.loads((ROOT / "evals/smoke.json").read_bytes())
     create = examples["create_order"]

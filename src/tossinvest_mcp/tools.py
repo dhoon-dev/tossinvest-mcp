@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Sequence
 from contextlib import AbstractContextManager
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import cast
 
 from pydantic import BaseModel
@@ -27,6 +29,7 @@ from tossinvest import (
     SecurityType,
     StockMarket,
     StockStatus,
+    TossInvestClient,
     TransactionType,
 )
 from tossinvest_extensions import CommentSortType, ReplySortType, TossInvestExtensionsClient
@@ -546,7 +549,8 @@ class TossInvestMCPTools:
         account_seq: str | int | None = None,
     ) -> dict[str, object]:
         """Submit a live order request for the configured or overridden accountSeq."""
-        account = self._account_for_tool(account_seq)
+        _validate_order_identifier("symbol", symbol)
+        _validate_order_numbers(quantity=quantity, price=price, order_amount=order_amount)
         request = _create_order_request(
             symbol=symbol,
             side=side,
@@ -558,6 +562,7 @@ class TossInvestMCPTools:
             client_order_id=client_order_id,
             confirm_high_value_order=confirm_high_value_order,
         )
+        account = self._account_for_tool(account_seq)
         with self.client_factory() as client:
             return _dump_model(client.orders.create_order(request, account=account))
 
@@ -572,14 +577,18 @@ class TossInvestMCPTools:
         account_seq: str | int | None = None,
     ) -> dict[str, object]:
         """Modify an existing live order by server order identifier and accountSeq."""
-        account = self._account_for_tool(account_seq)
+        _validate_order_identifier("order_id", order_id)
+        _validate_order_numbers(quantity=quantity, price=price)
         request = _modify_order_request(
             order_type=order_type,
             quantity=quantity,
             price=price,
             confirm_high_value_order=confirm_high_value_order,
         )
+        account = self._account_for_tool(account_seq)
         with self.client_factory() as client:
+            if quantity is None:
+                _verify_us_order(client, order_id, account)
             return _dump_model(client.orders.modify_order(order_id, request, account=account))
 
     def cancel_order(
@@ -588,6 +597,7 @@ class TossInvestMCPTools:
         account_seq: str | int | None = None,
     ) -> dict[str, object]:
         """Cancel an existing live order by server order identifier and accountSeq."""
+        _validate_order_identifier("order_id", order_id)
         account = self._account_for_tool(account_seq)
         with self.client_factory() as client:
             return _dump_model(client.orders.cancel_order(order_id, account=account))
@@ -655,6 +665,32 @@ def _dump_value(value: object) -> object:
     if isinstance(value, dict):
         return {str(key): _dump_value(item) for key, item in value.items()}
     return value
+
+
+def _validate_order_identifier(name: str, value: str) -> None:
+    if not value or any(char.isspace() for char in value):
+        raise ValueError(f"{name} must be nonempty and contain no whitespace.")
+
+
+def _validate_order_numbers(
+    *, quantity: str | None, price: str | None, order_amount: str | None = None
+) -> None:
+    """Check decimal text without rounding, rewriting or inferring order terms."""
+    for name, value in (("quantity", quantity), ("price", price), ("order_amount", order_amount)):
+        if value is None:
+            continue
+        if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", value) or Decimal(value) <= 0:
+            raise ValueError(f"{name} must be a positive decimal string.")
+
+
+def _verify_us_order(client: TossInvestClient, order_id: str, account: str | int | None) -> None:
+    """Allow a quantity-free modification only for a verified US order."""
+    order = client.orders.get_order(order_id, account=account)
+    if order.order_id != order_id:
+        raise ValueError("Cannot verify the original order for modification.")
+    stock = client.stocks.get_stock(order.symbol)
+    if stock.symbol != order.symbol or stock.market not in {"NYSE", "NASDAQ", "AMEX", "US_ETC"}:
+        raise ValueError("Modifying an order without quantity requires a verified US stock.")
 
 
 def _create_order_request(

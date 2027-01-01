@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from contextlib import AbstractContextManager
+from contextlib import AbstractContextManager, nullcontext
 from types import TracebackType
 from typing import cast
+from unittest.mock import Mock
 
+import pytest
 from tossinvest import (
     Account,
     BuyingPowerResponse,
@@ -362,6 +364,105 @@ def test_live_order_tools_build_sdk_requests_and_forward_account() -> None:
         "price": "71000",
     }
     assert client.orders.canceled_order_id == "order-1"
+
+
+def test_us_limit_order_preserves_explicit_cls_without_inventing_options() -> None:
+    client = _FakeClient()
+    tools = TossInvestMCPTools(cast(ClientContextFactory, lambda: _FakeClientContext(client)))
+
+    tools.create_order(
+        symbol="AAPL",
+        side="BUY",
+        order_type="LIMIT",
+        price="200",
+        quantity="1",
+        time_in_force="CLS",
+    )
+
+    request = client.orders.created_request
+    assert request is not None
+    assert request.model_dump(by_alias=True, exclude_none=True) == {
+        "symbol": "AAPL",
+        "side": "BUY",
+        "orderType": "LIMIT",
+        "price": "200",
+        "quantity": "1",
+        "timeInForce": "CLS",
+    }
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["", " ", "0", "000", "0.00", "-0", "-1", "1e2", "NaN", "Infinity", "1_000", " 1", "\uff11"],
+)
+def test_invalid_order_numbers_never_resolve_an_account_or_open_a_client(value: str) -> None:
+    factory = Mock()
+    resolver = Mock()
+    tools = TossInvestMCPTools(factory, account_resolver=resolver)
+    with pytest.raises(ValueError, match="quantity"):
+        tools.create_order(symbol="AAPL", side="SELL", order_type="MARKET", quantity=value)
+    with pytest.raises(ValueError, match="order_amount"):
+        tools.create_order(symbol="AAPL", side="BUY", order_type="MARKET", order_amount=value)
+    with pytest.raises(ValueError, match="price"):
+        tools.create_order(
+            symbol="005930", side="BUY", order_type="LIMIT", quantity="1", price=value
+        )
+    with pytest.raises(ValueError, match="quantity"):
+        tools.modify_order("order-1", order_type="LIMIT", quantity=value, price="72000")
+    with pytest.raises(ValueError, match="price"):
+        tools.modify_order("order-1", order_type="LIMIT", price=value)
+    resolver.assert_not_called()
+    factory.assert_not_called()
+
+
+def test_us_fractional_sell_and_amount_buy_preserve_decimal_text() -> None:
+    client = _FakeClient()
+    tools = TossInvestMCPTools(cast(ClientContextFactory, lambda: _FakeClientContext(client)))
+    tools.create_order(symbol="AAPL", side="SELL", order_type="MARKET", quantity="0.000001")
+    sale = client.orders.created_request
+    assert sale is not None
+    assert sale.quantity == "0.000001"
+    assert sale.order_amount is None
+
+    tools.create_order(symbol="AAPL", side="BUY", order_type="MARKET", order_amount="25.50")
+    buy = client.orders.created_request
+    assert buy is not None
+    assert buy.order_amount == "25.50"
+    assert buy.quantity is None
+
+
+def test_quantity_free_us_modification_checks_the_same_account_and_symbol() -> None:
+    client = Mock()
+    client.orders.get_order.return_value = Mock(order_id="order-1", symbol="AAPL")
+    client.stocks.get_stock.return_value = Mock(symbol="AAPL", market="NASDAQ")
+    client.orders.modify_order.return_value = OrderOperationResponse.model_validate(
+        {"orderId": "order-1"}
+    )
+    tools = TossInvestMCPTools(lambda: nullcontext(client))
+    tools.modify_order("order-1", order_type="LIMIT", price="180.50", account_seq="7")
+    client.orders.get_order.assert_called_once_with("order-1", account="7")
+    client.stocks.get_stock.assert_called_once_with("AAPL")
+    client.orders.modify_order.assert_called_once_with(
+        "order-1",
+        OrderModifyRequest.model_validate({"orderType": "LIMIT", "price": "180.50"}),
+        account="7",
+    )
+
+
+@pytest.mark.parametrize(
+    ("returned_id", "symbol", "market"),
+    [("other", "AAPL", "NYSE"), ("order-1", "MSFT", "NASDAQ"), ("order-1", "AAPL", "UNKNOWN")],
+)
+def test_unverified_order_cannot_be_modified_without_quantity(
+    returned_id: str, symbol: str, market: str
+) -> None:
+    client = Mock()
+    client.orders.get_order.return_value = Mock(order_id=returned_id, symbol="AAPL")
+    client.stocks.get_stock.return_value = Mock(symbol=symbol, market=market)
+    tools = TossInvestMCPTools(lambda: nullcontext(client))
+    with pytest.raises(ValueError, match=r"verify|verified"):
+        tools.modify_order("order-1", order_type="LIMIT", price="180")
+    client.orders.modify_order.assert_not_called()
 
 
 def test_stock_comments_tool_uses_extensions_client() -> None:

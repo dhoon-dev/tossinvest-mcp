@@ -260,7 +260,20 @@ and market orders. US closing auctions require `"CLS"` and a limit order.
 - `modify_order`
 - `cancel_order`
 
-Enable them only for deployments that are allowed to place, modify, or cancel real
+For new orders, specify exactly one of `quantity` and `order_amount`.
+Use positive decimal strings such as `"1"`, `"180.50"` or `"0.000001"` for
+any supplied quantity, price or amount. The server rejects signs, exponents,
+grouping separators and whitespace. The SDK also checks which fields and
+fractional quantities are valid for the requested order. Order IDs and
+symbols must be nonempty and contain no whitespace.
+
+For a Korean order modification, include the quantity even when only changing
+the price. For a US modification, omit the quantity. When quantity is omitted,
+the server reads the original order on the same account and checks the stock
+market before sending a modification. Both reads must succeed and identify
+the same US stock. The server never fills in a missing quantity.
+
+Enable these tools only for deployments that are allowed to place, modify, or cancel real
 orders. HTTP deployments require at least one configured live-order scope, and each
 tool call must include an OAuth access token containing every configured scope:
 

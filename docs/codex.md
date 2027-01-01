@@ -29,9 +29,18 @@ default_tools_approval_mode = "prompt"
 Codex passes `args` as literal process arguments. Do not rely on shell expansion inside
 the list.
 
-Local STDIO can expose live order tools for a trusted personal Codex setup:
+## Order approvals
+
+Keep the read-only setup unless the client can show the complete arguments
+and wait for your approval on every order. For a dedicated interactive
+Codex configuration, replace the STDIO example with the one below. The
+first two keys are top-level settings and affect the whole configuration.
+Set them before any table headers. Check for workspace policy overrides.
 
 ```toml
+approval_policy = "on-request"
+approvals_reviewer = "user"
+
 [mcp_servers.tossinvest]
 command = "uvx"
 args = [
@@ -50,7 +59,7 @@ args = [
 ]
 startup_timeout_sec = 30
 tool_timeout_sec = 60
-default_tools_approval_mode = "approve"
+default_tools_approval_mode = "prompt"
 
 [mcp_servers.tossinvest.tools.create_order]
 approval_mode = "prompt"
@@ -64,9 +73,25 @@ approval_mode = "prompt"
 
 `--allow-stdio-live-orders` is not OAuth authorization. It is a local opt-in for a
 trusted Codex process, so keep credentials isolated to the intended account.
-The tool-specific approval settings prompt before each live order tool call.
+The server default requests approval even for reads and newly registered
+tools. The three explicit overrides keep order prompts in place if the
+default changes. See the [Codex MCP options](https://developers.openai.com/codex/mcp/)
+and [approval settings](https://developers.openai.com/codex/config-reference/).
+
+1. Check the active server with `/mcp`. Verify the effective reviewer is
+   the user. Automatic review can approve a prompt without your input.
+2. Before accepting a single call, check the effective account, symbol,
+   side, size, price and optional terms. For changes and cancellations,
+   verify the original order ID. Reject any missing or altered terms.
+3. Avoid session-wide and persistent grants. Review each retry separately.
+   If the client cannot enforce this, keep order tools disabled. Never
+   test approval behavior with a real order or expose live tools to
+   unattended `codex exec` jobs.
 
 ## Streamable HTTP
+
+For a server with live tools, apply the same manual review settings and
+checks above. OAuth scopes alone cannot establish approval for a specific order.
 
 Prefer direct `config.toml` registration for HTTP:
 
