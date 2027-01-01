@@ -74,6 +74,9 @@ def create_auth_settings(config: OAuthResourceServerConfig) -> AuthSettings:
     return AuthSettings(
         issuer_url=AnyHttpUrl(config.issuer_url),
         resource_server_url=AnyHttpUrl(config.resource_url),
+        # JWTBearerTokenVerifier requires aud and checks it against accepted_audiences.
+        # A configured audience can differ from the public resource URL.
+        validate_token_resource=False,
         required_scopes=list(config.required_scopes) or None,
     )
 

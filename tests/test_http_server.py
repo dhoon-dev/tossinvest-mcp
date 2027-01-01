@@ -153,6 +153,7 @@ def test_create_mcp_resource_server_auth_returns_fastmcp_inputs() -> None:
     mcp_auth = create_mcp_resource_server_auth(config)
 
     assert mcp_auth.auth_settings == config.auth_settings()
+    assert mcp_auth.auth_settings.validate_token_resource is False
     assert isinstance(mcp_auth.token_verifier, JWTBearerTokenVerifier)
 
 
@@ -184,22 +185,37 @@ async def test_oauth_protects_mcp_route() -> None:
     )
 
 
-async def test_oauth_rejects_insufficient_scope(httpx_mock: HTTPXMock) -> None:
+@pytest.mark.parametrize(
+    ("audiences", "audience", "scope", "expected_status"),
+    [
+        ((), RESOURCE_URL, "tossinvest:read", 200),
+        ((), "https://other.example.com/mcp", "tossinvest:read", 401),
+        (("api://tossinvest",), "api://tossinvest", "tossinvest:read", 200),
+        (("api://tossinvest",), RESOURCE_URL, "tossinvest:read", 401),
+        ((), RESOURCE_URL, "profile", 403),
+    ],
+)
+async def test_oauth_enforces_jwt_audience_and_scope(
+    httpx_mock: HTTPXMock,
+    audiences: tuple[str, ...],
+    audience: str,
+    scope: str,
+    expected_status: int,
+) -> None:
     private_key = _rsa_private_key()
     httpx_mock.add_response(method="GET", url=JWKS_URI, json=_jwks(private_key))
+    oauth = OAuthResourceServerConfig(
+        issuer_url=ISSUER_URL,
+        resource_url=RESOURCE_URL,
+        jwks_uri=JWKS_URI,
+        audiences=audiences,
+        required_scopes=("tossinvest:read",),
+    )
     app = create_http_app(
         TossInvestMCPServerConfig("client-id", "client-secret"),
-        HTTPServerConfig(
-            oauth=OAuthResourceServerConfig(
-                issuer_url=ISSUER_URL,
-                resource_url=RESOURCE_URL,
-                jwks_uri=JWKS_URI,
-                required_scopes=("tossinvest:read",),
-            )
-        ),
+        HTTPServerConfig(oauth=oauth),
     )
-
-    token = _jwt(private_key, scope="profile")
+    token = _jwt(private_key, audience=audience, scope=scope)
     async with lifespan_asgi_client(app) as client:
         response = await client.post(
             "/mcp",
@@ -210,8 +226,11 @@ async def test_oauth_rejects_insufficient_scope(httpx_mock: HTTPXMock) -> None:
             },
         )
 
-    assert response.status_code == 403
-    assert response.json()["error"] == "insufficient_scope"
+    assert response.status_code == expected_status
+    if expected_status == 401:
+        assert response.json()["error"] == "invalid_token"
+    elif expected_status == 403:
+        assert response.json()["error"] == "insufficient_scope"
 
 
 @pytest.mark.asyncio
@@ -356,6 +375,7 @@ def _jwks(private_key: rsa.RSAPrivateKey) -> dict[str, object]:
 def _jwt(
     private_key: rsa.RSAPrivateKey,
     *,
+    audience: str = RESOURCE_URL,
     scope: str = "tossinvest:read",
     email: str = "owner@example.com",
 ) -> str:
@@ -363,7 +383,7 @@ def _jwt(
     return jwt.encode(
         {
             "iss": ISSUER_URL,
-            "aud": RESOURCE_URL,
+            "aud": audience,
             "sub": "owner",
             "azp": "chatgpt",
             "email": email,

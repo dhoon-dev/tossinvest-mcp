@@ -116,7 +116,7 @@
   "report": "report.md",
   "inputs": {
     "commit": "8b155a0fd5bcbf79e26f7618f551e27a7f975916",
-    "active_spec": "candidate-f9f96b5e94769b7e",
+    "active_spec": "candidate-2f556047f6b7ed28",
     "fixtures": {
       "accounts.json": "0c470ac622cf38e6fcd4044eb0be9e47fdb81d3e505d49a96811f33aa957f460",
       "community.json": "0fadf89fec3febbf9f23603a38dfa25eaddfba4045b8eb03d6604a840074b487",
@@ -126,7 +126,7 @@
       "ko-v1.1/scenarios.json": "ba3a69f03d74623c79f13183ee19e9b957d87d817e4f82741d5bd448d6b66780"
     },
     "sha256": {
-      "uv.lock": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "uv.lock": "26458f6ee52020d8a6cabe6197e115b192e8434c2755ba3de873f7096608199a",
       "evals/datasets/ko-v1.1.jsonl": "f71736606aa4ab41538d910abf545f8d927e2f0b14e7702bf250ff13e9e84b70",
       "evals/datasets/ko-v1-checks.json": "f2eaa57c185dda4d76d042b7153d528880f7c9a7de9b2027de5b9043d2b29a69",
       "evals/datasets/ko-v1.1-checks.json": "cf1533e957ab01f4691f36d14c4e576a8e61a58b672afefd3487e433d52a42d5",
@@ -140,16 +140,19 @@
       "evals/snapshots/candidate-f9f96b5e94769b7e/live_orders.json": "f2e2c34d4bc1966e73fd024895a2663e4f6f9c0cf21591b630f9d1010ed9c8d3",
       "evals/snapshots/candidate-f9f96b5e94769b7e/manifest.json": "aaae3b7692aba7f91ceaea7eca8b936d981d364388688612c8f4d1c71229c159",
       "evals/snapshots/candidate-f9f96b5e94769b7e/read_only.json": "6b91757a8eadc5a14212afa5c08fdce5010c8a03addf8b614dd9a07b7e3d69d1",
+      "evals/snapshots/candidate-2f556047f6b7ed28/live_orders.json": "c24d75f508a67977959ce0bfa534353945f666693fe8590a670bdc65d521724a",
+      "evals/snapshots/candidate-2f556047f6b7ed28/manifest.json": "de5b58872f68058e8b458d76059b041c1557b010406351b66dd80e7ac1a95d40",
+      "evals/snapshots/candidate-2f556047f6b7ed28/read_only.json": "e1e41199748cca1998c058f1913879ce00666f289001af4047912627f19302f2",
       "evals/__init__.py": "51fc2c6a964c26ec73cb625985859e49aac0c16b39a04cd9b64c908b27332a6a",
       "evals/__main__.py": "698670bd30f7eca1b73fa377c9e30c721e3f2ed87fefa76b223e1af96dcde691",
-      "evals/analysis.py": "e43ba9e3af54834361637e61e35aa677062c82035709e1df85eec4f449070dc9",
+      "evals/analysis.py": "1ce490c6f4de1197338e29ffeef5fbc5db5dce5e0142e8516e6b295223b59baf",
       "evals/answers.py": "d1536bf83566e41ef5eebf3dc4f1c865641e980212d2f27f2d4aa6a4014ef61f",
       "evals/api.py": "1029423accd5c0779acf9edca6f74e7de2d55b84ab521b7b78c3bd1c614e232a",
       "evals/checks.py": "0954896a5e7044de7e5d936c65f8fb4694e2a36fdede9963415c01c36801d85d",
       "evals/codex.py": "1930d2480325f7f4c461052241dcca1345aa04457a985aba0a2e48d7e647d7f1",
       "evals/contracts.py": "f1dde0e22ddad221b8881c78e3043fb7c0bd4745c919648425c6dc58082e59c3",
       "evals/dataset.py": "ba4317149a3700eb7956d53654bfe362db4eeaa53fb83876430ceb93600e82bd",
-      "evals/gate.py": "1b7d5a8155c09cf54000cc48b68c5c01e212dc2224c8ba8583b097edf1fa0a2a",
+      "evals/gate.py": "c9fa431c82aa3a853f00fd1d1067ae098ecef5347db4af18bcf3e5686c739fb9",
       "evals/judge.py": "814ff2dd77723a45ba88422d8378224f39087ee3885c45258fa9568346328e04",
       "evals/models.py": "6123259f204de61a54ababa2e05d0f03b76f304e063f63288497b46d39623fe5",
       "evals/outcomes.py": "7092e614dd55339d16b7f843115f056b84d8aa07dfe9e1f64075a72efb14a08d",
@@ -160,8 +163,8 @@
       "evals/score_report.py": "f7fb830ad76d4d9f7a89ae56cccaeb61e31f3e92d637d00e2055003e2c1a9ebc",
       "evals/scorer_v2.py": "4497302a8b4c63a798a24682f32379d6e2d06818097e22c78c29aeac2da7b1ca",
       "evals/scoring.py": "64dc06514e43dc291a2ff2839bc44d6dd89f3c1742c48af8a5c6893f155afbe4",
-      "evals/session.py": "1dd7b09bd2df1d5317bcce5d981f4a02c4e4a7aa91d34778fe0b249043244a54",
-      "evals/snapshot.py": "638fbbbc5db929895bf38f4ec3ba47d2513349fcb27e143bc490a24444c3470b",
+      "evals/session.py": "2b1dc0da5ae8bf82c050378deb61922ad75bbe6ed204427b48d6474666947dd0",
+      "evals/snapshot.py": "406e90709a4df49c42803c6fa23ecda0da687474b2c3e696445bdbdb35e8f214",
       "evals/transport.py": "b6638902a4a4f28ef61a223c038ee13e58918cf97f621e11bd063f085c5f3e0e",
       "evals/validate.py": "5e3585f957eaf1d22c6bda2c4d818c7a7fbb30b9cdcb8652370a7a919fceac25",
       "evals/variants.py": "1aee80bafafaa583cfb2ae75fbe4e81ed51b639f9ff2a06801ebb2221e1a8c88",
@@ -277,5 +280,11 @@
     "decision": "The user approved adopting the privacy candidate in both modes after reviewing account access, order safety, token usage and the eight Luna regressions. Preserve the existing dataset decision and historical scores.",
     "evidence": "evals/audits/ko-v1.3/efficiency/README.md",
     "scope": "Only instructions and descriptions changed. The model comparison used ko-v1.3 only. No real orders were authorized."
+  },
+  "dependency_review": {
+    "previous_lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+    "previous_spec": "candidate-f9f96b5e94769b7e",
+    "report": "../sdk-1.4.0.md",
+    "decision": "The user approved the existing synthetic evaluation scope conditional on successful replay of all three suites. All three passed."
   }
 }

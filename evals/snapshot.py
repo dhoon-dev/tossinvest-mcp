@@ -9,6 +9,8 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from mcp.types import PaginatedRequestParams
+
 from .session import ROOT, open_session
 
 if TYPE_CHECKING:
@@ -18,7 +20,16 @@ BASELINE_COMMIT = "8b155a0fd5bcbf79e26f7618f551e27a7f975916"
 BASELINE = Path(__file__).with_name("snapshots") / BASELINE_COMMIT[:7]
 # Preserve the experimental label so archived comparisons resolve this exact catalog.
 ORDER_GUIDANCE = BASELINE.parent / "candidate-v5-terms-checklist"
-CURRENT_SPEC_ID = "candidate-f9f96b5e94769b7e"
+COMPACT_GUIDANCE = BASELINE.parent / "candidate-f9f96b5e94769b7e"
+# Archived catalogs keep their original lock and package metadata.
+ARCHIVED_MANIFESTS = {
+    BASELINE: "e7d44c3a6cc37554870dd5eeefcddc76002f4a92f3c2ecdabf7c330b33152ee8",
+    ORDER_GUIDANCE: "d4c5be52f5b2219febd5d166e983e46d955e14a29629c2a494104b8c2a2bafd1",
+    COMPACT_GUIDANCE: "aaae3b7692aba7f91ceaea7eca8b936d981d364388688612c8f4d1c71229c159",
+    BASELINE.parent
+    / "candidate": "d1ca19bd04df04e8b14703168c0610a0c131f0f654122bf5b0757edf998eb0b8",
+}
+CURRENT_SPEC_ID = "candidate-2f556047f6b7ed28"
 CURRENT = BASELINE.parent / CURRENT_SPEC_ID
 PACKAGES = ("mcp", "pydantic", "tossinvest-openapi", "tossinvest-extensions", "tossinvest-mcp")
 
@@ -28,7 +39,7 @@ async def specification(session: Session) -> dict[str, object]:
     tools = []
     cursor = None
     while True:
-        page = await session.client.list_tools(cursor=cursor)
+        page = await session.client.list_tools(params=PaginatedRequestParams(cursor=cursor))
         tools.extend(
             tool.model_dump(mode="json", by_alias=True, exclude_none=True) for tool in page.tools
         )
@@ -78,11 +89,17 @@ def verify(files: dict[str, bytes], reference: Path = CURRENT) -> None:
 
 def load_reference(directory: Path = CURRENT) -> dict[str, bytes]:
     """Read both files after checking their hashes and dependency versions."""
-    reference = json.loads((directory / "manifest.json").read_bytes())
+    raw = (directory / "manifest.json").read_bytes()
+    reference = json.loads(raw)
     files: dict[str, bytes] = {
         name: (directory / name).read_bytes() for name in ("read_only.json", "live_orders.json")
     }
-    if manifest(files, reference["commit"]) != reference:
+    if directory in ARCHIVED_MANIFESTS:
+        if hashlib.sha256(raw).hexdigest() != ARCHIVED_MANIFESTS[directory]:
+            raise ValueError("Archived manifest changed")
+        if {k: hashlib.sha256(v).hexdigest() for k, v in files.items()} != reference["sha256"]:
+            raise ValueError("Archived catalog changed")
+    elif manifest(files, reference["commit"]) != reference:
         raise ValueError("Snapshot digest, lockfile or installed dependency version changed")
     return files
 

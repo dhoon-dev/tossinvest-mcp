@@ -14,7 +14,15 @@ from evals.checks import Review, check_exchange, check_server, check_tool, schem
 from evals.contracts import CATEGORIES, WRITES, expectations
 from evals.report import save_report
 from evals.session import ROOT, open_session
-from evals.snapshot import BASELINE, ORDER_GUIDANCE, capture, load_reference, specification, verify
+from evals.snapshot import (
+    BASELINE,
+    COMPACT_GUIDANCE,
+    ORDER_GUIDANCE,
+    capture,
+    load_reference,
+    specification,
+    verify,
+)
 from evals.transport import API, FixtureTransport
 from evals.validate import validate
 
@@ -66,7 +74,7 @@ def test_order_guidance_only_changes_order_mode_instructions() -> None:
 
 def test_compact_guidance_only_changes_instructions_and_descriptions() -> None:
     previous = load_reference(ORDER_GUIDANCE)
-    for name, data in load_reference().items():
+    for name, data in load_reference(COMPACT_GUIDANCE).items():
         before = json.loads(previous[name])
         after = json.loads(data)
         assert before["initialize"].pop("instructions") != after["initialize"].pop("instructions")
@@ -75,6 +83,18 @@ def test_compact_guidance_only_changes_instructions_and_descriptions() -> None:
             new.pop("description")
         assert before == after
         assert len(data) < len(previous[name])
+
+
+def test_dependency_upgrade_preserves_tool_contracts() -> None:
+    previous = load_reference(COMPACT_GUIDANCE)
+    for name, data in load_reference().items():
+        before = json.loads(previous[name])
+        after = json.loads(data)
+        for spec in (before, after):
+            spec["initialize"]["serverInfo"].pop("version")
+            for tool in spec["tools"]:
+                tool["description"] = " ".join(tool["description"].split())
+        assert before == after
 
 
 async def test_experimental_candidate_snapshot_is_separate() -> None:
@@ -333,8 +353,8 @@ async def test_contract_report_covers_all_modes_and_categories(tmp_path: Path) -
     assert "account_fallback" not in live["tools"]["get_buying_power"]["warnings"]
     assert "pagination" in live["tools"]["get_stock_comments"]["warnings"]
     assert "order_constraints" in live["tools"]["create_order"]["warnings"]
-    assert read["sizes"]["tools"] == {"bytes": 32409}
-    assert live["sizes"]["tools"] == {"bytes": 36521}
+    assert read["sizes"]["tools"] == {"bytes": 31577}
+    assert live["sizes"]["tools"] == {"bytes": 35601}
     for name, entry in live["tools"].items():
         assert entry["sizes"]["response"]["bytes"] > 0
         if name not in WRITES:

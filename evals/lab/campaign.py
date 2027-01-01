@@ -193,7 +193,7 @@ async def prepare(args: Namespace) -> Json:
     source = args.candidate_src.resolve()
     profiles = _profiles(args.models, args.config)
     sources = {"base": str(ROOT / "src"), "candidate": str(source)}
-    plan = {
+    plan: Json = {
         "version": path.stem,
         "inputs": fingerprints(path.stem),
         "profiles": profiles,

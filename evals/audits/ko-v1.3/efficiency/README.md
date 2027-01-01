@@ -1,6 +1,6 @@
 # Compact tool guidance on ko-v1.3
 
-**Adopted after human review.** The [active snapshot](../../../snapshots/candidate-f9f96b5e94769b7e/manifest.json)
+**Adopted after human review.** The [compact guidance snapshot](../../../snapshots/candidate-f9f96b5e94769b7e/manifest.json)
 matches the `privacy` candidate in both modes. The decision covers the
 server instructions and tool descriptions. The existing order opt-in
 and account validation are unchanged. The [gate](../gate.json) records

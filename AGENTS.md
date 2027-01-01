@@ -21,7 +21,7 @@ repository must be written in English unless a user explicitly asks for a transl
 
 ## Dependency and Tooling Rules
 
-- Use Python 3.12+.
+- Use Python 3.13+.
 - Use `uv` for project commands.
 - Before changing behavior that depends on third-party packages, consult current
   documentation.
@@ -48,6 +48,7 @@ run the full local gate:
 
 ```bash
 uv lock
+uv audit --locked
 uv sync --locked --all-extras --group docs
 uv run --locked ruff format --check .
 uv run --locked ruff check .

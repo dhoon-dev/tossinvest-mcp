@@ -2,12 +2,24 @@ from __future__ import annotations
 
 import pytest
 from pytest_httpx import HTTPXMock
+from tossinvest.config import DEFAULT_USER_AGENT
+from tossinvest_extensions.config import DEFAULT_USER_AGENT as DEFAULT_EXTENSIONS_USER_AGENT
 
+from tossinvest_mcp import __version__
 from tossinvest_mcp.cli import config_from_args, http_config_from_args, parse_args
 from tossinvest_mcp.config import TossInvestMCPServerConfig
 from tossinvest_mcp.errors import TossInvestMCPConfigError
 
 from .conftest import BASE_URL, account_payload, add_api_response, add_token_response
+
+
+def test_default_user_agents_include_package_version() -> None:
+    config = TossInvestMCPServerConfig("client-id", "client-secret")
+    suffix = f"tossinvest-mcp/{__version__}"
+    assert config.user_agent == f"{DEFAULT_USER_AGENT} {suffix}"
+    assert config.extensions_user_agent == f"{DEFAULT_EXTENSIONS_USER_AGENT} {suffix}"
+    for command in ("stdio", "serve-http"):
+        assert parse_args([command]).user_agent == config.user_agent
 
 
 def test_config_from_args_preserves_explicit_credentials() -> None:

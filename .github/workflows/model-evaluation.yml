@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v8.2.0
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Validate the approved scope before accessing credentials
         env:
           MODEL_BASE_URL: ${{ vars.MODEL_BASE_URL }}

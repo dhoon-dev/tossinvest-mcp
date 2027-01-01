@@ -1,7 +1,7 @@
 # Offline reproduction
 
-From the repository root, the following check needs only Python 3.12
-and the tracked files. It rebuilds the exact catalog bytes, recomputes
+Run this check from the repository root on `main` with Python 3.13+
+and the locked environment. It rebuilds the exact catalog bytes, recomputes
 the schedule and checks the paired totals for every published subgroup.
 No credentials, provider calls or brokerage connection are involved.
 It checks the audit's internal consistency. Rescoring individual tool
@@ -99,7 +99,7 @@ PY
 ```
 
 To reproduce a candidate, apply the corresponding patch in a
-separate checkout of `401edc6` and capture both MCP modes. Compare
+separate checkout of `401edc6` with Python 3.12 and capture both MCP modes. Compare
 the serialized catalogs with the digests in [design.json](design.json).
 The size and continuation diagnostics require the private traces for
 independent verification. This public check verifies the shared verdicts

@@ -22,11 +22,13 @@ from tossinvest_extensions.config import (
     DEFAULT_USER_AGENT as DEFAULT_EXTENSIONS_USER_AGENT,
 )
 
+from ._version import __version__
 from .accounts import find_account_by_number
 
 DEFAULT_ACCOUNT_CACHE_TTL = 1.0
-DEFAULT_SERVER_USER_AGENT = f"{DEFAULT_USER_AGENT} tossinvest-mcp/0.2.0"
-DEFAULT_SERVER_EXTENSIONS_USER_AGENT = f"{DEFAULT_EXTENSIONS_USER_AGENT} tossinvest-mcp/0.2.0"
+_MCP_USER_AGENT = f"tossinvest-mcp/{__version__}"
+DEFAULT_SERVER_USER_AGENT = f"{DEFAULT_USER_AGENT} {_MCP_USER_AGENT}"
+DEFAULT_SERVER_EXTENSIONS_USER_AGENT = f"{DEFAULT_EXTENSIONS_USER_AGENT} {_MCP_USER_AGENT}"
 
 
 @dataclass(frozen=True, slots=True)

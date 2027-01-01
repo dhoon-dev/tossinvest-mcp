@@ -53,15 +53,19 @@ uv run --locked pytest -q tests/test_eval*.py
 
 ## Reference contract
 
-The historical reference under [snapshots/8b155a0](snapshots/8b155a0) was
-captured from commit `8b155a0fd5bcbf79e26f7618f551e27a7f975916` through
-STDIO. It is immutable and is used to score the finalized baseline runs.
-The [active snapshot](snapshots/candidate-f9f96b5e94769b7e) preserves
-the exact `privacy` catalog from the [compact guidance comparison](audits/ko-v1.3/efficiency/README.md).
-Both modes changed instructions and tool descriptions only. The original
-catalog and [prior order guidance](snapshots/candidate-v5-terms-checklist)
-remain available by their recorded IDs. Each version gate pins all three
-references. Other experimental snapshots remain separate.
+The [active snapshot](snapshots/candidate-2f556047f6b7ed28/manifest.json)
+uses Python 3.13+, TossInvest SDK 1.4.0 and extensions 0.3.0.
+The [dependency review](audits/sdk-1.4.0.md) verified that only the reported
+MCP version and description whitespace changed from the
+[compact guidance snapshot](snapshots/candidate-f9f96b5e94769b7e/manifest.json).
+
+Each version gate also pins three historical references. The
+[original catalog](snapshots/8b155a0/manifest.json) retains its recorded
+commit ID for baseline scoring. The [order guidance](snapshots/candidate-v5-terms-checklist/manifest.json)
+and compact guidance snapshots preserve the exact catalogs used in the
+paired studies. See the [revision map](audits/README.md#revision-map)
+for the corresponding checkouts. Other experimental snapshots remain separate.
+
 Each file contains the negotiated `initialize` result, including instructions,
 and the ordered tools from all `tools/list` pages. It retains the SDK's
 JSON representation of names, descriptions, input and output schemas, and

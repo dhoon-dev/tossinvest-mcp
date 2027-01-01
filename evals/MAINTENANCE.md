@@ -1,7 +1,7 @@
 # Maintaining tool evaluations
 
 Start here when a tool, SDK release, model profile or evaluation case changes.
-Run commands at the repository root. Use Python 3.12+ and the locked environment.
+Run commands at the repository root. Use Python 3.13+ and the locked environment.
 The production server never loads evaluation credentials. Never point the
 brokerage worker at an external endpoint.
 
@@ -11,7 +11,8 @@ brokerage worker at an external endpoint.
 | --- | --- | --- |
 | Historical reference | [8b155a0](snapshots/8b155a0/manifest.json) | Immutable |
 | Previous contract | [Order guidance](snapshots/candidate-v5-terms-checklist/manifest.json) | Historical runs |
-| Current contract | [Compact guidance](snapshots/candidate-f9f96b5e94769b7e/manifest.json) | [Both modes](audits/ko-v1.3/efficiency/README.md) |
+| Previous contract | [Compact guidance](snapshots/candidate-f9f96b5e94769b7e/manifest.json) | [Both modes](audits/ko-v1.3/efficiency/README.md) |
+| Current contract | [Python 3.13+](snapshots/candidate-2f556047f6b7ed28/manifest.json) | SDK 1.4.0 and extensions 0.3.0 |
 | Previous regression suite | [ko-v1.2](audits/ko-v1.2/gate.json) | 161 requests per mode |
 | Approved regression suite | [ko-v1.3](audits/ko-v1.3/gate.json) | 184 requests per mode |
 

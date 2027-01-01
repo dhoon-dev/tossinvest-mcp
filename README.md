@@ -21,12 +21,14 @@ TossInvest web APIs that may change without notice.
 
 ## Installation
 
+Python 3.13 or newer is required. Recreate older virtual environments with Python 3.13+.
+
 Development currently uses the public HTTPS Git dependency pinned to the SDK release tag:
 
 ```toml
 dependencies = [
-  "tossinvest-openapi @ git+https://github.com/dhoon-dev/tossinvest-openapi.git@v1.3.0",
-  "tossinvest-extensions @ git+https://github.com/dhoon-dev/tossinvest-extensions.git@v0.2.0",
+  "tossinvest-openapi @ git+https://github.com/dhoon-dev/tossinvest-openapi.git@v1.4.0",
+  "tossinvest-extensions @ git+https://github.com/dhoon-dev/tossinvest-extensions.git@v0.3.0",
 ]
 ```
 
@@ -34,7 +36,8 @@ When a matching PyPI package is published, deployments can use PyPI:
 
 ```toml
 dependencies = [
-  "tossinvest-openapi>=1.3.0",
+  "tossinvest-openapi>=1.4.0",
+  "tossinvest-extensions>=0.3.0",
 ]
 ```
 
@@ -202,7 +205,7 @@ See [docs/codex.md](docs/codex.md).
 
 ## Tools
 
-The server registers 43 read-only tools by default. SDK v1.3.0 models
+The server registers 43 read-only tools by default. SDK v1.4.0 models
 [TossInvest REST OpenAPI 1.2.32](https://openapi.tossinvest.com/openapi-docs/latest/openapi.json).
 
 | Group | Tools |
@@ -305,6 +308,9 @@ credential-helper controls.
 
 ## Development
 
+CI tests Python 3.13, 3.14 and 3.15. Use a version of uv with `uv audit` support.
+The audit requires network access and runs on Python 3.13 in CI and before release builds.
+
 For tool additions, removals and changes, start with the
 [evaluation maintenance guide](evals/MAINTENANCE.md). It covers
 catalog drift, Korean scenario design, isolated brokerage fixtures,
@@ -312,7 +318,8 @@ paired comparisons and regression checks.
 
 ```bash
 uv lock
-uv sync --locked --all-extras
+uv audit --locked
+uv sync --locked --all-extras --group docs
 uv run ruff format .
 uv run ruff check .
 uv run ty check

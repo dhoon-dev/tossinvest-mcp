@@ -14,6 +14,7 @@ from tossinvest import __version__ as tossinvest_sdk_version
 from ._version import __version__
 from .config import (
     DEFAULT_ACCOUNT_CACHE_TTL,
+    DEFAULT_SERVER_USER_AGENT,
     TossInvestMCPServerConfig,
 )
 from .credentials import (
@@ -220,7 +221,7 @@ def _add_common_server_args(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument(
         "--user-agent",
-        default="tossinvest-openapi tossinvest-mcp/0.2.0",
+        default=DEFAULT_SERVER_USER_AGENT,
         help="User-Agent header for TossInvest API requests.",
     )
     parser.add_argument(

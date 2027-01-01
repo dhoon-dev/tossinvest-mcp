@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Update the SDK to v1.3.0 for TossInvest REST OpenAPI 1.2.32.
+- Require Python 3.13 or newer and test through Python 3.15 in CI.
+- Update tossinvest-openapi to v1.4.0 and tossinvest-extensions to v0.3.0.
+- Refresh dependencies and audit the lockfile in CI and release builds.
 - Add 19 read-only tools covering stock listings and trends, rankings, market
   indicators, sectors, transactions and conditional orders.
 - Add local search for stock and sector names, sector hierarchy filters and

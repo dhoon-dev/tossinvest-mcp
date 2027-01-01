@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -55,7 +55,7 @@ async def asgi_client(
     *,
     client: tuple[str, int] = ("127.0.0.1", 50000),
     follow_redirects: bool = True,
-) -> AsyncIterator[httpx.AsyncClient]:
+) -> AsyncGenerator[httpx.AsyncClient]:
     transport = httpx.ASGITransport(app=app, client=client)
     async with httpx.AsyncClient(
         transport=transport,
@@ -71,7 +71,7 @@ async def lifespan_asgi_client(
     *,
     client: tuple[str, int] = ("127.0.0.1", 50000),
     follow_redirects: bool = True,
-) -> AsyncIterator[httpx.AsyncClient]:
+) -> AsyncGenerator[httpx.AsyncClient]:
     async with (
         app.router.lifespan_context(app),
         asgi_client(

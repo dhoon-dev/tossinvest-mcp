@@ -16,7 +16,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncIterator
+    from collections.abc import AsyncGenerator
 
     from mcp.types import InitializeResult
 
@@ -60,7 +60,7 @@ class Session:
 @asynccontextmanager
 async def open_session(
     *, mock_orders: bool = False, resolve_account: bool = False, order_state: str = "initial"
-) -> AsyncIterator[Session]:
+) -> AsyncGenerator[Session]:
     """Spawn a new worker without inheriting provider or brokerage credentials."""
     with TemporaryDirectory() as directory:
         trace = Path(directory) / "requests.jsonl"

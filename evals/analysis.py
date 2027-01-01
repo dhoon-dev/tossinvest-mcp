@@ -21,6 +21,7 @@ from .scoring import legacy_score_trial, score_trial
 from .snapshot import (
     BASELINE,
     BASELINE_COMMIT,
+    COMPACT_GUIDANCE,
     CURRENT,
     CURRENT_SPEC_ID,
     ORDER_GUIDANCE,
@@ -74,6 +75,8 @@ def _specs(
         reference = BASELINE
     elif label == ORDER_GUIDANCE.name:
         reference = ORDER_GUIDANCE
+    elif label == COMPACT_GUIDANCE.name:
+        reference = COMPACT_GUIDANCE
     elif label == CURRENT_SPEC_ID:
         reference = CURRENT
     elif candidate and label == json.loads((candidate / "manifest.json").read_bytes())["commit"]:
