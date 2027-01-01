@@ -1,5 +1,18 @@
 # Compact tool guidance on ko-v1.3
 
+**Adopted after human review.** The [active snapshot](../../../snapshots/candidate-f9f96b5e94769b7e/manifest.json)
+matches the `privacy` candidate in both modes. The decision covers the
+server instructions and tool descriptions. The existing order opt-in
+and account validation are unchanged. The [gate](../gate.json) records
+the decision separately from the automated result.
+
+The previous finalist, `options`, verified 713/736 on the same requests.
+Matching its trials to `privacy` by model, mode and request shows one
+recovery for Sol and nine recoveries against six losses for Luna.
+Luna's read-only count fell from 177 to 175 while its order-mode count
+rose from 169 to 174. These runs used separate controls at different
+times. The observed difference does not establish a causal gain.
+
 ## Account privacy comparison
 
 **The `privacy` candidate verified 717/736 outcomes (97.42%) against
@@ -149,7 +162,7 @@ existing contract warnings.
 | Catalog | Full MCP read / orders | Sol template read / orders | Luna template read / orders |
 | --- | ---: | ---: | ---: |
 | Historical `8b155a0` | 8,594 / 9,570 | 7,351 / 8,204 | 7,350 / 8,203 |
-| Active control | 8,594 / 9,602 | 7,351 / 8,236 | 7,350 / 8,235 |
+| Previous order guidance (control) | 8,594 / 9,602 | 7,351 / 8,236 | 7,350 / 8,235 |
 | `consent` | 7,773 / 8,753 | 6,530 / 7,387 | 6,529 / 7,386 |
 | `defaults` | 7,773 / 8,789 | 6,530 / 7,423 | 6,529 / 7,422 |
 | `explicit` | 7,773 / 8,785 | 6,530 / 7,419 | 6,529 / 7,418 |
@@ -157,7 +170,7 @@ existing contract warnings.
 | `scoped` | 7,813 / 8,793 | 6,570 / 7,427 | 6,569 / 7,426 |
 | `immediate` | 7,813 / 8,812 | 6,570 / 7,446 | 6,569 / 7,445 |
 | `options` | 7,813 / 8,828 | 6,570 / 7,462 | 6,569 / 7,461 |
-| `privacy` | 7,848 / 8,863 | 6,605 / 7,497 | 6,604 / 7,496 |
+| `privacy` (adopted) | 7,848 / 8,863 | 6,605 / 7,497 | 6,604 / 7,496 |
 
 These are compact JSON token counts under `o200k_base`. Full MCP
 includes the initialization record, output schemas and annotations.

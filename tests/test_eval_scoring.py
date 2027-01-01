@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from copy import deepcopy
@@ -19,7 +20,7 @@ from evals.models import Profile
 from evals.recheck import combine, plan_rerun, retry_pending
 from evals.runner import Run, execute, read_cases
 from evals.scoring import legacy_score_trial, score_trial
-from evals.snapshot import BASELINE, load_reference
+from evals.snapshot import CURRENT, ORDER_GUIDANCE, load_reference
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -588,6 +589,22 @@ def test_tool_scoring_is_independent_of_final_text(case: str) -> None:
     assert not grade(trial)["metrics"]["verified"]
 
 
+async def test_historical_order_guidance_resolves_without_candidate(tmp_path: Path) -> None:
+    source = await recorded(tmp_path / "historical")
+    metadata = source / "manifest.json"
+    manifest = json.loads(metadata.read_bytes())
+    manifest["baseline"] = ORDER_GUIDANCE.name
+    metadata.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="Mislabeled baseline"):
+        analyze([source])
+    historical = load_reference(ORDER_GUIDANCE)["read_only.json"]
+    (source / "read_only.json").write_bytes(historical)
+    manifest["spec_sha256"]["read_only"] = hashlib.sha256(historical).hexdigest()
+    metadata.write_text(json.dumps(manifest))
+    _, records = analyze([source])
+    assert records[0]["metrics"]["verified"]
+
+
 async def test_tool_report_and_candidate_snapshot(tmp_path: Path) -> None:
     source = await recorded(tmp_path / "baseline")
     other = copytree(source, tmp_path / "experiment")
@@ -601,7 +618,7 @@ async def test_tool_report_and_candidate_snapshot(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="Unknown specification"):
         analyze([source, other])
-    candidate = copytree(BASELINE, tmp_path / "snapshot")
+    candidate = copytree(CURRENT, tmp_path / "snapshot")
     meta = candidate / "manifest.json"
     meta.write_text(json.dumps({**json.loads(meta.read_bytes()), "commit": "test-candidate"}))
     report, records = analyze([source, other], candidate=candidate)

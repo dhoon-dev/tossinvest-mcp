@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .snapshot import BASELINE, BASELINE_COMMIT, CURRENT, CURRENT_SPEC_ID
+from .snapshot import BASELINE, BASELINE_COMMIT, CURRENT, CURRENT_SPEC_ID, ORDER_GUIDANCE
 from .transport import V11, V12, V13, fixture_hashes
 
 ROOT = Path(__file__).parent
@@ -26,6 +26,7 @@ def fingerprints(version: str = V11) -> dict[str, object]:
         ROOT / "datasets" / f"{V11}-checks.json",
         ROOT / "audits" / version / "report.md",
         *sorted(BASELINE.glob("*.json")),
+        *sorted(ORDER_GUIDANCE.glob("*.json")),
         *sorted(CURRENT.glob("*.json")),
         *sorted(ROOT.glob("*.py")),
     ]

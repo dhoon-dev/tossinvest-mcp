@@ -181,9 +181,22 @@ async def test_mcp_tool_descriptions_expose_rate_limit_groups() -> None:
     for tool_name, group in expected_groups.items():
         description = tools[tool_name].description or ""
         assert f"Rate limit group: {group}" in description
-        assert "429" in description
-        assert "Retry-After" in description
-        assert "X-RateLimit-Reset" in description
+        assert "429" not in description
+        assert "Retry-After" not in description
+        assert "X-RateLimit-Reset" not in description
+
+
+@pytest.mark.parametrize("live", [True, False])
+def test_shared_retry_instructions(*, live: bool) -> None:
+    config = TossInvestMCPServerConfig(
+        "client-id",
+        "client-secret",
+        enable_live_orders=live,
+        live_order_required_scopes=("tossinvest:trade",) if live else (),
+    )
+    text = _server_instructions(config)
+    for marker in ("429", "Retry-After", "X-RateLimit-Reset"):
+        assert text.count(marker) == 1
 
 
 async def test_live_order_tools_require_explicit_opt_in() -> None:

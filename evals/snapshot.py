@@ -17,7 +17,8 @@ if TYPE_CHECKING:
 BASELINE_COMMIT = "8b155a0fd5bcbf79e26f7618f551e27a7f975916"
 BASELINE = Path(__file__).with_name("snapshots") / BASELINE_COMMIT[:7]
 # Preserve the experimental label so archived comparisons resolve this exact catalog.
-CURRENT_SPEC_ID = "candidate-v5-terms-checklist"
+ORDER_GUIDANCE = BASELINE.parent / "candidate-v5-terms-checklist"
+CURRENT_SPEC_ID = "candidate-f9f96b5e94769b7e"
 CURRENT = BASELINE.parent / CURRENT_SPEC_ID
 PACKAGES = ("mcp", "pydantic", "tossinvest-openapi", "tossinvest-extensions", "tossinvest-mcp")
 

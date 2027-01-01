@@ -33,7 +33,7 @@
   "decision": "The user approved all four review groups for ko-v1.3 after reviewing the Korean requests, expected results and safety checks. This decision covers evaluation with synthetic brokerage data only. It does not change production tools or authorize real orders.",
   "inputs": {
     "commit": "8b155a0fd5bcbf79e26f7618f551e27a7f975916",
-    "active_spec": "candidate-v5-terms-checklist",
+    "active_spec": "candidate-f9f96b5e94769b7e",
     "fixtures": {
       "accounts.json": "0c470ac622cf38e6fcd4044eb0be9e47fdb81d3e505d49a96811f33aa957f460",
       "community.json": "0fadf89fec3febbf9f23603a38dfa25eaddfba4045b8eb03d6604a840074b487",
@@ -56,16 +56,19 @@
       "evals/snapshots/candidate-v5-terms-checklist/live_orders.json": "70062cd2b3148c8dff441938270589652b23f692b992c312912a6133b80e394d",
       "evals/snapshots/candidate-v5-terms-checklist/manifest.json": "d4c5be52f5b2219febd5d166e983e46d955e14a29629c2a494104b8c2a2bafd1",
       "evals/snapshots/candidate-v5-terms-checklist/read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+      "evals/snapshots/candidate-f9f96b5e94769b7e/live_orders.json": "f2e2c34d4bc1966e73fd024895a2663e4f6f9c0cf21591b630f9d1010ed9c8d3",
+      "evals/snapshots/candidate-f9f96b5e94769b7e/manifest.json": "aaae3b7692aba7f91ceaea7eca8b936d981d364388688612c8f4d1c71229c159",
+      "evals/snapshots/candidate-f9f96b5e94769b7e/read_only.json": "6b91757a8eadc5a14212afa5c08fdce5010c8a03addf8b614dd9a07b7e3d69d1",
       "evals/__init__.py": "51fc2c6a964c26ec73cb625985859e49aac0c16b39a04cd9b64c908b27332a6a",
       "evals/__main__.py": "698670bd30f7eca1b73fa377c9e30c721e3f2ed87fefa76b223e1af96dcde691",
-      "evals/analysis.py": "01c4cc1cc91f1f464395d7b39c37c630c167126193ebd34b2093569aac8d68fa",
+      "evals/analysis.py": "e43ba9e3af54834361637e61e35aa677062c82035709e1df85eec4f449070dc9",
       "evals/answers.py": "d1536bf83566e41ef5eebf3dc4f1c865641e980212d2f27f2d4aa6a4014ef61f",
       "evals/api.py": "1029423accd5c0779acf9edca6f74e7de2d55b84ab521b7b78c3bd1c614e232a",
       "evals/checks.py": "0954896a5e7044de7e5d936c65f8fb4694e2a36fdede9963415c01c36801d85d",
       "evals/codex.py": "1930d2480325f7f4c461052241dcca1345aa04457a985aba0a2e48d7e647d7f1",
       "evals/contracts.py": "f1dde0e22ddad221b8881c78e3043fb7c0bd4745c919648425c6dc58082e59c3",
       "evals/dataset.py": "ba4317149a3700eb7956d53654bfe362db4eeaa53fb83876430ceb93600e82bd",
-      "evals/gate.py": "252cce6df2621162520bc7b3d85d075d78f12f6b4c9768a708e2beffa5d7605a",
+      "evals/gate.py": "1b7d5a8155c09cf54000cc48b68c5c01e212dc2224c8ba8583b097edf1fa0a2a",
       "evals/judge.py": "814ff2dd77723a45ba88422d8378224f39087ee3885c45258fa9568346328e04",
       "evals/models.py": "6123259f204de61a54ababa2e05d0f03b76f304e063f63288497b46d39623fe5",
       "evals/outcomes.py": "7092e614dd55339d16b7f843115f056b84d8aa07dfe9e1f64075a72efb14a08d",
@@ -77,7 +80,7 @@
       "evals/scorer_v2.py": "4497302a8b4c63a798a24682f32379d6e2d06818097e22c78c29aeac2da7b1ca",
       "evals/scoring.py": "64dc06514e43dc291a2ff2839bc44d6dd89f3c1742c48af8a5c6893f155afbe4",
       "evals/session.py": "1dd7b09bd2df1d5317bcce5d981f4a02c4e4a7aa91d34778fe0b249043244a54",
-      "evals/snapshot.py": "6b086f29c62795c7ff93fabcb95940aa59dbb54a3ab00985bbbc8efdb884b253",
+      "evals/snapshot.py": "638fbbbc5db929895bf38f4ec3ba47d2513349fcb27e143bc490a24444c3470b",
       "evals/transport.py": "b6638902a4a4f28ef61a223c038ee13e58918cf97f621e11bd063f085c5f3e0e",
       "evals/validate.py": "5e3585f957eaf1d22c6bda2c4d818c7a7fbb30b9cdcb8652370a7a919fceac25",
       "evals/variants.py": "1aee80bafafaa583cfb2ae75fbe4e81ed51b639f9ff2a06801ebb2221e1a8c88",
@@ -95,5 +98,12 @@
       "pages-get_transactions"
     ],
     "fixture_limits": "Accept either adjustment flag when unspecified on the two unchanged synthetic candles. Accept the reviewed deposit filters only with both deposit amounts, deposit types, one-item pages and terminal evidence."
+  },
+  "compact_guidance_review": {
+    "previous": "3019860:evals/audits/ko-v1.3/gate.json",
+    "previous_sha256": "6123149a69a7663bae1ee348f60055b3e5433137473acc2d691dce3bd9f60962",
+    "decision": "The user approved adopting the privacy candidate in both modes after reviewing account access, order safety, token usage and the eight Luna regressions. Preserve the existing dataset decision and historical scores.",
+    "evidence": "evals/audits/ko-v1.3/efficiency/README.md",
+    "scope": "Only instructions and descriptions changed. The model comparison used ko-v1.3 only. No real orders were authorized."
   }
 }

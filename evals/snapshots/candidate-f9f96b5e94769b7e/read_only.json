@@ -1,0 +1,2188 @@
+{
+  "initialize": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": {},
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "subscribe": false,
+        "listChanged": false
+      },
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "serverInfo": {
+      "name": "TossInvest MCP",
+      "version": "1.28.0"
+    },
+    "instructions": "Read TossInvest market data, accounts, holdings, transactions and order history. Conditional orders are also read-only. Do not substitute lookups for unavailable actions. If the user forbids listing orders or accounts, ask for any missing ID before any call. If the default account is excluded, require an explicit account ID. Avoid tight polling. On HTTP 429 respect Retry-After or X-RateLimit-Reset."
+  },
+  "tools": [
+    {
+      "name": "get_supported_openapi_version",
+      "description": "Return the official OpenAPI version modeled by this SDK release.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_supported_openapi_versionArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_supported_openapi_versionOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_latest_openapi_version",
+      "description": "Latest official OpenAPI version.\n\n        Fetch /openapi-docs/latest/openapi.json without OAuth.\n        ",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_latest_openapi_versionArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_latest_openapi_versionOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_accounts",
+      "description": "List linked accounts only for authorized account discovery.\n\n        Market data and community requests never require account details.\n        Rate limit group: ACCOUNT.\n        ",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_accountsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "list_accountsOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "find_account_by_number",
+      "description": "Return the account matching accountNo, including its accountSeq.\n\n        Prefer a configured accountSeq when it is already known.\n        Rate limit group: ACCOUNT.\n        ",
+      "inputSchema": {
+        "properties": {
+          "account_no": {
+            "description": "Official accountNo from list_accounts. Resolving accountNo calls the ACCOUNT-rate-limited accounts endpoint.",
+            "title": "Account No",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_no"
+        ],
+        "title": "find_account_by_numberArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "find_account_by_numberDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock",
+      "description": "Return one stock master record. Rate limit group: STOCK.",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stockArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stockDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stocks",
+      "description": "Return stock master records for one or more symbols.\n\n        Batch multiple symbols.\n        Rate limit group: STOCK.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Symbols",
+            "type": "array"
+          }
+        },
+        "required": [
+          "symbols"
+        ],
+        "title": "get_stocksArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_stocksOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_warnings",
+      "description": "Return trading warnings for a symbol. Rate limit group: STOCK.",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_warningsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_stock_warningsOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_stocks",
+      "description": "List stocks on one exchange (default ACTIVE).\n\n        Match query anywhere in name or symbol, ignoring case. Each call pages a fresh full list\n        locally in symbol order. Use nextOffset as offset. Listings may change. For one item per\n        page use limit=1 throughout.\n        Rate limit group: STOCK_ALL.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "SecurityType": {
+            "enum": [
+              "STOCK",
+              "FOREIGN_STOCK",
+              "DEPOSITARY_RECEIPT",
+              "INFRASTRUCTURE_FUND",
+              "REIT",
+              "ETF",
+              "FOREIGN_ETF",
+              "ETN",
+              "STOCK_WARRANTS"
+            ],
+            "type": "string"
+          },
+          "StockMarket": {
+            "enum": [
+              "KOSPI",
+              "KOSDAQ",
+              "NYSE",
+              "NASDAQ",
+              "AMEX",
+              "KR_ETC",
+              "US_ETC"
+            ],
+            "type": "string"
+          },
+          "StockStatus": {
+            "enum": [
+              "SCHEDULED",
+              "ACTIVE",
+              "DELISTED"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "market": {
+            "$ref": "#/$defs/StockMarket"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/StockStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "security_type": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SecurityType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "common_share": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Common Share"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "market"
+        ],
+        "title": "list_stocksArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_stocksDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_investor_trading",
+      "description": "Return daily investor volumes in shares for a Korean stock.\n\n        Use nextUntil as until (inclusive YYYY-MM-DD).\n        Rate limit group: STOCK_TRADING_TREND.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_investor_tradingArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_investor_tradingDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_program_trades",
+      "description": "Return daily KRX program trading volumes for a Korean stock.\n\n        Use nextUntil as until (inclusive YYYY-MM-DD).\n        Rate limit group: STOCK_TRADING_TREND.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_program_tradesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_program_tradesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_short_selling",
+      "description": "Return daily short sale volumes, amounts and ratios for a Korean stock.\n\n        Use nextUntil as until (inclusive YYYY-MM-DD). For one day per page use count=1\n        throughout.\n        Rate limit group: STOCK_TRADING_TREND.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_short_sellingArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_short_sellingDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_credit_trades",
+      "description": "Return daily margin and stock loan activity for a Korean stock.\n\n        Use nextUntil as until (inclusive YYYY-MM-DD).\n        Rate limit group: STOCK_TRADING_TREND.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_credit_tradesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_credit_tradesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_securities_lending",
+      "description": "Return daily securities lending activity and balances for a Korean stock.\n\n        Use nextUntil as until (inclusive YYYY-MM-DD).\n        Rate limit group: STOCK_TRADING_TREND.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_securities_lendingArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_securities_lendingDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_rankings",
+      "description": "Rank KR or US stocks by trading activity or price change.\n\n        TOP_GAINERS and TOP_LOSERS require a duration other than realtime.\n        Rate limit group: RANKING.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "MarketCountry": {
+            "enum": [
+              "KR",
+              "US"
+            ],
+            "type": "string"
+          },
+          "RankingDuration": {
+            "enum": [
+              "realtime",
+              "1d",
+              "1w",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y"
+            ],
+            "type": "string"
+          },
+          "RankingType": {
+            "enum": [
+              "MARKET_TRADING_AMOUNT",
+              "MARKET_TRADING_VOLUME",
+              "TOP_GAINERS",
+              "TOP_LOSERS",
+              "TOSS_SECURITIES_TRADING_AMOUNT",
+              "TOSS_SECURITIES_TRADING_VOLUME"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "ranking_type": {
+            "$ref": "#/$defs/RankingType"
+          },
+          "market_country": {
+            "$ref": "#/$defs/MarketCountry"
+          },
+          "duration": {
+            "$ref": "#/$defs/RankingDuration"
+          },
+          "exclude_investment_caution": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Exclude Investment Caution"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          }
+        },
+        "required": [
+          "ranking_type",
+          "market_country",
+          "duration"
+        ],
+        "title": "get_rankingsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_rankingsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_investor_trading_rankings",
+      "description": "Return Korean net buy and net sell rankings by investor group.\n\n        Count applies separately to each of six lists. Check rankedAt for each group.\n        Rate limit group: RANKING.\n        ",
+      "inputSchema": {
+        "properties": {
+          "count": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "title": "get_investor_trading_rankingsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_investor_trading_rankingsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_market_indicator_prices",
+      "description": "Return Korean index levels and government bond yields.\n\n        Use KOSPI, KOSDAQ or KR_BOND_ followed by 2Y, 3Y, 5Y, 10Y, 20Y or 30Y.\n        Rate limit group: MARKET_INDICATOR.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Symbols",
+            "type": "array"
+          }
+        },
+        "required": [
+          "symbols"
+        ],
+        "title": "get_market_indicator_pricesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_market_indicator_pricesOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_market_indicator_candles",
+      "description": "Return candles for a Korean index or government bond yield.\n\n        Only KOSPI and KOSDAQ support 1m. Use 1d for bonds. Pass nextBefore unchanged as the\n        inclusive before timestamp.\n        Rate limit group: MARKET_INDICATOR_CHART.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "CandleInterval": {
+            "enum": [
+              "1m",
+              "1d"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "interval": {
+            "$ref": "#/$defs/CandleInterval"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 200,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Before"
+          }
+        },
+        "required": [
+          "symbol",
+          "interval"
+        ],
+        "title": "get_market_indicator_candlesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_market_indicator_candlesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_market_indicator_investor_trading",
+      "description": "Return investor trading amounts in KRW for KOSPI or KOSDAQ.\n\n        Use nextUntil as until (inclusive YYYY-MM-DD).\n        Rate limit group: MARKET_INDICATOR.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "InvestorTradingInterval": {
+            "enum": [
+              "1d",
+              "1w",
+              "1mo",
+              "1y"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "symbol": {
+            "enum": [
+              "KOSPI",
+              "KOSDAQ"
+            ],
+            "title": "Symbol",
+            "type": "string"
+          },
+          "interval": {
+            "$ref": "#/$defs/InvestorTradingInterval"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol",
+          "interval"
+        ],
+        "title": "get_market_indicator_investor_tradingArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_market_indicator_investor_tradingDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_sectors",
+      "description": "Search the sector directory.\n\n        Each call combines filters on a fresh directory before paging. Match query anywhere in\n        names, ignoring case. Depth 0 is top, 1 intermediate and 2 leaf. Set parent_sector_id\n        for direct children. Reuse filters with offset = nextOffset. For one item per page use\n        limit=1 throughout.\n        Rate limit group: SECTOR.\n        ",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "depth": {
+            "anyOf": [
+              {
+                "enum": [
+                  0,
+                  1,
+                  2
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Depth"
+          },
+          "parent_sector_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Sector Id"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "list_sectorsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_sectorsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_sector_rankings",
+      "description": "Rank KR or US sectors by gains or trading amount. Rate limit group: SECTOR_RANKING.",
+      "inputSchema": {
+        "$defs": {
+          "MarketCountry": {
+            "enum": [
+              "KR",
+              "US"
+            ],
+            "type": "string"
+          },
+          "SectorRankingDuration": {
+            "enum": [
+              "1d",
+              "1w",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y"
+            ],
+            "type": "string"
+          },
+          "SectorRankingType": {
+            "enum": [
+              "TOP_GAINERS",
+              "MARKET_TRADING_AMOUNT"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "ranking_type": {
+            "$ref": "#/$defs/SectorRankingType"
+          },
+          "market_country": {
+            "$ref": "#/$defs/MarketCountry"
+          },
+          "duration": {
+            "$ref": "#/$defs/SectorRankingDuration"
+          }
+        },
+        "required": [
+          "ranking_type",
+          "market_country",
+          "duration"
+        ],
+        "title": "get_sector_rankingsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sector_rankingsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_sector",
+      "description": "Return sector details and performance for one market. Rate limit group: SECTOR.",
+      "inputSchema": {
+        "$defs": {
+          "MarketCountry": {
+            "enum": [
+              "KR",
+              "US"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "sector_id": {
+            "title": "Sector Id",
+            "type": "string"
+          },
+          "market_country": {
+            "$ref": "#/$defs/MarketCountry"
+          }
+        },
+        "required": [
+          "sector_id",
+          "market_country"
+        ],
+        "title": "get_sectorArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sectorDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_sector_stocks",
+      "description": "List sector stocks including subsectors by descending market capitalization.\n\n        Each call fetches the full list and slices it locally. Use nextOffset as offset. Changes\n        between calls can cause duplicate or missing stocks. Use a known sector ID directly. For\n        one item per page use limit=1 throughout.\n        Rate limit group: SECTOR.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "MarketCountry": {
+            "enum": [
+              "KR",
+              "US"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "sector_id": {
+            "title": "Sector Id",
+            "type": "string"
+          },
+          "market_country": {
+            "$ref": "#/$defs/MarketCountry"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sector_id",
+          "market_country"
+        ],
+        "title": "get_sector_stocksArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sector_stocksDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_sector_etfs",
+      "description": "Return all related ETF symbols and names, excluding subsectors.\n\n        Rate limit group: SECTOR.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "MarketCountry": {
+            "enum": [
+              "KR",
+              "US"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "sector_id": {
+            "title": "Sector Id",
+            "type": "string"
+          },
+          "market_country": {
+            "$ref": "#/$defs/MarketCountry"
+          }
+        },
+        "required": [
+          "sector_id",
+          "market_country"
+        ],
+        "title": "get_sector_etfsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sector_etfsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_transactions",
+      "description": "Return account transactions filtered by KST settlement date (inclusive).\n\n        Dates include expected settlement dates for unsettled transactions. Match any listed\n        transaction type. Reuse nextCursor with the same filters and account. For one item per\n        page use limit=1 throughout.\n        Rate limit group: TRANSACTION.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "TransactionType": {
+            "enum": [
+              "BUY",
+              "SELL",
+              "SECURITIES_TRANSFER_IN",
+              "SECURITIES_TRANSFER_OUT",
+              "DEPOSIT",
+              "WITHDRAWAL",
+              "EXCHANGE_IN",
+              "EXCHANGE_OUT",
+              "DIVIDEND",
+              "INTEREST",
+              "FEE"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "transaction_types": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/TransactionType"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Transaction Types"
+          },
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From Date"
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "To Date"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "title": "get_transactionsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_transactionsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_conditional_orders",
+      "description": "List open or closed conditional orders, including those placed in the app.\n\n        Pass nextCursor as cursor with the same status, symbol and account.\n        Rate limit group: CONDITIONAL_ORDER_HISTORY.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "OrderListStatus": {
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "status": {
+            "$ref": "#/$defs/OrderListStatus"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Symbol"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "list_conditional_ordersArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_conditional_ordersDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_conditional_order",
+      "description": "Return the current status and conditions of one conditional order.\n\n        Rate limit group: CONDITIONAL_ORDER_HISTORY.\n        ",
+      "inputSchema": {
+        "properties": {
+          "conditional_order_id": {
+            "title": "Conditional Order Id",
+            "type": "string"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "conditional_order_id"
+        ],
+        "title": "get_conditional_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_conditional_orderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_comments",
+      "description": "Return stock community comments for a TossInvest stock page.\n\n        Unofficial community API. `stock_code` accepts common codes and symbols such as 000660\n        or AAPL.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "CommentSortType": {
+            "enum": [
+              "POPULAR",
+              "RECENT"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "stock_code": {
+            "title": "Stock Code",
+            "type": "string"
+          },
+          "sort": {
+            "$ref": "#/$defs/CommentSortType",
+            "default": "POPULAR"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          }
+        },
+        "required": [
+          "stock_code"
+        ],
+        "title": "get_stock_commentsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_commentsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_comment_replies",
+      "description": "Return replies for a TossInvest community comment.\n\n        Unofficial community API. Use the parent comment ID from get_stock_comments or the\n        user. Ask if the parent cannot be identified. Pass key as cursor and the last reply's\n        statistic.likeCount as last_like_count when available.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "ReplySortType": {
+            "enum": [
+              "POPULAR",
+              "NEWEST",
+              "OLDEST"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "comment_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Comment Id"
+          },
+          "sort": {
+            "$ref": "#/$defs/ReplySortType",
+            "default": "POPULAR"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "last_like_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last Like Count"
+          }
+        },
+        "required": [
+          "comment_id"
+        ],
+        "title": "get_comment_repliesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_comment_repliesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_orderbook",
+      "description": "Return the current orderbook for a symbol. Rate limit group: MARKET_DATA.",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_orderbookArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_orderbookDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_price",
+      "description": "Return the current price for one symbol. Rate limit group: MARKET_DATA.",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_priceArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_priceDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_prices",
+      "description": "Return current prices for one or more symbols.\n\n        Batch multiple symbols.\n        Rate limit group: MARKET_DATA.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Symbols",
+            "type": "array"
+          }
+        },
+        "required": [
+          "symbols"
+        ],
+        "title": "get_pricesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_pricesOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_trades",
+      "description": "Return recent trades for a symbol. Rate limit group: MARKET_DATA.",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_tradesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_tradesOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_price_limit",
+      "description": "Return upper and lower price limits for a symbol. Rate limit group: MARKET_DATA.",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_price_limitArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_price_limitDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_candles",
+      "description": "Return candle data for a symbol and interval.\n\n        Pass nextBefore unchanged as the inclusive before timestamp for older candles. For one\n        candle per page use count=1 throughout.\n        Rate limit group: MARKET_DATA_CHART.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "CandleInterval": {
+            "enum": [
+              "1m",
+              "1d"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "interval": {
+            "$ref": "#/$defs/CandleInterval"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Before"
+          },
+          "adjusted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Adjusted"
+          }
+        },
+        "required": [
+          "symbol",
+          "interval"
+        ],
+        "title": "get_candlesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_candlesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_exchange_rate",
+      "description": "Return an exchange rate between two supported currencies.\n\n        Rate limit group: MARKET_INFO.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "CurrencyCode": {
+            "enum": [
+              "KRW",
+              "USD"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "base_currency": {
+            "$ref": "#/$defs/CurrencyCode"
+          },
+          "quote_currency": {
+            "$ref": "#/$defs/CurrencyCode"
+          },
+          "date_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date Time"
+          }
+        },
+        "required": [
+          "base_currency",
+          "quote_currency"
+        ],
+        "title": "get_exchange_rateArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_exchange_rateDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_kr_market_calendar",
+      "description": "Return Korean market calendar information.\n\n        If the market is unclear, ask before lookup.\n        Rate limit group: MARKET_INFO.\n        ",
+      "inputSchema": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date"
+          }
+        },
+        "title": "get_kr_market_calendarArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_kr_market_calendarDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_us_market_calendar",
+      "description": "Return US market calendar information.\n\n        If the market is unclear, ask before lookup.\n        Rate limit group: MARKET_INFO.\n        ",
+      "inputSchema": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date"
+          }
+        },
+        "title": "get_us_market_calendarArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_us_market_calendarDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_holdings",
+      "description": "Return holdings. Rate limit group: ASSET.",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Symbol"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "title": "get_holdingsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_holdingsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_orders",
+      "description": "List orders.\n\n        Dates filter by order creation date in KST. For CLOSED orders, pass nextCursor as cursor\n        with the same filters. OPEN orders ignore cursor and limit. Prefer status=OPEN when only\n        active orders are needed.\n        Rate limit group: ORDER_HISTORY.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "OrderListStatus": {
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "status": {
+            "$ref": "#/$defs/OrderListStatus",
+            "default": "OPEN"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Symbol"
+          },
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From Date"
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "To Date"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "title": "list_ordersArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_ordersDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "Return one order.\n\n        Use an order ID directly, never as a stock symbol.\n        Rate limit group: ORDER_HISTORY.\n        ",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "title": "Order Id",
+            "type": "string"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "title": "get_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_orderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_buying_power",
+      "description": "Return cash buying power.\n\n        If the default account is excluded, ask for the missing accountSeq before calling.\n        Rate limit group: ORDER_INFO.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "CurrencyCode": {
+            "enum": [
+              "KRW",
+              "USD"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "currency": {
+            "$ref": "#/$defs/CurrencyCode"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "currency"
+        ],
+        "title": "get_buying_powerArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_buying_powerDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_sellable_quantity",
+      "description": "Return sellable quantity. Rate limit group: ORDER_INFO.",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_sellable_quantityArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sellable_quantityDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_commissions",
+      "description": "Return commissions. Rate limit group: ORDER_INFO.",
+      "inputSchema": {
+        "properties": {
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "title": "get_commissionsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_commissionsOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

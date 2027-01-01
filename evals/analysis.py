@@ -18,7 +18,14 @@ from .dataset import DATASET_V11, DATASET_V12, DATASET_V13, MODES, dataset_path,
 from .judge import PROMPT_HASH, apply_judgments
 from .runner import read_cases
 from .scoring import legacy_score_trial, score_trial
-from .snapshot import BASELINE, BASELINE_COMMIT, CURRENT, CURRENT_SPEC_ID, load_reference
+from .snapshot import (
+    BASELINE,
+    BASELINE_COMMIT,
+    CURRENT,
+    CURRENT_SPEC_ID,
+    ORDER_GUIDANCE,
+    load_reference,
+)
 from .transport import fixture_hashes
 from .validate import measure_size, reference_tokenizer
 
@@ -65,6 +72,8 @@ def _specs(
     label = manifest["baseline"]
     if label in {BASELINE_COMMIT, BASELINE_COMMIT[:7]}:
         reference = BASELINE
+    elif label == ORDER_GUIDANCE.name:
+        reference = ORDER_GUIDANCE
     elif label == CURRENT_SPEC_ID:
         reference = CURRENT
     elif candidate and label == json.loads((candidate / "manifest.json").read_bytes())["commit"]:

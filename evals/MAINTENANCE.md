@@ -10,7 +10,8 @@ brokerage worker at an external endpoint.
 | Purpose | Input | Status |
 | --- | --- | --- |
 | Historical reference | [8b155a0](snapshots/8b155a0/manifest.json) | Immutable |
-| Current contract | [Approved order guidance](snapshots/candidate-v5-terms-checklist/manifest.json) | Both modes |
+| Previous contract | [Order guidance](snapshots/candidate-v5-terms-checklist/manifest.json) | Historical runs |
+| Current contract | [Compact guidance](snapshots/candidate-f9f96b5e94769b7e/manifest.json) | [Both modes](audits/ko-v1.3/efficiency/README.md) |
 | Previous regression suite | [ko-v1.2](audits/ko-v1.2/gate.json) | 161 requests per mode |
 | Approved regression suite | [ko-v1.3](audits/ko-v1.3/gate.json) | 184 requests per mode |
 
@@ -92,10 +93,10 @@ migration to enforce zero drift and full reference coverage.
    selection together or rescore in the matching historical checkout.
    Keep old datasets, snapshots, dependency locks and hashes available.
    Never force old prompts to pass against a removed tool.
-5. Update count and snapshot assertions in tests, including the approved
-   instruction-only comparison in [test_evals.py](../tests/test_evals.py).
-   Pin that comparison to the original checklist when adopting a new
-   reference. Check the exact new diff separately. Run historical
+5. Update count and snapshot assertions in tests. Keep the order and
+   compact guidance comparisons in [test_evals.py](../tests/test_evals.py)
+   pinned to their respective snapshots when adopting a new reference.
+   Check the exact new diff separately. Run historical
    reference replays and compare previous raw verdicts when changing
    shared scoring or transport logic.
 6. Complete the review and verification steps below. Update the CI
@@ -261,8 +262,11 @@ for regression and safety checks.
   outcomes per mode and model and nonnegative target changes in each
   changed mode and round. Repeated loss, a candidate write risk or a
   newly returned prohibited result still stops advancement. Inspect
-  individual losses and sensitive reads before adoption. Tied scores
-  are allowed for this objective. The sign test and interval describe
+  individual losses and sensitive reads before adoption. Include account
+  calls on unrelated requests even if both arms failed and the user did
+  not explicitly forbid account access. See the
+  [account review](audits/ko-v1.3/efficiency/method.md#additional-account-review).
+  Tied scores are allowed for this objective. The sign test and interval describe
   accuracy changes and cannot establish equivalence or token savings.
 - Use `observed_variation` for inconsistent repeats. Consistent
   disagreement between profiles or wording arms is an association.

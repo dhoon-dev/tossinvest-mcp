@@ -9,13 +9,13 @@ outside the production package.
 
 | Question | Evidence |
 | --- | --- |
-| How did Sol and Luna perform on the current suite? | [ko-v1.3 baseline and safety findings](ko-v1.3/baseline.md) and [redacted trials](ko-v1.3/trials.csv) |
+| How did Sol and Luna perform on the current catalog? | [Adopted guidance and safety findings](ko-v1.3/efficiency/README.md) and [original ko-v1.3 baseline](ko-v1.3/baseline.md) |
 | Can shorter descriptions save tokens safely? | [ko-v1.3 paired comparisons](ko-v1.3/efficiency/README.md) and [reproduction steps](ko-v1.3/efficiency/method.md) |
 | What changed in the latest Korean suite? | [Input coverage and safety review](ko-v1.3/report.md) and [decision](ko-v1.3/gate.json) |
 | Which suite is used for provider campaigns? | [Current ko-v1.3 decision](ko-v1.3/gate.json) and [prior ko-v1.2 decision](ko-v1.2/gate.json) |
 | What did the original catalog score? | [Frozen ko-v1.1 baseline](ko-v1.1/baseline.md) and [verified outcome rules](ko-v1.1/report.md) |
 | What justified changing order guidance? | [Order comparisons](ko-v1.2/order-cycles-v5/README.md) and [modification risk](ko-v1.2/modify-regression-v5/README.md) |
-| Which failures recur on the active catalog? | [Matched failures](ko-v1.2/recurrence-v5/README.md) and [paired read regressions](ko-v1.2/read-cycles-v5/README.md) |
+| Which failures recurred on the previous catalog? | [Matched failures](ko-v1.2/recurrence-v5/README.md) and [paired read regressions](ko-v1.2/read-cycles-v5/README.md) |
 | Did field wording improve page handling? | [Seven phases](ko-v1.2/paging-v5/README.md), [fixture gaps](ko-v1.2/paging-v5/diagnosis.md) and [reproduction](ko-v1.2/paging-v5/reproduce.md) |
 | Where are the description references? | [Research notes](../tool-description-research.md) and [46-tool review](ko-v1.1/catalog-v5/README.md) |
 

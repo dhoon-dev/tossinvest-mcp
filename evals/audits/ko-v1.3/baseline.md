@@ -1,4 +1,6 @@
-# ko-v1.3 results on the active catalog
+# Original ko-v1.3 results on the order guidance catalog
+
+For the subsequently adopted catalog see the [privacy comparison](efficiency/README.md).
 
 **Sol verified 364/368 trials (98.91%) and Luna verified 331/368
 (89.95%).** All 736 trials completed with the requested models.
@@ -86,7 +88,7 @@ of a follow-up question or the accuracy of a final prose answer.
 ## How to read the result
 
 Each of the [184 requests](../../datasets/ko-v1.3.jsonl) ran once per
-profile and mode on the [active catalog](../../snapshots/candidate-v5-terms-checklist/manifest.json)
+profile and mode on the [order guidance catalog](../../snapshots/candidate-v5-terms-checklist/manifest.json)
 at `51b90ea`. Sol used `gpt-6.2-sol` with medium effort. Luna used
 `gpt-6-luna` with no reasoning effort. Both used the same custom Responses
 provider. The comparison includes their different reasoning settings.
@@ -118,7 +120,9 @@ Cached tokens are part of input. Result sizes use the local `o200k_base`
 encoding and should not be added to provider usage.
 
 With the private records on the original workstation, use fresh output
-directories for offline grading. The safety checks below use a zero
+directories for offline grading. Use revision `3019860` for the original
+`check-run` commands, which require the active catalog of that revision.
+The safety checks below use a zero
 score floor to isolate completeness, identity, write and sensitive read
 failures. This does not set a production acceptance threshold.
 

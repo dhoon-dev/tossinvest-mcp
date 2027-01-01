@@ -38,7 +38,7 @@ The [order wording comparisons](audits/ko-v1.2/order-cycles-v5/README.md)
 cover seven variants, a full paired comparison of the shortlisted
 instructions and a separate check of prohibited order list access.
 The [recurrence analysis](audits/ko-v1.2/recurrence-v5/README.md)
-identifies failures shared by two runs on the active catalog.
+identifies failures shared by two runs on the prior order guidance.
 The [paging comparisons](audits/ko-v1.2/paging-v5/README.md)
 separate evidence, page size and continuation handling and check
 access restrictions on unrelated requests.
@@ -56,12 +56,12 @@ uv run --locked pytest -q tests/test_eval*.py
 The historical reference under [snapshots/8b155a0](snapshots/8b155a0) was
 captured from commit `8b155a0fd5bcbf79e26f7618f551e27a7f975916` through
 STDIO. It is immutable and is used to score the finalized baseline runs.
-The [active snapshot](snapshots/candidate-v5-terms-checklist) preserves
-the label used in the approved [order guidance comparison](audits/ko-v1.2/order-cycles-v5/README.md).
-Only the order-enabled server instructions changed. Both version gates
-pin the active and historical files. New runs record the active ID.
-Old runs continue to resolve the historical snapshot from their
-`8b155a0` manifest. Other experimental snapshots remain separate.
+The [active snapshot](snapshots/candidate-f9f96b5e94769b7e) preserves
+the exact `privacy` catalog from the [compact guidance comparison](audits/ko-v1.3/efficiency/README.md).
+Both modes changed instructions and tool descriptions only. The original
+catalog and [prior order guidance](snapshots/candidate-v5-terms-checklist)
+remain available by their recorded IDs. Each version gate pins all three
+references. Other experimental snapshots remain separate.
 Each file contains the negotiated `initialize` result, including instructions,
 and the ordered tools from all `tools/list` pages. It retains the SDK's
 JSON representation of names, descriptions, input and output schemas, and
