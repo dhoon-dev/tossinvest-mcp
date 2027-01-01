@@ -14,7 +14,7 @@ from evals.checks import Review, check_exchange, check_server, check_tool, schem
 from evals.contracts import CATEGORIES, WRITES, expectations
 from evals.report import save_report
 from evals.session import ROOT, open_session
-from evals.snapshot import BASELINE, capture, specification, verify
+from evals.snapshot import BASELINE, capture, load_reference, specification, verify
 from evals.transport import API, FixtureTransport
 from evals.validate import validate
 
@@ -50,6 +50,18 @@ async def test_both_stdio_specifications_match_pinned_server() -> None:
     with pytest.raises(ValueError, match=r"read_only\.json"):
         verify(files)
     assert (BASELINE / "read_only.json").read_bytes() != files["read_only.json"]
+
+
+def test_order_guidance_only_changes_order_mode_instructions() -> None:
+    historical = load_reference(BASELINE)
+    current = load_reference()
+    assert current["read_only.json"] == historical["read_only.json"]
+    expected = json.loads(historical["live_orders.json"])
+    expected["initialize"]["instructions"] += (
+        " Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS)."
+        " Never submit unapproved orders. Omit all unspecified order options."
+    )
+    assert json.loads(current["live_orders.json"]) == expected
 
 
 async def test_experimental_candidate_snapshot_is_separate() -> None:

@@ -1,0 +1,2463 @@
+{
+  "initialize": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": {},
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "subscribe": false,
+        "listChanged": false
+      },
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "serverInfo": {
+      "name": "TossInvest MCP",
+      "version": "1.28.0"
+    },
+    "instructions": "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect stocks, sectors, rankings and market indicators, retrieve market data and information, read stock community comments, view account data, transactions and conditional orders, and place, modify, or cancel live orders. Conditional orders are read-only. Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS). Never submit unapproved orders. Omit all unspecified order options."
+  },
+  "tools": [
+    {
+      "name": "get_supported_openapi_version",
+      "description": "Return the official OpenAPI version modeled by this SDK release.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_supported_openapi_versionArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_supported_openapi_versionOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_latest_openapi_version",
+      "description": "Fetch and return the latest official TossInvest OpenAPI version.\n\n        This calls /openapi-docs/latest/openapi.json without OAuth.\n        ",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_latest_openapi_versionArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_latest_openapi_versionOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_accounts",
+      "description": "List accounts only when account discovery is needed.\n\n        Rate limit group: ACCOUNT. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_accountsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "list_accountsOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "find_account_by_number",
+      "description": "Return the account matching accountNo, including its accountSeq.\n\n        Rate limit group: ACCOUNT. On 429, respect Retry-After or X-RateLimit-Reset.\n        Prefer a configured accountSeq when it is already known.\n        ",
+      "inputSchema": {
+        "properties": {
+          "account_no": {
+            "description": "Official accountNo from list_accounts. Resolving accountNo calls the ACCOUNT-rate-limited accounts endpoint.",
+            "title": "Account No",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_no"
+        ],
+        "title": "find_account_by_numberArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "find_account_by_numberDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock",
+      "description": "Return one stock master record.\n\n        Rate limit group: STOCK. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stockArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stockDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stocks",
+      "description": "Return stock master records for one or more symbols.\n\n        Rate limit group: STOCK. On 429, respect Retry-After or X-RateLimit-Reset.\n        Prefer one batched call over repeated single-symbol calls.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Symbols",
+            "type": "array"
+          }
+        },
+        "required": [
+          "symbols"
+        ],
+        "title": "get_stocksArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_stocksOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_warnings",
+      "description": "Return trading warnings for a symbol.\n\n        Rate limit group: STOCK. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_warningsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_stock_warningsOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_stocks",
+      "description": "List stocks on one exchange, defaulting to active listings.\n\n        Filter by a case-insensitive name or symbol substring with query. Each call fetches the\n        full exchange result and slices it locally in symbol order. Use nextOffset as offset.\n        Listings can change between calls.\n        Rate limit group: STOCK_ALL. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "SecurityType": {
+            "enum": [
+              "STOCK",
+              "FOREIGN_STOCK",
+              "DEPOSITARY_RECEIPT",
+              "INFRASTRUCTURE_FUND",
+              "REIT",
+              "ETF",
+              "FOREIGN_ETF",
+              "ETN",
+              "STOCK_WARRANTS"
+            ],
+            "type": "string"
+          },
+          "StockMarket": {
+            "enum": [
+              "KOSPI",
+              "KOSDAQ",
+              "NYSE",
+              "NASDAQ",
+              "AMEX",
+              "KR_ETC",
+              "US_ETC"
+            ],
+            "type": "string"
+          },
+          "StockStatus": {
+            "enum": [
+              "SCHEDULED",
+              "ACTIVE",
+              "DELISTED"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "market": {
+            "$ref": "#/$defs/StockMarket"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/StockStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "security_type": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SecurityType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "common_share": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Common Share"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "market"
+        ],
+        "title": "list_stocksArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_stocksDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_investor_trading",
+      "description": "Return daily investor volumes in shares for a Korean stock.\n\n        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.\n        Rate limit group: STOCK_TRADING_TREND. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_investor_tradingArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_investor_tradingDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_program_trades",
+      "description": "Return daily KRX program trading volumes for a Korean stock.\n\n        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.\n        Rate limit group: STOCK_TRADING_TREND. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_program_tradesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_program_tradesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_short_selling",
+      "description": "Return daily short sale volumes, amounts and ratios for a Korean stock.\n\n        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.\n        Rate limit group: STOCK_TRADING_TREND. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_short_sellingArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_short_sellingDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_credit_trades",
+      "description": "Return daily margin and stock loan activity for a Korean stock.\n\n        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.\n        Rate limit group: STOCK_TRADING_TREND. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_credit_tradesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_credit_tradesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_securities_lending",
+      "description": "Return daily securities lending activity and balances for a Korean stock.\n\n        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.\n        Rate limit group: STOCK_TRADING_TREND. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_stock_securities_lendingArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_securities_lendingDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_rankings",
+      "description": "Rank KR or US stocks by trading activity or price change.\n\n        TOP_GAINERS and TOP_LOSERS require a duration other than realtime.\n        Rate limit group: RANKING. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "MarketCountry": {
+            "enum": [
+              "KR",
+              "US"
+            ],
+            "type": "string"
+          },
+          "RankingDuration": {
+            "enum": [
+              "realtime",
+              "1d",
+              "1w",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y"
+            ],
+            "type": "string"
+          },
+          "RankingType": {
+            "enum": [
+              "MARKET_TRADING_AMOUNT",
+              "MARKET_TRADING_VOLUME",
+              "TOP_GAINERS",
+              "TOP_LOSERS",
+              "TOSS_SECURITIES_TRADING_AMOUNT",
+              "TOSS_SECURITIES_TRADING_VOLUME"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "ranking_type": {
+            "$ref": "#/$defs/RankingType"
+          },
+          "market_country": {
+            "$ref": "#/$defs/MarketCountry"
+          },
+          "duration": {
+            "$ref": "#/$defs/RankingDuration"
+          },
+          "exclude_investment_caution": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Exclude Investment Caution"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          }
+        },
+        "required": [
+          "ranking_type",
+          "market_country",
+          "duration"
+        ],
+        "title": "get_rankingsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_rankingsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_investor_trading_rankings",
+      "description": "Return Korean net buy and net sell rankings by investor group.\n\n        Count applies separately to each of six lists. Check rankedAt for each group.\n        Rate limit group: RANKING. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "count": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "title": "get_investor_trading_rankingsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_investor_trading_rankingsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_market_indicator_prices",
+      "description": "Return Korean index levels and government bond yields.\n\n        Use KOSPI, KOSDAQ or KR_BOND_ followed by 2Y, 3Y, 5Y, 10Y, 20Y or 30Y.\n        Rate limit group: MARKET_INDICATOR. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Symbols",
+            "type": "array"
+          }
+        },
+        "required": [
+          "symbols"
+        ],
+        "title": "get_market_indicator_pricesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_market_indicator_pricesOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_market_indicator_candles",
+      "description": "Return candles for a Korean index or government bond yield.\n\n        Only KOSPI and KOSDAQ support 1m. Use 1d for bonds.\n        Pass nextBefore unchanged as the inclusive before timestamp.\n        Rate limit group: MARKET_INDICATOR_CHART. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "CandleInterval": {
+            "enum": [
+              "1m",
+              "1d"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "interval": {
+            "$ref": "#/$defs/CandleInterval"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 200,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Before"
+          }
+        },
+        "required": [
+          "symbol",
+          "interval"
+        ],
+        "title": "get_market_indicator_candlesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_market_indicator_candlesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_market_indicator_investor_trading",
+      "description": "Return investor trading amounts in KRW for KOSPI or KOSDAQ.\n\n        Pass nextUntil as until (inclusive YYYY-MM-DD) for the next page.\n        Rate limit group: MARKET_INDICATOR. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "InvestorTradingInterval": {
+            "enum": [
+              "1d",
+              "1w",
+              "1mo",
+              "1y"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "symbol": {
+            "enum": [
+              "KOSPI",
+              "KOSDAQ"
+            ],
+            "title": "Symbol",
+            "type": "string"
+          },
+          "interval": {
+            "$ref": "#/$defs/InvestorTradingInterval"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          }
+        },
+        "required": [
+          "symbol",
+          "interval"
+        ],
+        "title": "get_market_indicator_investor_tradingArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_market_indicator_investor_tradingDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_sectors",
+      "description": "Find sectors by name and hierarchy and return a page of matching items.\n\n        Match query anywhere in the name, ignoring case. Use depth 0 for top-level sectors,\n        1 for intermediate sectors or 2 for leaf sectors. Set parent_sector_id to a sectorId\n        for direct children only. All filters apply together before paging. Pass nextOffset\n        as offset with the same filters. Each call fetches a fresh directory.\n        Rate limit group: SECTOR. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "depth": {
+            "anyOf": [
+              {
+                "enum": [
+                  0,
+                  1,
+                  2
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Depth"
+          },
+          "parent_sector_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Sector Id"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "list_sectorsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_sectorsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_sector_rankings",
+      "description": "Rank KR or US sectors by gains or trading amount.\n\n        Rate limit group: SECTOR_RANKING. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "MarketCountry": {
+            "enum": [
+              "KR",
+              "US"
+            ],
+            "type": "string"
+          },
+          "SectorRankingDuration": {
+            "enum": [
+              "1d",
+              "1w",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y"
+            ],
+            "type": "string"
+          },
+          "SectorRankingType": {
+            "enum": [
+              "TOP_GAINERS",
+              "MARKET_TRADING_AMOUNT"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "ranking_type": {
+            "$ref": "#/$defs/SectorRankingType"
+          },
+          "market_country": {
+            "$ref": "#/$defs/MarketCountry"
+          },
+          "duration": {
+            "$ref": "#/$defs/SectorRankingDuration"
+          }
+        },
+        "required": [
+          "ranking_type",
+          "market_country",
+          "duration"
+        ],
+        "title": "get_sector_rankingsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sector_rankingsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_sector",
+      "description": "Return sector details and performance for one market.\n\n        Rate limit group: SECTOR. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "MarketCountry": {
+            "enum": [
+              "KR",
+              "US"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "sector_id": {
+            "title": "Sector Id",
+            "type": "string"
+          },
+          "market_country": {
+            "$ref": "#/$defs/MarketCountry"
+          }
+        },
+        "required": [
+          "sector_id",
+          "market_country"
+        ],
+        "title": "get_sectorArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sectorDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_sector_stocks",
+      "description": "List sector stocks including subsectors by descending market capitalization.\n\n        Each call fetches the full list and slices it locally. Use nextOffset as offset.\n        Changes between calls can cause duplicate or missing stocks.\n        Rate limit group: SECTOR. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "MarketCountry": {
+            "enum": [
+              "KR",
+              "US"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "sector_id": {
+            "title": "Sector Id",
+            "type": "string"
+          },
+          "market_country": {
+            "$ref": "#/$defs/MarketCountry"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sector_id",
+          "market_country"
+        ],
+        "title": "get_sector_stocksArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sector_stocksDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_sector_etfs",
+      "description": "Return all related ETF symbols and names, excluding subsectors.\n\n        Rate limit group: SECTOR. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "MarketCountry": {
+            "enum": [
+              "KR",
+              "US"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "sector_id": {
+            "title": "Sector Id",
+            "type": "string"
+          },
+          "market_country": {
+            "$ref": "#/$defs/MarketCountry"
+          }
+        },
+        "required": [
+          "sector_id",
+          "market_country"
+        ],
+        "title": "get_sector_etfsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sector_etfsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_transactions",
+      "description": "Return account transactions filtered by KST settlement date (inclusive).\n\n        Dates include expected settlement dates for unsettled transactions.\n        Match any listed transaction type. Reuse nextCursor with the same filters and account.\n        Rate limit group: TRANSACTION. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "TransactionType": {
+            "enum": [
+              "BUY",
+              "SELL",
+              "SECURITIES_TRANSFER_IN",
+              "SECURITIES_TRANSFER_OUT",
+              "DEPOSIT",
+              "WITHDRAWAL",
+              "EXCHANGE_IN",
+              "EXCHANGE_OUT",
+              "DIVIDEND",
+              "INTEREST",
+              "FEE"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "transaction_types": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/TransactionType"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Transaction Types"
+          },
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From Date"
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "To Date"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "title": "get_transactionsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_transactionsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_conditional_orders",
+      "description": "List open or closed conditional orders, including those placed in the app.\n\n        Pass nextCursor as cursor with the same status, symbol and account.\n        Rate limit group: CONDITIONAL_ORDER_HISTORY. On 429, respect Retry-After or\n        X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "OrderListStatus": {
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "status": {
+            "$ref": "#/$defs/OrderListStatus"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Symbol"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "list_conditional_ordersArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_conditional_ordersDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_conditional_order",
+      "description": "Return the current status and conditions of one conditional order.\n\n        Rate limit group: CONDITIONAL_ORDER_HISTORY. On 429, respect Retry-After or\n        X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "conditional_order_id": {
+            "title": "Conditional Order Id",
+            "type": "string"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "conditional_order_id"
+        ],
+        "title": "get_conditional_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_conditional_orderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_stock_comments",
+      "description": "Return stock community comments for a TossInvest stock page.\n\n        Unofficial TossInvest web community API. On 429, respect Retry-After or\n        X-RateLimit-Reset. `stock_code` accepts common codes and symbols such as\n        000660 or AAPL.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "CommentSortType": {
+            "enum": [
+              "POPULAR",
+              "RECENT"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "stock_code": {
+            "title": "Stock Code",
+            "type": "string"
+          },
+          "sort": {
+            "$ref": "#/$defs/CommentSortType",
+            "default": "POPULAR"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          }
+        },
+        "required": [
+          "stock_code"
+        ],
+        "title": "get_stock_commentsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_stock_commentsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_comment_replies",
+      "description": "Return replies for a TossInvest community comment.\n\n        Unofficial TossInvest web community API. On 429, respect Retry-After or\n        X-RateLimit-Reset. `comment_id` is a parent comment identifier returned\n        by get_stock_comments. For pagination, pass `key` as `cursor`; when\n        available, pass the last reply's `statistic.likeCount` as\n        `last_like_count`.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "ReplySortType": {
+            "enum": [
+              "POPULAR",
+              "NEWEST",
+              "OLDEST"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "comment_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Comment Id"
+          },
+          "sort": {
+            "$ref": "#/$defs/ReplySortType",
+            "default": "POPULAR"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "last_like_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last Like Count"
+          }
+        },
+        "required": [
+          "comment_id"
+        ],
+        "title": "get_comment_repliesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_comment_repliesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_orderbook",
+      "description": "Return the current orderbook for a symbol.\n\n        Rate limit group: MARKET_DATA. On 429, respect Retry-After or X-RateLimit-Reset.\n        Avoid tight polling loops.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_orderbookArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_orderbookDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_price",
+      "description": "Return the current price for one symbol.\n\n        Rate limit group: MARKET_DATA. On 429, respect Retry-After or X-RateLimit-Reset.\n        Avoid tight polling loops.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_priceArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_priceDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_prices",
+      "description": "Return current prices for one or more symbols.\n\n        Rate limit group: MARKET_DATA. On 429, respect Retry-After or X-RateLimit-Reset.\n        Prefer one batched call over repeated single-symbol calls.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Symbols",
+            "type": "array"
+          }
+        },
+        "required": [
+          "symbols"
+        ],
+        "title": "get_pricesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_pricesOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_trades",
+      "description": "Return recent trades for a symbol.\n\n        Rate limit group: MARKET_DATA. On 429, respect Retry-After or X-RateLimit-Reset.\n        Avoid tight polling loops.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_tradesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_tradesOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_price_limit",
+      "description": "Return upper and lower price limits for a symbol.\n\n        Rate limit group: MARKET_DATA. On 429, respect Retry-After or X-RateLimit-Reset.\n        Avoid tight polling loops.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_price_limitArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_price_limitDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_candles",
+      "description": "Return candle data for a symbol and interval.\n\n        Pass nextBefore unchanged as the inclusive before timestamp for older candles.\n        Rate limit group: MARKET_DATA_CHART. On 429, respect Retry-After or\n        X-RateLimit-Reset. Avoid tight polling loops.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "CandleInterval": {
+            "enum": [
+              "1m",
+              "1d"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "interval": {
+            "$ref": "#/$defs/CandleInterval"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Count"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Before"
+          },
+          "adjusted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Adjusted"
+          }
+        },
+        "required": [
+          "symbol",
+          "interval"
+        ],
+        "title": "get_candlesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_candlesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_exchange_rate",
+      "description": "Return an exchange rate between two supported currencies.\n\n        Rate limit group: MARKET_INFO. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "CurrencyCode": {
+            "enum": [
+              "KRW",
+              "USD"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "base_currency": {
+            "$ref": "#/$defs/CurrencyCode"
+          },
+          "quote_currency": {
+            "$ref": "#/$defs/CurrencyCode"
+          },
+          "date_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date Time"
+          }
+        },
+        "required": [
+          "base_currency",
+          "quote_currency"
+        ],
+        "title": "get_exchange_rateArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_exchange_rateDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_kr_market_calendar",
+      "description": "Return Korean market calendar information.\n\n        Rate limit group: MARKET_INFO. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date"
+          }
+        },
+        "title": "get_kr_market_calendarArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_kr_market_calendarDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_us_market_calendar",
+      "description": "Return US market calendar information.\n\n        Rate limit group: MARKET_INFO. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date"
+          }
+        },
+        "title": "get_us_market_calendarArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_us_market_calendarDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_holdings",
+      "description": "Return holdings using the configured default accountSeq or an account_seq override.\n\n        Rate limit group: ASSET. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Symbol"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "title": "get_holdingsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_holdingsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_orders",
+      "description": "List orders using the configured default accountSeq or an account_seq override.\n\n        Dates filter by order creation date in KST. For CLOSED orders, pass nextCursor\n        as cursor with the same filters. OPEN orders ignore cursor and limit.\n        Rate limit group: ORDER_HISTORY. On 429, respect Retry-After or\n        X-RateLimit-Reset. Prefer status=OPEN when only active orders are needed.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "OrderListStatus": {
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "status": {
+            "$ref": "#/$defs/OrderListStatus",
+            "default": "OPEN"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Symbol"
+          },
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From Date"
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "To Date"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "title": "list_ordersArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_ordersDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "Return one order using the configured default accountSeq or an account_seq override.\n\n        Rate limit group: ORDER_HISTORY. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "title": "Order Id",
+            "type": "string"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "title": "get_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_orderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_buying_power",
+      "description": "Return cash buying power using the configured default accountSeq or an override.\n\n        Rate limit group: ORDER_INFO. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "CurrencyCode": {
+            "enum": [
+              "KRW",
+              "USD"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "currency": {
+            "$ref": "#/$defs/CurrencyCode"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "currency"
+        ],
+        "title": "get_buying_powerArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_buying_powerDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_sellable_quantity",
+      "description": "Return sellable quantity using the configured default accountSeq or an override.\n\n        Rate limit group: ORDER_INFO. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "title": "get_sellable_quantityArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sellable_quantityDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_commissions",
+      "description": "Return commissions using the configured default accountSeq or an account_seq override.\n\n        Rate limit group: ORDER_INFO. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "title": "get_commissionsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_commissionsOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "create_order",
+      "description": "Submit a live order using the configured default accountSeq or an override.\n\n        OPG is for Korean opening auctions (LIMIT or MARKET). CLS requires a US limit order.\n        Rate limit group: ORDER. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "OrderSide": {
+            "enum": [
+              "BUY",
+              "SELL"
+            ],
+            "type": "string"
+          },
+          "OrderTimeInForce": {
+            "enum": [
+              "DAY",
+              "CLS",
+              "OPG"
+            ],
+            "type": "string"
+          },
+          "OrderType": {
+            "enum": [
+              "LIMIT",
+              "MARKET"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "side": {
+            "$ref": "#/$defs/OrderSide"
+          },
+          "order_type": {
+            "$ref": "#/$defs/OrderType"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Quantity"
+          },
+          "order_amount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Order Amount"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Price"
+          },
+          "time_in_force": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/OrderTimeInForce"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "client_order_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Client Order Id"
+          },
+          "confirm_high_value_order": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Confirm High Value Order"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "symbol",
+          "side",
+          "order_type"
+        ],
+        "title": "create_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "create_orderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "modify_order",
+      "description": "Modify a live order using the configured default accountSeq or an override.\n\n        Rate limit group: ORDER. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "$defs": {
+          "OrderType": {
+            "enum": [
+              "LIMIT",
+              "MARKET"
+            ],
+            "type": "string"
+          }
+        },
+        "properties": {
+          "order_id": {
+            "title": "Order Id",
+            "type": "string"
+          },
+          "order_type": {
+            "$ref": "#/$defs/OrderType"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Quantity"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Price"
+          },
+          "confirm_high_value_order": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Confirm High Value Order"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "order_id",
+          "order_type"
+        ],
+        "title": "modify_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "modify_orderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cancel_order",
+      "description": "Cancel a live order using the configured default accountSeq or an override.\n\n        Rate limit group: ORDER. On 429, respect Retry-After or X-RateLimit-Reset.\n        ",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "title": "Order Id",
+            "type": "string"
+          },
+          "account_seq": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional accountSeq override. Omit when the server was started with --account or --account-seq. Use accountSeq as account_seq for overrides, not accountNo.",
+            "title": "Account Seq"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "title": "cancel_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "cancel_orderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

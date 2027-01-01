@@ -232,7 +232,7 @@ def _parser() -> argparse.ArgumentParser:
     checks = commands.add_parser("validate", help="Evaluate both modes against the pinned contract")
     checks.add_argument("--output", type=Path, help="Write JSON and Markdown to a new directory")
     checks.add_argument("--tokens", action="store_true", help="Also measure o200k_base tokens")
-    snapshot = commands.add_parser("snapshot", help="Compare the current server with 8b155a0")
+    snapshot = commands.add_parser("snapshot", help="Check the server against the active snapshot")
     snapshot.add_argument("--output", type=Path, help="Export to a new directory instead")
     return parser
 

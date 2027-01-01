@@ -1,0 +1,15 @@
+{
+  "commit": "candidate-v5-terms-checklist",
+  "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+  "packages": {
+    "mcp": "1.28.0",
+    "pydantic": "2.13.4",
+    "tossinvest-openapi": "1.3.0",
+    "tossinvest-extensions": "0.2.0",
+    "tossinvest-mcp": "0.4.0"
+  },
+  "sha256": {
+    "read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+    "live_orders.json": "70062cd2b3148c8dff441938270589652b23f692b992c312912a6133b80e394d"
+  }
+}

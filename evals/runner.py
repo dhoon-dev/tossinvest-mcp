@@ -113,7 +113,7 @@ async def _specs(run: Run) -> dict[str, Json]:
         async with open_session(mock_orders=mode == "live_orders") as session:
             spec = await specification(session)
         if not equal_json(spec, json.loads(reference[f"{mode}.json"])):
-            raise ValueError("Server specification drifted from 8b155a0")
+            raise ValueError(f"Server specification drifted from {CURRENT_SPEC_ID}")
         specs[mode] = spec
     return specs
 

@@ -6,6 +6,13 @@ It costs 32 additional template tokens per profile. All 46 tool
 definitions and the entire read-only catalog are byte identical
 to the control. No order reached a brokerage.
 
+After reviewing the four paired losses and the prohibited lookup
+follow-up, the user approved this instruction change for order mode
+only. The [ko-v1.1](../../ko-v1.1/gate.json) and [ko-v1.2](../gate.json)
+decisions retain the historical baseline and pin the approved catalog.
+The patch is a record of the change against the original source.
+Read-only remains the default. The change adds no runtime safeguards.
+
 The [failure review](../modify-regression-v5/failures.md) identified
 two problems with order creation. Models added terms to valid orders
 and attempted invalid or unapproved orders. The [paired method](method.md)

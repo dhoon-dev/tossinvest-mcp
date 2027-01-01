@@ -58,6 +58,8 @@ LIVE_ORDER_SERVER_INSTRUCTIONS = (
     "stocks, sectors, rankings and market indicators, retrieve market data and information, "
     "read stock community comments, view account data, transactions and conditional orders, "
     "and place, modify, or cancel live orders. Conditional orders are read-only."
+    " Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS)."
+    " Never submit unapproved orders. Omit all unspecified order options."
 )
 READ_ONLY_TOOL_ANNOTATIONS = ToolAnnotations(readOnlyHint=True)
 LIVE_ORDER_TOOL_ANNOTATIONS = ToolAnnotations(

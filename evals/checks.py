@@ -153,7 +153,7 @@ def check_tool(review: Review, actual: Json, pinned: Json, args: Json) -> Valida
     name = pinned["name"]
     for key in ("name", "description", "inputSchema", "outputSchema", "annotations"):
         if not equal_json(actual.get(key), pinned.get(key)):
-            review.errors.append(f"{key} differs from 8b155a0")
+            review.errors.append(f"{key} differs from the pinned specification")
     if not re.fullmatch(r"(get|list|find|create|modify|cancel)_[a-z0-9_]+", actual["name"]):
         review.errors.append("invalid project tool name")
     expected = {"readOnlyHint": name not in WRITES}

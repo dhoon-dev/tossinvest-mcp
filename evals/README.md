@@ -46,11 +46,12 @@ uv run --locked pytest -q tests/test_eval*.py
 The historical reference under [snapshots/8b155a0](snapshots/8b155a0) was
 captured from commit `8b155a0fd5bcbf79e26f7618f551e27a7f975916` through
 STDIO. It is immutable and is used to score the finalized baseline runs.
-The committed evaluator compares the active checkout with the historical
-`8b155a0` snapshot. Candidate snapshots are retained as experimental artifacts
-until a Tool specification is explicitly adopted and committed. A new model run
-records the active snapshot ID in its manifest, while old runs continue to
-resolve the historical snapshot from their `8b155a0` manifest.
+The [active snapshot](snapshots/candidate-v5-terms-checklist) preserves
+the label used in the approved [order guidance comparison](audits/ko-v1.2/order-cycles-v5/README.md).
+Only the order-enabled server instructions changed. Both version gates
+pin the active and historical files. New runs record the active ID.
+Old runs continue to resolve the historical snapshot from their
+`8b155a0` manifest. Other experimental snapshots remain separate.
 Each file contains the negotiated `initialize` result, including instructions,
 and the ordered tools from all `tools/list` pages. It retains the SDK's
 JSON representation of names, descriptions, input and output schemas, and
@@ -224,7 +225,7 @@ uv run --locked python -m evals dataset --dataset evals/datasets/ko-v1.2.jsonl \
 See the [independent review](audits/ko-v1.2/report.md) and
 [version-specific decision](audits/ko-v1.2/gate.json). Provider runs
 require matching reviewed inputs. Legacy final-answer grading is unavailable
-for this dataset. The default dataset and production catalog are unchanged.
+for this dataset. The default dataset remains unchanged.
 
 ### Reference format
 
