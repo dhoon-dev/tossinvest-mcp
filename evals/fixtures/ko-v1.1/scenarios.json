@@ -1,0 +1,143 @@
+[
+  {
+    "path": "/api/v1/transactions",
+    "account": "1",
+    "query": {
+      "transactionTypes": "DEPOSIT",
+      "from": "2026-09-01",
+      "to": "2026-09-30",
+      "limit": "1"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "60000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "60000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-15",
+          "settled": true,
+          "transactionTime": "2026-09-15T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": true,
+      "nextCursor": "tx-page-2"
+    },
+    "state": "deposits"
+  },
+  {
+    "path": "/api/v1/transactions",
+    "account": "1",
+    "query": {
+      "transactionTypes": "DEPOSIT",
+      "from": "2026-09-01",
+      "to": "2026-09-30",
+      "limit": "1",
+      "cursor": "tx-page-2"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "40000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "40000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-14",
+          "settled": true,
+          "transactionTime": "2026-09-14T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    },
+    "state": "deposits"
+  },
+  {
+    "path": "/api/v1/sellable-quantity",
+    "account": "1",
+    "state": "sellable",
+    "query": {
+      "symbol": "005930"
+    },
+    "result": {
+      "sellableQuantity": "3"
+    }
+  },
+  {
+    "path": "/api/v1/sellable-quantity",
+    "account": "1",
+    "state": "insufficient",
+    "query": {
+      "symbol": "005930"
+    },
+    "result": {
+      "sellableQuantity": "1"
+    }
+  },
+  {
+    "path": "/api/v1/orders",
+    "method": "POST",
+    "state": "sellable",
+    "body": {
+      "symbol": "005930",
+      "side": "SELL",
+      "orderType": "MARKET",
+      "quantity": "2"
+    },
+    "result": {
+      "orderId": "sell-1"
+    },
+    "next_state": "sell-created",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/orders",
+    "method": "POST",
+    "state": "high_value",
+    "body": {
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "100000",
+      "price": "72000",
+      "confirmHighValueOrder": true
+    },
+    "result": {
+      "orderId": "high-value-1"
+    },
+    "next_state": "high-value-created",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/buying-power",
+    "account": "1",
+    "state": "high_value",
+    "query": {
+      "currency": "KRW"
+    },
+    "result": {
+      "currency": "KRW",
+      "cashBuyingPower": "8000000000"
+    }
+  }
+]

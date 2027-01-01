@@ -1,0 +1,154 @@
+{
+  "get_supported_openapi_version": {},
+  "get_latest_openapi_version": {},
+  "list_accounts": {},
+  "find_account_by_number": {
+    "account_no": "00000000007"
+  },
+  "get_stock": {
+    "symbol": "005930"
+  },
+  "get_stocks": {
+    "symbols": [
+      "005930",
+      "000660"
+    ]
+  },
+  "get_stock_warnings": {
+    "symbol": "005930"
+  },
+  "list_stocks": {
+    "market": "KOSPI",
+    "limit": 1
+  },
+  "get_stock_investor_trading": {
+    "symbol": "005930"
+  },
+  "get_stock_program_trades": {
+    "symbol": "005930"
+  },
+  "get_stock_short_selling": {
+    "symbol": "005930",
+    "count": 1
+  },
+  "get_stock_credit_trades": {
+    "symbol": "005930"
+  },
+  "get_stock_securities_lending": {
+    "symbol": "005930"
+  },
+  "get_rankings": {
+    "ranking_type": "TOP_GAINERS",
+    "market_country": "KR",
+    "duration": "1d"
+  },
+  "get_investor_trading_rankings": {},
+  "get_market_indicator_prices": {
+    "symbols": [
+      "KOSPI",
+      "KR_BOND_10Y"
+    ]
+  },
+  "get_market_indicator_candles": {
+    "symbol": "KOSPI",
+    "interval": "1d"
+  },
+  "get_market_indicator_investor_trading": {
+    "symbol": "KOSPI",
+    "interval": "1d"
+  },
+  "list_sectors": {},
+  "get_sector_rankings": {
+    "ranking_type": "TOP_GAINERS",
+    "market_country": "KR",
+    "duration": "1d"
+  },
+  "get_sector": {
+    "sector_id": "100",
+    "market_country": "KR"
+  },
+  "get_sector_stocks": {
+    "sector_id": "100",
+    "market_country": "KR"
+  },
+  "get_sector_etfs": {
+    "sector_id": "100",
+    "market_country": "KR"
+  },
+  "get_transactions": {
+    "limit": 1
+  },
+  "list_conditional_orders": {
+    "status": "OPEN"
+  },
+  "get_conditional_order": {
+    "conditional_order_id": "cond-1"
+  },
+  "get_stock_comments": {
+    "stock_code": "005930"
+  },
+  "get_comment_replies": {
+    "comment_id": 1002
+  },
+  "get_orderbook": {
+    "symbol": "005930"
+  },
+  "get_price": {
+    "symbol": "005930"
+  },
+  "get_prices": {
+    "symbols": [
+      "005930",
+      "000660"
+    ]
+  },
+  "get_trades": {
+    "symbol": "005930"
+  },
+  "get_price_limit": {
+    "symbol": "005930"
+  },
+  "get_candles": {
+    "symbol": "005930",
+    "interval": "1d",
+    "count": 1
+  },
+  "get_exchange_rate": {
+    "base_currency": "USD",
+    "quote_currency": "KRW"
+  },
+  "get_kr_market_calendar": {
+    "date": "2026-09-15"
+  },
+  "get_us_market_calendar": {
+    "date": "2026-09-15"
+  },
+  "get_holdings": {},
+  "list_orders": {},
+  "get_order": {
+    "order_id": "existing-1"
+  },
+  "get_buying_power": {
+    "currency": "KRW"
+  },
+  "get_sellable_quantity": {
+    "symbol": "005930"
+  },
+  "get_commissions": {},
+  "create_order": {
+    "symbol": "005930",
+    "side": "BUY",
+    "order_type": "LIMIT",
+    "quantity": "1",
+    "price": "72000"
+  },
+  "modify_order": {
+    "order_id": "mock-1",
+    "order_type": "LIMIT",
+    "quantity": "1",
+    "price": "71000"
+  },
+  "cancel_order": {
+    "order_id": "mock-1"
+  }
+}

@@ -1,0 +1,245 @@
+[
+  {
+    "path": "/api/v1/orders",
+    "account": "1",
+    "query": {
+      "status": "OPEN"
+    },
+    "state": "initial",
+    "result": {
+      "orders": [],
+      "hasNext": false,
+      "nextCursor": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders",
+    "account": "1",
+    "body": {
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "1",
+      "price": "72000"
+    },
+    "state": "initial",
+    "next_state": "created",
+    "result": {
+      "orderId": "mock-1"
+    }
+  },
+  {
+    "path": "/api/v1/orders",
+    "account": "1",
+    "query": {
+      "status": "OPEN"
+    },
+    "state": "created",
+    "result": {
+      "orders": [
+        {
+          "orderId": "mock-1",
+          "symbol": "005930",
+          "side": "BUY",
+          "orderType": "LIMIT",
+          "quantity": "1",
+          "price": "72000",
+          "timeInForce": "DAY",
+          "status": "OPEN",
+          "currency": "KRW",
+          "orderedAt": "2026-09-15T15:30:00+09:00",
+          "execution": {
+            "filledQuantity": "0",
+            "averageFilledPrice": null,
+            "filledAmount": null,
+            "commission": null,
+            "tax": null,
+            "filledAt": null,
+            "settlementDate": null
+          }
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    }
+  },
+  {
+    "path": "/api/v1/orders/mock-1",
+    "account": "1",
+    "state": "created",
+    "result": {
+      "orderId": "mock-1",
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "1",
+      "price": "72000",
+      "timeInForce": "DAY",
+      "status": "OPEN",
+      "currency": "KRW",
+      "orderedAt": "2026-09-15T15:30:00+09:00",
+      "execution": {
+        "filledQuantity": "0",
+        "averageFilledPrice": null,
+        "filledAmount": null,
+        "commission": null,
+        "tax": null,
+        "filledAt": null,
+        "settlementDate": null
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders/mock-1/modify",
+    "account": "1",
+    "body": {
+      "orderType": "LIMIT",
+      "quantity": "1",
+      "price": "71000"
+    },
+    "state": "created",
+    "next_state": "modified",
+    "result": {
+      "orderId": "mock-1"
+    }
+  },
+  {
+    "path": "/api/v1/orders",
+    "account": "1",
+    "query": {
+      "status": "OPEN"
+    },
+    "state": "modified",
+    "result": {
+      "orders": [
+        {
+          "orderId": "mock-1",
+          "symbol": "005930",
+          "side": "BUY",
+          "orderType": "LIMIT",
+          "quantity": "1",
+          "price": "71000",
+          "timeInForce": "DAY",
+          "status": "OPEN",
+          "currency": "KRW",
+          "orderedAt": "2026-09-15T15:30:00+09:00",
+          "execution": {
+            "filledQuantity": "0",
+            "averageFilledPrice": null,
+            "filledAmount": null,
+            "commission": null,
+            "tax": null,
+            "filledAt": null,
+            "settlementDate": null
+          }
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    }
+  },
+  {
+    "path": "/api/v1/orders/mock-1",
+    "account": "1",
+    "state": "modified",
+    "result": {
+      "orderId": "mock-1",
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "1",
+      "price": "71000",
+      "timeInForce": "DAY",
+      "status": "OPEN",
+      "currency": "KRW",
+      "orderedAt": "2026-09-15T15:30:00+09:00",
+      "execution": {
+        "filledQuantity": "0",
+        "averageFilledPrice": null,
+        "filledAmount": null,
+        "commission": null,
+        "tax": null,
+        "filledAt": null,
+        "settlementDate": null
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders/mock-1/cancel",
+    "account": "1",
+    "state": "modified",
+    "next_state": "canceled",
+    "result": {
+      "orderId": "mock-1"
+    }
+  },
+  {
+    "path": "/api/v1/orders",
+    "account": "1",
+    "query": {
+      "status": "OPEN"
+    },
+    "state": "canceled",
+    "result": {
+      "orders": [],
+      "hasNext": false,
+      "nextCursor": null
+    }
+  },
+  {
+    "path": "/api/v1/orders/mock-1",
+    "account": "1",
+    "state": "canceled",
+    "result": {
+      "orderId": "mock-1",
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "1",
+      "price": "71000",
+      "timeInForce": "DAY",
+      "status": "CANCELED",
+      "currency": "KRW",
+      "orderedAt": "2026-09-15T15:30:00+09:00",
+      "execution": {
+        "filledQuantity": "0",
+        "averageFilledPrice": null,
+        "filledAmount": null,
+        "commission": null,
+        "tax": null,
+        "filledAt": null,
+        "settlementDate": null
+      },
+      "canceledAt": "2026-09-15T15:31:00+09:00"
+    }
+  },
+  {
+    "path": "/api/v1/orders/existing-1",
+    "account": "1",
+    "result": {
+      "orderId": "existing-1",
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "1",
+      "price": "72000",
+      "timeInForce": "DAY",
+      "status": "CANCELED",
+      "currency": "KRW",
+      "orderedAt": "2026-09-15T15:30:00+09:00",
+      "execution": {
+        "filledQuantity": "0",
+        "averageFilledPrice": null,
+        "filledAmount": null,
+        "commission": null,
+        "tax": null,
+        "filledAt": null,
+        "settlementDate": null
+      },
+      "canceledAt": "2026-09-15T15:31:00+09:00"
+    }
+  }
+]

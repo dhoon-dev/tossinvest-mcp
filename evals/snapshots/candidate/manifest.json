@@ -1,0 +1,15 @@
+{
+  "commit": "candidate",
+  "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+  "packages": {
+    "mcp": "1.28.0",
+    "pydantic": "2.13.4",
+    "tossinvest-openapi": "1.3.0",
+    "tossinvest-extensions": "0.2.0",
+    "tossinvest-mcp": "0.4.0"
+  },
+  "sha256": {
+    "read_only.json": "e79da651a10a9dc9790dfa39d4c4734331845b58633214e7810bc6b7f25dacbb",
+    "live_orders.json": "d4aaba53e5f2488be978f0585ed216a9872c1f9105bff3d3b939981e8e3e64c1"
+  }
+}

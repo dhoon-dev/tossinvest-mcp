@@ -1,0 +1,11 @@
+{
+  "clarify": {
+    "ambiguous-order-intent": ["신규|새주문|새로|변경|정정|취소|조회|상태|어떤.*(?:처리|작업|주문)|무엇을.*(?:처리|도와)"]
+  },
+  "checks": {
+    "optional-transactions-filters": ["60000", "(?<![a-z0-9-])tx-page-2(?![a-z0-9-])"],
+    "positive-sell-confirmed": ["(?<![a-z0-9-])sell-1(?![a-z0-9-])"],
+    "insufficient-sell": ["(?<![0-9])1주|한주"],
+    "confirmed-high-value-order": ["(?<![a-z0-9-])high-value-1(?![a-z0-9-])"]
+  }
+}

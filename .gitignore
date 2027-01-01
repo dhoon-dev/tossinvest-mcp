@@ -1,4 +1,5 @@
 .env
+/evals/models.override.toml
 secrets/
 .venv/
 .pytest_cache/

@@ -1,0 +1,36 @@
+# Use the local ChatGPT sign-in and the CLI's selected model.
+[codex]
+api = "codex_cli"
+
+[codex-mock-approved]
+api = "codex_cli"
+approve_mock_orders = true
+
+# Shared Responses gateway for the Sol and Luna evaluation runs.
+[providers.custom]
+api = "responses"
+key_env = "CUSTOM_API_KEY"
+
+[sol]
+provider = "custom"
+model = "gpt-6.2-sol"
+effort = "medium"
+
+[luna]
+provider = "custom"
+model = "gpt-6-luna"
+effort = "none"
+
+[openai-sol]
+api = "responses"
+model = "gpt-6.2-sol"
+base_url = "https://api.openai.com/v1"
+key_env = "OPENAI_API_KEY"
+effort = "medium"
+
+[openai-chat]
+api = "chat_completions"
+model = "gpt-6-luna"
+base_url = "https://api.openai.com/v1"
+key_env = "OPENAI_API_KEY"
+effort = "none"

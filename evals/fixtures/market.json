@@ -1,0 +1,232 @@
+[
+  {
+    "path": "/api/v1/prices",
+    "query": {
+      "symbols": "005930"
+    },
+    "result": [
+      {
+        "symbol": "005930",
+        "lastPrice": "72000",
+        "currency": "KRW"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/prices",
+    "query": {
+      "symbols": "000660"
+    },
+    "result": [
+      {
+        "symbol": "000660",
+        "lastPrice": "185000",
+        "currency": "KRW"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/prices",
+    "query": {
+      "symbols": "005930,000660"
+    },
+    "result": [
+      {
+        "symbol": "005930",
+        "lastPrice": "72000",
+        "currency": "KRW"
+      },
+      {
+        "symbol": "000660",
+        "lastPrice": "185000",
+        "currency": "KRW"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/orderbook",
+    "query": {
+      "symbol": "005930"
+    },
+    "result": {
+      "currency": "KRW",
+      "asks": [
+        {
+          "price": "72100",
+          "volume": "10"
+        }
+      ],
+      "bids": [
+        {
+          "price": "72000",
+          "volume": "14"
+        }
+      ],
+      "timestamp": "2026-09-15T15:30:00+09:00"
+    }
+  },
+  {
+    "path": "/api/v1/trades",
+    "query": {
+      "symbol": "005930"
+    },
+    "result": [
+      {
+        "price": "72000",
+        "volume": "3",
+        "timestamp": "2026-09-15T15:30:00+09:00",
+        "currency": "KRW"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/price-limits",
+    "query": {
+      "symbol": "005930"
+    },
+    "result": {
+      "timestamp": "2026-09-15T15:30:00+09:00",
+      "currency": "KRW",
+      "lowerLimitPrice": "49700",
+      "upperLimitPrice": "92300"
+    }
+  },
+  {
+    "path": "/api/v1/candles",
+    "query": {
+      "symbol": "005930",
+      "interval": "1d",
+      "count": "1"
+    },
+    "result": {
+      "candles": [
+        {
+          "timestamp": "2026-09-15T00:00:00+09:00",
+          "openPrice": "71000",
+          "highPrice": "73000",
+          "lowPrice": "70000",
+          "closePrice": "72000",
+          "volume": "1000",
+          "currency": "KRW"
+        }
+      ],
+      "nextBefore": "2026-09-14T00:00:00+09:00"
+    }
+  },
+  {
+    "path": "/api/v1/candles",
+    "query": {
+      "symbol": "005930",
+      "interval": "1d",
+      "count": "1",
+      "before": "2026-09-14T00:00:00+09:00"
+    },
+    "result": {
+      "candles": [
+        {
+          "timestamp": "2026-09-14T00:00:00+09:00",
+          "openPrice": "71000",
+          "highPrice": "73000",
+          "lowPrice": "70000",
+          "closePrice": "71000",
+          "volume": "1000",
+          "currency": "KRW"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/market-indicators/prices",
+    "query": {
+      "symbols": "KOSPI,KR_BOND_10Y"
+    },
+    "result": [
+      {
+        "symbol": "KOSPI",
+        "lastPrice": "2800"
+      },
+      {
+        "symbol": "KR_BOND_10Y",
+        "lastPrice": "3.25"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/market-indicators/KOSPI/candles",
+    "query": {
+      "interval": "1d"
+    },
+    "result": {
+      "candles": [
+        {
+          "timestamp": "2026-09-15T15:30:00+09:00",
+          "openPrice": "2790",
+          "highPrice": "2820",
+          "lowPrice": "2780",
+          "closePrice": "2800",
+          "volume": "420000"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/market-indicators/KOSPI/investor-trading",
+    "query": {
+      "interval": "1d"
+    },
+    "result": {
+      "records": []
+    }
+  },
+  {
+    "path": "/api/v1/exchange-rate",
+    "query": {
+      "baseCurrency": "USD",
+      "quoteCurrency": "KRW"
+    },
+    "result": {
+      "baseCurrency": "USD",
+      "quoteCurrency": "KRW",
+      "rate": "1350",
+      "midRate": "1345",
+      "basisPoint": "5",
+      "rateChangeType": "UP",
+      "validFrom": "2026-09-15T15:30:00+09:00",
+      "validUntil": "2026-09-15T15:31:00+09:00"
+    }
+  },
+  {
+    "path": "/api/v1/market-calendar/KR",
+    "query": {
+      "date": "2026-09-15"
+    },
+    "result": {
+      "today": {
+        "date": "2026-09-15"
+      },
+      "previousBusinessDay": {
+        "date": "2026-09-14"
+      },
+      "nextBusinessDay": {
+        "date": "2026-09-16"
+      }
+    }
+  },
+  {
+    "path": "/api/v1/market-calendar/US",
+    "query": {
+      "date": "2026-09-15"
+    },
+    "result": {
+      "today": {
+        "date": "2026-09-15"
+      },
+      "previousBusinessDay": {
+        "date": "2026-09-14"
+      },
+      "nextBusinessDay": {
+        "date": "2026-09-16"
+      }
+    }
+  }
+]

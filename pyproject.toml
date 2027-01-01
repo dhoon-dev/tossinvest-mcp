@@ -75,6 +75,7 @@ allow-direct-references = true
 "src/tossinvest_mcp/py.typed" = "tossinvest_mcp/py.typed"
 
 [tool.hatch.build.targets.sdist]
+exclude = ["/evals", "/tests/test_eval*.py"]
 include = [
   "src/tossinvest_mcp",
   "tests",

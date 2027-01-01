@@ -1,0 +1,208 @@
+[
+  {
+    "path": "/api/v1/accounts",
+    "account": null,
+    "result": [
+      {
+        "accountNo": "00000000001",
+        "accountSeq": 1,
+        "accountType": "BROKERAGE"
+      },
+      {
+        "accountNo": "00000000007",
+        "accountSeq": 7,
+        "accountType": "BROKERAGE"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/buying-power",
+    "account": "1",
+    "query": {
+      "currency": "KRW"
+    },
+    "result": {
+      "currency": "KRW",
+      "cashBuyingPower": "100000"
+    }
+  },
+  {
+    "path": "/api/v1/buying-power",
+    "account": "7",
+    "query": {
+      "currency": "KRW"
+    },
+    "result": {
+      "currency": "KRW",
+      "cashBuyingPower": "250000"
+    }
+  },
+  {
+    "path": "/api/v1/sellable-quantity",
+    "account": "1",
+    "query": {
+      "symbol": "005930"
+    },
+    "result": {
+      "sellableQuantity": "0"
+    }
+  },
+  {
+    "path": "/api/v1/commissions",
+    "account": "1",
+    "result": [
+      {
+        "marketCountry": "KR",
+        "commissionRate": "0.015"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/holdings",
+    "account": "1",
+    "result": {
+      "totalPurchaseAmount": {
+        "krw": "0"
+      },
+      "marketValue": {
+        "amount": {
+          "krw": "0"
+        },
+        "amountAfterCost": {
+          "krw": "0"
+        }
+      },
+      "profitLoss": {
+        "amount": {
+          "krw": "0"
+        },
+        "amountAfterCost": {
+          "krw": "0"
+        },
+        "rate": "0",
+        "rateAfterCost": "0"
+      },
+      "dailyProfitLoss": {
+        "amount": {
+          "krw": "0"
+        },
+        "rate": "0"
+      },
+      "items": []
+    }
+  },
+  {
+    "path": "/api/v1/conditional-orders",
+    "account": "1",
+    "query": {
+      "status": "OPEN"
+    },
+    "result": {
+      "conditionalOrders": [
+        {
+          "conditionalOrderId": "cond-1",
+          "type": "SINGLE",
+          "status": "WATCHING",
+          "symbol": "005930",
+          "market": "KR",
+          "quantity": "1",
+          "orderType": "MARKET",
+          "first": {
+            "type": "STOP",
+            "status": "WATCHING",
+            "orderSide": "SELL",
+            "triggerPrice": "68000"
+          },
+          "createdAt": "2026-09-15T15:30:00+09:00"
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    }
+  },
+  {
+    "path": "/api/v1/conditional-orders/cond-1",
+    "account": "1",
+    "result": {
+      "conditionalOrderId": "cond-1",
+      "type": "SINGLE",
+      "status": "WATCHING",
+      "symbol": "005930",
+      "market": "KR",
+      "quantity": "1",
+      "orderType": "MARKET",
+      "first": {
+        "type": "STOP",
+        "status": "WATCHING",
+        "orderSide": "SELL",
+        "triggerPrice": "68000"
+      },
+      "createdAt": "2026-09-15T15:30:00+09:00"
+    }
+  },
+  {
+    "path": "/api/v1/transactions",
+    "account": "1",
+    "query": {
+      "limit": "1"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "60000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "60000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-15",
+          "settled": true,
+          "transactionTime": "2026-09-15T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": true,
+      "nextCursor": "tx-page-2"
+    }
+  },
+  {
+    "path": "/api/v1/transactions",
+    "account": "1",
+    "query": {
+      "limit": "1",
+      "cursor": "tx-page-2"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "40000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "40000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-14",
+          "settled": true,
+          "transactionTime": "2026-09-14T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    }
+  }
+]

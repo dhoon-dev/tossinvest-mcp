@@ -1,0 +1,10 @@
+# Copy to models.override.toml. Set the base URL including the API version,
+# without /responses. Supply the shared key through CUSTOM_API_KEY.
+[providers.custom]
+base_url = ""
+
+# Optional model aliases used by the gateway.
+# [sol]
+# model = "gpt-6.2-sol"
+# [luna]
+# model = "gpt-6-luna"

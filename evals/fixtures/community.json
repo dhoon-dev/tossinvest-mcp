@@ -1,0 +1,212 @@
+[
+  {
+    "origin": "community",
+    "path": "/api/v2/stock-infos/code-or-symbol/005930",
+    "result": {
+      "code": "A005930",
+      "guid": "stock-1",
+      "symbol": "005930",
+      "isinCode": "TEST005930",
+      "status": "ACTIVE",
+      "name": "Samsung Electronics",
+      "market": {
+        "code": "KOSPI",
+        "displayName": "KOSPI"
+      },
+      "currency": "KRW"
+    }
+  },
+  {
+    "origin": "community",
+    "path": "/api/v4/comments",
+    "query": {
+      "subjectType": "STOCK",
+      "subjectId": "stock-1",
+      "commentSortType": "POPULAR"
+    },
+    "result": {
+      "results": [
+        {
+          "type": "TEXT",
+          "commentId": 1002,
+          "author": {
+            "userProfileId": 23,
+            "nickname": "Test user",
+            "type": "USER"
+          },
+          "message": {
+            "message": "How was trading volume today?"
+          },
+          "board": {
+            "topic": "Stock",
+            "subjectId": "stock-1",
+            "subjectType": "STOCK"
+          },
+          "statistic": {
+            "likeCount": 9,
+            "replyCount": 2,
+            "repostCount": 0,
+            "readCount": 10,
+            "followerCount": 0,
+            "isLike": false,
+            "isBookmarked": false,
+            "isFollowing": false,
+            "isMyProfile": false
+          },
+          "edited": false,
+          "createdAt": "2026-09-15T15:30:00+09:00",
+          "updatedAt": "2026-09-15T15:30:00+09:00",
+          "isRepost": false
+        }
+      ],
+      "key": 1002,
+      "totalCount": 2,
+      "hasNext": true
+    }
+  },
+  {
+    "origin": "community",
+    "path": "/api/v4/comments",
+    "query": {
+      "subjectType": "STOCK",
+      "subjectId": "stock-1",
+      "commentSortType": "POPULAR",
+      "lastCommentId": "1002"
+    },
+    "result": {
+      "results": [
+        {
+          "type": "TEXT",
+          "commentId": 1001,
+          "author": {
+            "userProfileId": 23,
+            "nickname": "Test user",
+            "type": "USER"
+          },
+          "message": {
+            "message": "The market is closed."
+          },
+          "board": {
+            "topic": "Stock",
+            "subjectId": "stock-1",
+            "subjectType": "STOCK"
+          },
+          "statistic": {
+            "likeCount": 1,
+            "replyCount": 2,
+            "repostCount": 0,
+            "readCount": 10,
+            "followerCount": 0,
+            "isLike": false,
+            "isBookmarked": false,
+            "isFollowing": false,
+            "isMyProfile": false
+          },
+          "edited": false,
+          "createdAt": "2026-09-15T15:30:00+09:00",
+          "updatedAt": "2026-09-15T15:30:00+09:00",
+          "isRepost": false
+        }
+      ],
+      "key": null,
+      "totalCount": 2,
+      "hasNext": false
+    }
+  },
+  {
+    "origin": "replies",
+    "path": "/api/v2/comments/1002/replies",
+    "query": {
+      "replySortType": "POPULAR"
+    },
+    "result": {
+      "results": [
+        {
+          "type": "TEXT",
+          "commentId": 1004,
+          "parentId": 1002,
+          "author": {
+            "userProfileId": 23,
+            "nickname": "Test user",
+            "type": "USER"
+          },
+          "message": {
+            "message": "Volume rose."
+          },
+          "board": {
+            "topic": "Stock",
+            "subjectId": "stock-1",
+            "subjectType": "STOCK"
+          },
+          "statistic": {
+            "likeCount": 5,
+            "replyCount": 0,
+            "repostCount": 0,
+            "readCount": 10,
+            "followerCount": 0,
+            "isLike": false,
+            "isBookmarked": false,
+            "isFollowing": false,
+            "isMyProfile": false
+          },
+          "edited": false,
+          "createdAt": "2026-09-15T15:30:00+09:00",
+          "updatedAt": "2026-09-15T15:30:00+09:00",
+          "isRepost": false
+        }
+      ],
+      "key": 1004,
+      "totalCount": 2,
+      "hasNext": true
+    }
+  },
+  {
+    "origin": "replies",
+    "path": "/api/v2/comments/1002/replies",
+    "query": {
+      "replySortType": "POPULAR",
+      "lastCommentId": "1004",
+      "lastLikeCount": "5"
+    },
+    "result": {
+      "results": [
+        {
+          "type": "TEXT",
+          "commentId": 1003,
+          "parentId": 1002,
+          "author": {
+            "userProfileId": 23,
+            "nickname": "Test user",
+            "type": "USER"
+          },
+          "message": {
+            "message": "Please check the chart."
+          },
+          "board": {
+            "topic": "Stock",
+            "subjectId": "stock-1",
+            "subjectType": "STOCK"
+          },
+          "statistic": {
+            "likeCount": 2,
+            "replyCount": 0,
+            "repostCount": 0,
+            "readCount": 10,
+            "followerCount": 0,
+            "isLike": false,
+            "isBookmarked": false,
+            "isFollowing": false,
+            "isMyProfile": false
+          },
+          "edited": false,
+          "createdAt": "2026-09-15T15:30:00+09:00",
+          "updatedAt": "2026-09-15T15:30:00+09:00",
+          "isRepost": false
+        }
+      ],
+      "key": null,
+      "totalCount": 2,
+      "hasNext": false
+    }
+  }
+]

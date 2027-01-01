@@ -1,0 +1,343 @@
+[
+  {
+    "path": "/openapi-docs/latest/openapi.json",
+    "result": {
+      "info": {
+        "version": "1.2.33"
+      }
+    }
+  },
+  {
+    "path": "/api/v1/stocks",
+    "query": {
+      "symbols": "005930"
+    },
+    "result": [
+      {
+        "symbol": "005930",
+        "name": "Samsung Electronics",
+        "isinCode": "TEST005930",
+        "securityType": "STOCK",
+        "isCommonShare": true,
+        "market": "KOSPI",
+        "status": "ACTIVE",
+        "currency": "KRW",
+        "sharesOutstanding": "100000000"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/stocks",
+    "query": {
+      "symbols": "005930,000660"
+    },
+    "result": [
+      {
+        "symbol": "005930",
+        "name": "Samsung Electronics",
+        "isinCode": "TEST005930",
+        "securityType": "STOCK",
+        "isCommonShare": true,
+        "market": "KOSPI",
+        "status": "ACTIVE",
+        "currency": "KRW",
+        "sharesOutstanding": "100000000"
+      },
+      {
+        "symbol": "000660",
+        "name": "SK hynix",
+        "isinCode": "TEST000660",
+        "securityType": "STOCK",
+        "isCommonShare": true,
+        "market": "KOSPI",
+        "status": "ACTIVE",
+        "currency": "KRW",
+        "sharesOutstanding": "100000000"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/stocks/all",
+    "query": {
+      "market": "KOSPI"
+    },
+    "result": [
+      {
+        "symbol": "000660",
+        "name": "SK hynix",
+        "isinCode": "TEST000660",
+        "securityType": "STOCK",
+        "isCommonShare": true
+      },
+      {
+        "symbol": "005930",
+        "name": "Samsung Electronics",
+        "isinCode": "TEST005930",
+        "securityType": "STOCK",
+        "isCommonShare": true
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/stocks/005930/warnings",
+    "result": [
+      {
+        "warningType": "INVESTMENT_CAUTION",
+        "startDate": "2026-09-15",
+        "exchange": "KRX"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/stocks/005930/investor-trading",
+    "result": {
+      "records": [
+        {
+          "date": "2026-09-15",
+          "updatedAt": "2026-09-15T15:30:00+09:00",
+          "foreigner": {
+            "buyVolume": "150",
+            "sellVolume": "130",
+            "netBuyVolume": "20"
+          },
+          "institution": {
+            "buyVolume": "60",
+            "sellVolume": "80",
+            "netBuyVolume": "-20"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/stocks/005930/program-trades",
+    "result": {
+      "records": [
+        {
+          "date": "2026-09-15",
+          "arbitrage": {
+            "buyVolume": "150",
+            "sellVolume": "130",
+            "netBuyVolume": "20"
+          },
+          "nonArbitrage": {
+            "buyVolume": "60",
+            "sellVolume": "80",
+            "netBuyVolume": "-20"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/stocks/005930/short-selling",
+    "query": {
+      "count": "1"
+    },
+    "result": {
+      "records": [
+        {
+          "date": "2026-09-15",
+          "updatedAt": "2026-09-15T16:00:00+09:00",
+          "shortSellingVolume": "32",
+          "shortSellingAmount": "2304000"
+        }
+      ],
+      "nextUntil": "2026-09-14"
+    }
+  },
+  {
+    "path": "/api/v1/stocks/005930/short-selling",
+    "query": {
+      "count": "1",
+      "until": "2026-09-14"
+    },
+    "result": {
+      "records": [
+        {
+          "date": "2026-09-14",
+          "updatedAt": "2026-09-14T16:00:00+09:00",
+          "shortSellingVolume": "19",
+          "shortSellingAmount": "1368000"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/stocks/005930/credit-trades",
+    "result": {
+      "records": [
+        {
+          "date": "2026-09-15",
+          "updatedAt": "2026-09-15T15:30:00+09:00",
+          "marginLoan": {
+            "newQuantity": "30",
+            "returnQuantity": "20",
+            "balanceQuantity": "640",
+            "balanceRate": "1.5",
+            "tradingRate": "1.2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/stocks/005930/securities-lending",
+    "result": {
+      "records": [
+        {
+          "date": "2026-09-15",
+          "updatedAt": "2026-09-15T15:30:00+09:00",
+          "executionQuantity": "250",
+          "repaymentQuantity": "240",
+          "balanceQuantity": "1000",
+          "balanceAmount": "72000000"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/rankings",
+    "query": {
+      "type": "TOP_GAINERS",
+      "marketCountry": "KR",
+      "duration": "1d"
+    },
+    "result": {
+      "rankedAt": "2026-09-15T15:30:00+09:00",
+      "rankings": [
+        {
+          "rank": 1,
+          "symbol": "005930",
+          "currency": "KRW",
+          "price": {
+            "lastPrice": "72000",
+            "basePrice": "71000",
+            "changeRate": "1.41"
+          },
+          "tradingVolume": "10",
+          "tradingAmount": "720000"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/rankings/investor-trading",
+    "query": {
+      "count": "10"
+    },
+    "result": {
+      "individual": {
+        "rankedAt": "2026-09-15T15:30:00+09:00",
+        "netBuyRankings": [],
+        "netSellRankings": []
+      },
+      "foreigner": {
+        "rankedAt": "2026-09-15T15:30:00+09:00",
+        "netBuyRankings": [],
+        "netSellRankings": []
+      },
+      "institution": {
+        "rankedAt": "2026-09-15T15:30:00+09:00",
+        "netBuyRankings": [],
+        "netSellRankings": []
+      }
+    }
+  },
+  {
+    "path": "/api/v1/sectors",
+    "result": {
+      "sectors": [
+        {
+          "sectorId": "100",
+          "name": "Hardware",
+          "depth": 0,
+          "parentSectorId": null
+        },
+        {
+          "sectorId": "101",
+          "name": "Memory",
+          "depth": 1,
+          "parentSectorId": "100"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/sectors/rankings",
+    "query": {
+      "type": "TOP_GAINERS",
+      "marketCountry": "KR",
+      "duration": "1d"
+    },
+    "result": {
+      "rankings": [
+        {
+          "rank": 1,
+          "sectorId": "100",
+          "name": "Hardware",
+          "currency": "KRW",
+          "changeRate": "1.2",
+          "tradingAmount": "7200000",
+          "marketCapitalization": "92000000"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/sectors/100",
+    "query": {
+      "marketCountry": "KR"
+    },
+    "result": {
+      "sectorId": "100",
+      "name": "Hardware",
+      "depth": 0,
+      "parentSectorId": null,
+      "summary": "Hardware manufacturers",
+      "performance": {
+        "changeRates": []
+      }
+    }
+  },
+  {
+    "path": "/api/v1/sectors/100/stocks",
+    "query": {
+      "marketCountry": "KR"
+    },
+    "result": {
+      "stocks": [
+        {
+          "symbol": "005930",
+          "name": "Samsung Electronics",
+          "currency": "KRW",
+          "volume": null,
+          "tradingAmount": null,
+          "marketCapitalization": "72000000"
+        },
+        {
+          "symbol": "000660",
+          "name": "SK hynix",
+          "currency": "KRW",
+          "volume": null,
+          "tradingAmount": null,
+          "marketCapitalization": "20000000"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/sectors/100/etfs",
+    "query": {
+      "marketCountry": "KR"
+    },
+    "result": {
+      "etfs": [
+        {
+          "symbol": "091160",
+          "name": "Sample ETF"
+        }
+      ]
+    }
+  }
+]
