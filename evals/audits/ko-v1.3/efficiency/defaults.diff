@@ -1,0 +1,52 @@
+--- a/src/tossinvest_mcp/server.py
++++ b/src/tossinvest_mcp/server.py
+@@ -616,7 +616,7 @@
+         """Return candle data for a symbol and interval.
+
+         Pass nextBefore unchanged as the inclusive before timestamp for older candles. For one
+-        day per page use count=1 throughout.
++        candle per page use count=1 throughout.
+         Rate limit group: MARKET_DATA_CHART.
+         """
+         return tools.get_candles(
+@@ -765,10 +765,11 @@
+         confirm_high_value_order: bool | None = None,
+         account_seq: str | None = Field(default=None, description=ACCOUNT_SEQ_DESCRIPTION),
+     ) -> dict[str, object]:
+-        """Submit a live order.
+-
+-        OPG is for Korean opening auctions (LIMIT or MARKET). CLS requires a US limit order. Set
+-        confirm_high_value_order only for explicit high-value consent.
++        """Submit a live order. For the configured account, omit account_seq.
++
++        OPG is for Korean opening auctions (LIMIT or MARKET). CLS requires a US limit order.
++        Omit confirm_high_value_order for ordinary orders. Only send true for explicit
++        high-value confirmation.
+         Rate limit group: ORDER.
+         """
+         _authorize_live_order(required_scopes, allow_local_live_orders=allow_local_live_orders)
+@@ -795,9 +796,10 @@
+         confirm_high_value_order: bool | None = None,
+         account_seq: str | None = Field(default=None, description=ACCOUNT_SEQ_DESCRIPTION),
+     ) -> dict[str, object]:
+-        """Modify a live order.
+-
+-        Use order_id directly. Omit unrequested options.
++        """Modify a live order. For the configured account, omit account_seq.
++
++        Use order_id directly, never as a symbol. Include unchanged quantity when given.
++        Only verified US orders may omit quantity. Never retry a write automatically.
+         Rate limit group: ORDER.
+         """
+         _authorize_live_order(required_scopes, allow_local_live_orders=allow_local_live_orders)
+@@ -815,6 +817,9 @@
+         order_id: str,
+         account_seq: str | None = Field(default=None, description=ACCOUNT_SEQ_DESCRIPTION),
+     ) -> dict[str, object]:
+-        """Cancel a live order. Rate limit group: ORDER."""
++        """Cancel a live order. For the configured account, omit account_seq.
++
++        Rate limit group: ORDER.
++        """
+         _authorize_live_order(required_scopes, allow_local_live_orders=allow_local_live_orders)
+         return tools.cancel_order(order_id, account_seq=account_seq)

@@ -107,8 +107,8 @@ extended Mock scenarios. Use ko-v1.3 for new campaigns and manual model
 CI. Compare only matching versions. Approval does not establish a model
 baseline or change the active MCP catalog.
 
-Shared implementation changes were checked against the retained
-`96ea043` decisions. Both older replay reports matched exactly.
+Shared implementation changes were checked against the decisions at
+`401edc6` (recorded as `96ea043`). Both older replay reports matched exactly.
 Regrading the 636 historical ko-v1.1 trials and 644 active ko-v1.2
 control trials preserved each verified verdict and write finding.
 The older decisions keep their prior scope. They confer no approval

@@ -20,6 +20,19 @@ diversity to inspect. The [audit index](audits/README.md) lists the historical
 experiments. Review [validation requirements](VALIDATION_GATE.md) before
 collecting a new baseline. Keep model scores for different versions separate.
 
+Use ko-v1.3 alone for routine catalog comparisons. It retains all 161
+ko-v1.2 requests, including the 159 from ko-v1.1. Four reference scenarios
+changed, so historical scores still need their original inputs. Keep
+ko-v1.1 for the original baseline and ko-v1.2 for the high-value modification
+and order guidance studies. Revisit those runs when auditing a past result
+or checking a shared scorer or transport change.
+
+The current [gate](audits/ko-v1.3/gate.json) also pins three shared inputs
+under older names. Keep [behavior checks](datasets/ko-v1.1-checks.json),
+[account and order scenarios](fixtures/ko-v1.1/scenarios.json) and
+[high-value modifications](fixtures/ko-v1.2/modify.json) available for
+ko-v1.3. Their use requires no provider runs on the older suites.
+
 ## First commands in a new session
 
 ```bash

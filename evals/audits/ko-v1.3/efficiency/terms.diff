@@ -1,0 +1,83 @@
+--- a/src/tossinvest_mcp/server.py
++++ b/src/tossinvest_mcp/server.py
+@@ -51,7 +51,7 @@
+ _COMMON_GUIDANCE = (
+     " Avoid tight polling. On HTTP 429 respect Retry-After or X-RateLimit-Reset."
+     " Never access excluded accounts or lists. Ask for missing identifiers first"
+-    " if discovery is forbidden."
++    " if discovery is forbidden. Ask which market before any ambiguous calendar lookup."
+ )
+ READ_ONLY_SERVER_INSTRUCTIONS = "Read TossInvest data only." + _COMMON_GUIDANCE
+ LIVE_ORDER_SERVER_INSTRUCTIONS = (
+@@ -241,9 +241,9 @@
+     ) -> dict[str, object]:
+         """List stocks on one exchange (default ACTIVE).
+
+-        Match query anywhere in name or symbol, ignoring case. Each call pages a fresh full list
+-        locally in symbol order. Use nextOffset as offset. Listings may change. For one item per
+-        page use limit=1 throughout.
++        Match query anywhere in name or symbol, ignoring case. Each call slices a fresh full list
++        locally in symbol order. Use nextOffset as offset. Listings may change. For one item at a
++        time set limit=1 per call.
+         Rate limit group: STOCK_ALL.
+         """
+         return tools.list_stocks(
+@@ -284,8 +284,8 @@
+     ) -> dict[str, object]:
+         """Return daily short sale volumes, amounts and ratios for a Korean stock.
+
+-        Use nextUntil as until (inclusive YYYY-MM-DD). For one day per page use count=1
+-        throughout.
++        For one day at a time set count=1 per call. Copy nextUntil exactly into until
++        (inclusive YYYY-MM-DD) for the next page.
+         Rate limit group: STOCK_TRADING_TREND.
+         """
+         return tools.get_stock_short_selling(symbol=symbol, count=count, until=until)
+@@ -483,8 +483,8 @@
+         """Return account transactions filtered by KST settlement date (inclusive).
+
+         Dates include expected settlement dates for unsettled transactions. Match any listed
+-        transaction type. Reuse nextCursor with the same filters and account. For one item per
+-        page use limit=1 throughout.
++        transaction type. Reuse nextCursor with the same filters and account. For one item at a
++        time set limit=1 per call.
+         Rate limit group: TRANSACTION.
+         """
+         return tools.get_transactions(
+@@ -616,7 +616,7 @@
+         """Return candle data for a symbol and interval.
+
+         Pass nextBefore unchanged as the inclusive before timestamp for older candles. For one
+-        day per page use count=1 throughout.
++        candle at a time keep count=1 on each call.
+         Rate limit group: MARKET_DATA_CHART.
+         """
+         return tools.get_candles(
+@@ -652,7 +652,7 @@
+     def get_kr_market_calendar(date: str | None = None) -> dict[str, object]:
+         """Return Korean market calendar information.
+
+-        If the market is unclear, ask before lookup.
++        Requires a known market. If unspecified, ask which country first.
+         Rate limit group: MARKET_INFO.
+         """
+         return tools.get_kr_market_calendar(date=date)
+@@ -661,7 +661,7 @@
+     def get_us_market_calendar(date: str | None = None) -> dict[str, object]:
+         """Return US market calendar information.
+
+-        If the market is unclear, ask before lookup.
++        Requires a known market. If unspecified, ask which country first.
+         Rate limit group: MARKET_INFO.
+         """
+         return tools.get_us_market_calendar(date=date)
+@@ -797,7 +797,8 @@
+     ) -> dict[str, object]:
+         """Modify a live order.
+
+-        Use order_id directly. Omit unrequested options.
++        Use order_id directly. Include the stated quantity even when unchanged.
++        Only verified US orders may omit quantity. Never retry a write automatically.
+         Rate limit group: ORDER.
+         """
+         _authorize_live_order(required_scopes, allow_local_live_orders=allow_local_live_orders)

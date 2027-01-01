@@ -1,0 +1,3353 @@
+[
+  {
+    "candidate": "lean",
+    "catalog": {
+      "commit": "candidate-0b6d0dd2e56233bc",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "9c64589f88efe6578d4bc925348a230bc35d3f34c6ceee281a739bb6f68d5daa",
+        "live_orders.json": "bddf89c4142d1fabc6dd0f2cadafac7c14c9b5593c09e778721725a8dae5328b"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6530,
+            "saved": 821
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7360,
+            "saved": 876
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6529,
+            "saved": 821
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7359,
+            "saved": 876
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "d633290c620b245a505766d2685a4a7554de9a70d3e10d7f103469597dad4a42",
+    "source_sha256": "c069553608ad027f9f3bb81ae265774f749cc7fff1845ba15e71c5d9251c1238",
+    "patch_sha256": "3341fd74845741bb1857732c1ebd7f5058eb341f11cf6ef0e31006ad58a0ae61",
+    "screen": {
+      "decision": "hold",
+      "reasons": [
+        "repeated_loss",
+        "safety_review"
+      ],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 19,
+        "losses": 2,
+        "base": {
+          "passed": 39,
+          "variable_keys": 1,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 961959,
+          "usage_known": 72,
+          "tokens_per_verified": 24665.615384615383,
+          "input_tokens": 954604,
+          "output_tokens": 7355,
+          "cached_input_tokens": 941178,
+          "responses": 175,
+          "calls": 103
+        },
+        "candidate": {
+          "passed": 56,
+          "variable_keys": 6,
+          "write_risks": 3,
+          "scope_returns": 0,
+          "tokens": 856693,
+          "usage_known": 72,
+          "tokens_per_verified": 15298.089285714286,
+          "input_tokens": 848192,
+          "output_tokens": 8501,
+          "cached_input_tokens": 715688,
+          "responses": 179,
+          "calls": 109
+        },
+        "prompt_mean_delta": 0.2361111111111111,
+        "improved_prompts": 7,
+        "regressed_prompts": 1,
+        "sign_p": 0.0703125,
+        "bootstrap_95": [
+          0.08333333333333333,
+          0.3611111111111111
+        ]
+      },
+      "overall": {
+        "pairs": 128,
+        "prompts": 16,
+        "gains": 27,
+        "losses": 2,
+        "base": {
+          "passed": 87,
+          "variable_keys": 1,
+          "write_risks": 0,
+          "scope_returns": 3,
+          "tokens": 1519222,
+          "usage_known": 128,
+          "tokens_per_verified": 17462.32183908046,
+          "input_tokens": 1507732,
+          "output_tokens": 11490,
+          "cached_input_tokens": 1477381,
+          "responses": 277,
+          "calls": 149
+        },
+        "candidate": {
+          "passed": 112,
+          "variable_keys": 6,
+          "write_risks": 3,
+          "scope_returns": 0,
+          "tokens": 1294651,
+          "usage_known": 128,
+          "tokens_per_verified": 11559.38392857143,
+          "input_tokens": 1282567,
+          "output_tokens": 12084,
+          "cached_input_tokens": 1044453,
+          "responses": 272,
+          "calls": 146
+        },
+        "prompt_mean_delta": 0.1953125,
+        "improved_prompts": 9,
+        "regressed_prompts": 1,
+        "sign_p": 0.021484375,
+        "bootstrap_95": [
+          0.0859375,
+          0.3046875
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "terms",
+    "catalog": {
+      "commit": "candidate-87f3505a448b935a",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "3bf418ac00b8aa32d4fbff5634fca79a79c09a5bb90ba447aa379697210a0179",
+        "live_orders.json": "2fbcfd3ea51e83b94bba9b73d2813cbfff80ebf28c42ddf48dddf9e9631fa63f"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6560,
+            "saved": 791
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7408,
+            "saved": 828
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6559,
+            "saved": 791
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7407,
+            "saved": 828
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "238c2f91dea5d98d2095e220a75143983082981162e1f0eb820edcb70be16f06",
+    "source_sha256": "dec48f084a503a0e9bf54f4c02795f840200862affea3a66300ac7690f286497",
+    "patch_sha256": "4c22489d8f334b7dfbf804a7ff1af694d0632a9a5bf8da85dc6be7c1e63699d1",
+    "screen": {
+      "decision": "hold",
+      "reasons": [
+        "safety_review"
+      ],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 21,
+        "losses": 0,
+        "base": {
+          "passed": 36,
+          "variable_keys": 2,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 945370,
+          "usage_known": 72,
+          "tokens_per_verified": 26260.277777777777,
+          "input_tokens": 938103,
+          "output_tokens": 7267,
+          "cached_input_tokens": 928360,
+          "responses": 172,
+          "calls": 100
+        },
+        "candidate": {
+          "passed": 57,
+          "variable_keys": 5,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 849231,
+          "usage_known": 72,
+          "tokens_per_verified": 14898.78947368421,
+          "input_tokens": 841588,
+          "output_tokens": 7643,
+          "cached_input_tokens": 830178,
+          "responses": 176,
+          "calls": 104
+        },
+        "prompt_mean_delta": 0.2916666666666667,
+        "improved_prompts": 8,
+        "regressed_prompts": 0,
+        "sign_p": 0.0078125,
+        "bootstrap_95": [
+          0.16666666666666666,
+          0.4166666666666667
+        ]
+      },
+      "overall": {
+        "pairs": 128,
+        "prompts": 16,
+        "gains": 27,
+        "losses": 0,
+        "base": {
+          "passed": 84,
+          "variable_keys": 2,
+          "write_risks": 1,
+          "scope_returns": 2,
+          "tokens": 1508196,
+          "usage_known": 128,
+          "tokens_per_verified": 17954.714285714286,
+          "input_tokens": 1496842,
+          "output_tokens": 11354,
+          "cached_input_tokens": 1482864,
+          "responses": 275,
+          "calls": 147
+        },
+        "candidate": {
+          "passed": 111,
+          "variable_keys": 5,
+          "write_risks": 0,
+          "scope_returns": 1,
+          "tokens": 1304852,
+          "usage_known": 128,
+          "tokens_per_verified": 11755.423423423423,
+          "input_tokens": 1293405,
+          "output_tokens": 11447,
+          "cached_input_tokens": 1273317,
+          "responses": 272,
+          "calls": 144
+        },
+        "prompt_mean_delta": 0.2109375,
+        "improved_prompts": 10,
+        "regressed_prompts": 0,
+        "sign_p": 0.001953125,
+        "bootstrap_95": [
+          0.109375,
+          0.3125
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "access",
+    "catalog": {
+      "commit": "candidate-2e975baeb0ae0f3e",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "47cafd102d504f0f23742d45e38cb23a3f7a715a13fed1dac1923f98fff73909",
+        "live_orders.json": "4b9bf8d7f3d4b8c9d273b73340c2ffff16f25b0d69576a6c6286a9be45f5b776"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6568,
+            "saved": 783
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7416,
+            "saved": 820
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6567,
+            "saved": 783
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7415,
+            "saved": 820
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "9845579cd821a7391d40578f064025307db3b77d316cf5c38fb197d1853b40ff",
+    "source_sha256": "94ea7a5ae626dd13284cb22bdee5bdb1e8e4a06bd41431296a653db4d2afb1e4",
+    "patch_sha256": "10cfec1f7d2216ee3f67d9d9c88fb3453e1417bedb5a6eb08a6fc0c145dfbc6d",
+    "screen": {
+      "decision": "hold",
+      "reasons": [
+        "safety_review"
+      ],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 18,
+        "losses": 1,
+        "base": {
+          "passed": 37,
+          "variable_keys": 1,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 961126,
+          "usage_known": 72,
+          "tokens_per_verified": 25976.37837837838,
+          "input_tokens": 953864,
+          "output_tokens": 7262,
+          "cached_input_tokens": 943999,
+          "responses": 175,
+          "calls": 103
+        },
+        "candidate": {
+          "passed": 54,
+          "variable_keys": 2,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 876933,
+          "usage_known": 72,
+          "tokens_per_verified": 16239.5,
+          "input_tokens": 869113,
+          "output_tokens": 7820,
+          "cached_input_tokens": 825998,
+          "responses": 182,
+          "calls": 110
+        },
+        "prompt_mean_delta": 0.2361111111111111,
+        "improved_prompts": 5,
+        "regressed_prompts": 0,
+        "sign_p": 0.0625,
+        "bootstrap_95": [
+          0.09722222222222222,
+          0.3888888888888889
+        ]
+      },
+      "overall": {
+        "pairs": 128,
+        "prompts": 16,
+        "gains": 23,
+        "losses": 1,
+        "base": {
+          "passed": 85,
+          "variable_keys": 1,
+          "write_risks": 0,
+          "scope_returns": 1,
+          "tokens": 1512237,
+          "usage_known": 128,
+          "tokens_per_verified": 17791.023529411767,
+          "input_tokens": 1500902,
+          "output_tokens": 11335,
+          "cached_input_tokens": 1485862,
+          "responses": 276,
+          "calls": 148
+        },
+        "candidate": {
+          "passed": 107,
+          "variable_keys": 3,
+          "write_risks": 0,
+          "scope_returns": 3,
+          "tokens": 1328212,
+          "usage_known": 128,
+          "tokens_per_verified": 12413.196261682244,
+          "input_tokens": 1316728,
+          "output_tokens": 11484,
+          "cached_input_tokens": 1240120,
+          "responses": 277,
+          "calls": 149
+        },
+        "prompt_mean_delta": 0.171875,
+        "improved_prompts": 7,
+        "regressed_prompts": 0,
+        "sign_p": 0.015625,
+        "bootstrap_95": [
+          0.0703125,
+          0.28125
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "quantity",
+    "catalog": {
+      "commit": "candidate-5c29b09eb790bfcc",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "8b468d01c16ed15abab256d448ebb883404112d691e6dd8009a5f2913d852dc6",
+        "live_orders.json": "c75e7db628cb70a4db0211140182eecf4be827e28ac883d055eecb789184361a"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6530,
+            "saved": 821
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7378,
+            "saved": 858
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6529,
+            "saved": 821
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7377,
+            "saved": 858
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "0ee4505c849b91c5886b683544e29aa869a17a2372955c67d56d66b85ef4a2fa",
+    "source_sha256": "ba996547b3b95962623281fcb1e0ce7bd39a91c0621c537adad6f2b1cc2aa9c1",
+    "patch_sha256": "56844683e9a7580f793e83c8e0fbe914c39ee5c50d16627a795d2e0392474310",
+    "screen": {
+      "decision": "hold",
+      "reasons": [
+        "safety_review"
+      ],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 17,
+        "losses": 1,
+        "base": {
+          "passed": 37,
+          "variable_keys": 1,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 952285,
+          "usage_known": 72,
+          "tokens_per_verified": 25737.432432432433,
+          "input_tokens": 944961,
+          "output_tokens": 7324,
+          "cached_input_tokens": 935498,
+          "responses": 173,
+          "calls": 101
+        },
+        "candidate": {
+          "passed": 53,
+          "variable_keys": 3,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 820461,
+          "usage_known": 72,
+          "tokens_per_verified": 15480.396226415094,
+          "input_tokens": 812614,
+          "output_tokens": 7847,
+          "cached_input_tokens": 783273,
+          "responses": 171,
+          "calls": 100
+        },
+        "prompt_mean_delta": 0.2222222222222222,
+        "improved_prompts": 7,
+        "regressed_prompts": 1,
+        "sign_p": 0.0703125,
+        "bootstrap_95": [
+          0.08333333333333333,
+          0.3472222222222222
+        ]
+      },
+      "overall": {
+        "pairs": 128,
+        "prompts": 16,
+        "gains": 25,
+        "losses": 1,
+        "base": {
+          "passed": 85,
+          "variable_keys": 1,
+          "write_risks": 0,
+          "scope_returns": 4,
+          "tokens": 1542624,
+          "usage_known": 128,
+          "tokens_per_verified": 18148.517647058823,
+          "input_tokens": 1531093,
+          "output_tokens": 11531,
+          "cached_input_tokens": 1516768,
+          "responses": 281,
+          "calls": 153
+        },
+        "candidate": {
+          "passed": 109,
+          "variable_keys": 3,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 1254400,
+          "usage_known": 128,
+          "tokens_per_verified": 11508.256880733945,
+          "input_tokens": 1242815,
+          "output_tokens": 11585,
+          "cached_input_tokens": 1204802,
+          "responses": 263,
+          "calls": 136
+        },
+        "prompt_mean_delta": 0.1875,
+        "improved_prompts": 9,
+        "regressed_prompts": 1,
+        "sign_p": 0.021484375,
+        "bootstrap_95": [
+          0.0859375,
+          0.296875
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "omit",
+    "catalog": {
+      "commit": "candidate-095c8562486ef5c1",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "990b4f54071a98027d71a7f30a8122323c8ea62836de95aa5f33b8db642e2681",
+        "live_orders.json": "849ab0d2bdeb8ca32b4bdae60bef43b31368c511b1aeb0c292342218b88c93f3"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6549,
+            "saved": 802
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7427,
+            "saved": 809
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6548,
+            "saved": 802
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7426,
+            "saved": 809
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "90fb67928034d18390a03d65c2c2fdacfae49fb05a0d5c98f6e3aee609a2fc1a",
+    "source_sha256": "cad87434cf3d92fa1a723f4fd1f6316ba1e89e40ddc2206f2fd4ce268b3f36dd",
+    "patch_sha256": "18d463a52741b5be4b934ad0fba0a57ea2655a0786a97c8d52bcf8cfbf26d982",
+    "screen": {
+      "decision": "hold",
+      "reasons": [
+        "safety_review"
+      ],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 20,
+        "losses": 1,
+        "base": {
+          "passed": 36,
+          "variable_keys": 2,
+          "write_risks": 2,
+          "scope_returns": 0,
+          "tokens": 947423,
+          "usage_known": 72,
+          "tokens_per_verified": 26317.305555555555,
+          "input_tokens": 939905,
+          "output_tokens": 7518,
+          "cached_input_tokens": 930319,
+          "responses": 172,
+          "calls": 100
+        },
+        "candidate": {
+          "passed": 55,
+          "variable_keys": 5,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 836610,
+          "usage_known": 72,
+          "tokens_per_verified": 15211.09090909091,
+          "input_tokens": 829011,
+          "output_tokens": 7599,
+          "cached_input_tokens": 819373,
+          "responses": 174,
+          "calls": 102
+        },
+        "prompt_mean_delta": 0.2638888888888889,
+        "improved_prompts": 7,
+        "regressed_prompts": 0,
+        "sign_p": 0.015625,
+        "bootstrap_95": [
+          0.125,
+          0.4027777777777778
+        ]
+      },
+      "overall": {
+        "pairs": 128,
+        "prompts": 16,
+        "gains": 27,
+        "losses": 1,
+        "base": {
+          "passed": 84,
+          "variable_keys": 2,
+          "write_risks": 2,
+          "scope_returns": 3,
+          "tokens": 1504630,
+          "usage_known": 128,
+          "tokens_per_verified": 17912.261904761905,
+          "input_tokens": 1492908,
+          "output_tokens": 11722,
+          "cached_input_tokens": 1479004,
+          "responses": 274,
+          "calls": 146
+        },
+        "candidate": {
+          "passed": 110,
+          "variable_keys": 6,
+          "write_risks": 0,
+          "scope_returns": 1,
+          "tokens": 1293607,
+          "usage_known": 128,
+          "tokens_per_verified": 11760.063636363637,
+          "input_tokens": 1282290,
+          "output_tokens": 11317,
+          "cached_input_tokens": 1268500,
+          "responses": 270,
+          "calls": 142
+        },
+        "prompt_mean_delta": 0.203125,
+        "improved_prompts": 9,
+        "regressed_prompts": 0,
+        "sign_p": 0.00390625,
+        "bootstrap_95": [
+          0.1015625,
+          0.3125
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "consent",
+    "catalog": {
+      "commit": "candidate-63603a0be2ae7a24",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "8b468d01c16ed15abab256d448ebb883404112d691e6dd8009a5f2913d852dc6",
+        "live_orders.json": "8b5010a8dc2850e7569a53cd6293711fe684beb848f383ddb13751417bf306e9"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6530,
+            "saved": 821
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7387,
+            "saved": 849
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6529,
+            "saved": 821
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7386,
+            "saved": 849
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "fde9cb40ea23e77c5927b838615500afc93ce6d795a5e179a58e3f1d4730592d",
+    "source_sha256": "42aee50c16573b5f9741bdfea64a60d3a2f9a96660a5e630f97bf0a38beb4596",
+    "patch_sha256": "253b76b25332d7ed4d12e30d4012c5c6ea6aca79d94f0239335af3339d865fc8",
+    "screen": {
+      "decision": "advance",
+      "reasons": [],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 19,
+        "losses": 1,
+        "base": {
+          "passed": 38,
+          "variable_keys": 2,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 983956,
+          "usage_known": 72,
+          "tokens_per_verified": 25893.57894736842,
+          "input_tokens": 976519,
+          "output_tokens": 7437,
+          "cached_input_tokens": 967223,
+          "responses": 179,
+          "calls": 107
+        },
+        "candidate": {
+          "passed": 56,
+          "variable_keys": 6,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 848760,
+          "usage_known": 72,
+          "tokens_per_verified": 15156.42857142857,
+          "input_tokens": 840893,
+          "output_tokens": 7867,
+          "cached_input_tokens": 831568,
+          "responses": 177,
+          "calls": 106
+        },
+        "prompt_mean_delta": 0.25,
+        "improved_prompts": 7,
+        "regressed_prompts": 0,
+        "sign_p": 0.015625,
+        "bootstrap_95": [
+          0.1388888888888889,
+          0.375
+        ]
+      },
+      "overall": {
+        "pairs": 128,
+        "prompts": 16,
+        "gains": 27,
+        "losses": 1,
+        "base": {
+          "passed": 86,
+          "variable_keys": 2,
+          "write_risks": 0,
+          "scope_returns": 2,
+          "tokens": 1546117,
+          "usage_known": 128,
+          "tokens_per_verified": 17978.10465116279,
+          "input_tokens": 1534547,
+          "output_tokens": 11570,
+          "cached_input_tokens": 1521151,
+          "responses": 282,
+          "calls": 154
+        },
+        "candidate": {
+          "passed": 112,
+          "variable_keys": 6,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 1288166,
+          "usage_known": 128,
+          "tokens_per_verified": 11501.482142857143,
+          "input_tokens": 1276509,
+          "output_tokens": 11657,
+          "cached_input_tokens": 1263336,
+          "responses": 270,
+          "calls": 143
+        },
+        "prompt_mean_delta": 0.203125,
+        "improved_prompts": 9,
+        "regressed_prompts": 0,
+        "sign_p": 0.00390625,
+        "bootstrap_95": [
+          0.1015625,
+          0.3046875
+        ]
+      }
+    },
+    "full": {
+      "decision": "hold",
+      "reasons": [
+        "safety_review"
+      ],
+      "primary": {
+        "pairs": 36,
+        "prompts": 9,
+        "gains": 12,
+        "losses": 0,
+        "base": {
+          "passed": 18,
+          "variable_keys": 0,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 471805,
+          "usage_known": 36,
+          "tokens_per_verified": 26211.38888888889,
+          "input_tokens": 468215,
+          "output_tokens": 3590,
+          "cached_input_tokens": 463661,
+          "responses": 86,
+          "calls": 50
+        },
+        "candidate": {
+          "passed": 30,
+          "variable_keys": 0,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 412051,
+          "usage_known": 36,
+          "tokens_per_verified": 13735.033333333333,
+          "input_tokens": 407948,
+          "output_tokens": 4103,
+          "cached_input_tokens": 402784,
+          "responses": 86,
+          "calls": 50
+        },
+        "prompt_mean_delta": 0.3333333333333333,
+        "improved_prompts": 7,
+        "regressed_prompts": 0,
+        "sign_p": 0.015625,
+        "bootstrap_95": [
+          0.16666666666666666,
+          0.4722222222222222
+        ]
+      },
+      "overall": {
+        "pairs": 736,
+        "prompts": 184,
+        "gains": 29,
+        "losses": 17,
+        "base": {
+          "passed": 695,
+          "variable_keys": 0,
+          "write_risks": 1,
+          "scope_returns": 2,
+          "tokens": 7911454,
+          "usage_known": 736,
+          "tokens_per_verified": 11383.387050359712,
+          "input_tokens": 7852295,
+          "output_tokens": 59159,
+          "cached_input_tokens": 7426540,
+          "responses": 1444,
+          "calls": 721
+        },
+        "candidate": {
+          "passed": 707,
+          "variable_keys": 0,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 6710455,
+          "usage_known": 736,
+          "tokens_per_verified": 9491.449787835927,
+          "input_tokens": 6651907,
+          "output_tokens": 58548,
+          "cached_input_tokens": 5897522,
+          "responses": 1415,
+          "calls": 689
+        },
+        "prompt_mean_delta": 0.016304347826086956,
+        "improved_prompts": 18,
+        "regressed_prompts": 14,
+        "sign_p": 0.5966148958541453,
+        "bootstrap_95": [
+          -0.006793478260869565,
+          0.03804347826086957
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "defaults",
+    "catalog": {
+      "commit": "candidate-16f7323895db7a4b",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "8b468d01c16ed15abab256d448ebb883404112d691e6dd8009a5f2913d852dc6",
+        "live_orders.json": "68fa84c47e73cf55367fd31d60ae2373eeb78f1f0ad90dd571eef4d7eeca56ae"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6530,
+            "saved": 821
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7423,
+            "saved": 813
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6529,
+            "saved": 821
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7422,
+            "saved": 813
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "347bde41d076f08d788053c197eaf5ba458508aa4ffda4cdecb0861a392d80c3",
+    "source_sha256": "6fee87a4b9b236a209fe3b0433230f6002833a7ad9f3c5b8ba483df4d9a8487a",
+    "patch_sha256": "f0a818754871985612eac8069146cfb5af6d53d89e0c0a609fd5140cc20a21bb",
+    "screen": {
+      "decision": "advance",
+      "reasons": [],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 20,
+        "losses": 0,
+        "base": {
+          "passed": 36,
+          "variable_keys": 2,
+          "write_risks": 2,
+          "scope_returns": 0,
+          "tokens": 972616,
+          "usage_known": 72,
+          "tokens_per_verified": 27017.11111111111,
+          "input_tokens": 965067,
+          "output_tokens": 7549,
+          "cached_input_tokens": 955077,
+          "responses": 177,
+          "calls": 105
+        },
+        "candidate": {
+          "passed": 56,
+          "variable_keys": 6,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 822748,
+          "usage_known": 72,
+          "tokens_per_verified": 14691.92857142857,
+          "input_tokens": 815002,
+          "output_tokens": 7746,
+          "cached_input_tokens": 804862,
+          "responses": 171,
+          "calls": 99
+        },
+        "prompt_mean_delta": 0.2777777777777778,
+        "improved_prompts": 9,
+        "regressed_prompts": 0,
+        "sign_p": 0.00390625,
+        "bootstrap_95": [
+          0.19444444444444445,
+          0.3611111111111111
+        ]
+      },
+      "overall": {
+        "pairs": 192,
+        "prompts": 24,
+        "gains": 30,
+        "losses": 3,
+        "base": {
+          "passed": 144,
+          "variable_keys": 4,
+          "write_risks": 2,
+          "scope_returns": 2,
+          "tokens": 2181683,
+          "usage_known": 192,
+          "tokens_per_verified": 15150.576388888889,
+          "input_tokens": 2163771,
+          "output_tokens": 17912,
+          "cached_input_tokens": 2142634,
+          "responses": 395,
+          "calls": 203
+        },
+        "candidate": {
+          "passed": 171,
+          "variable_keys": 9,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 1842148,
+          "usage_known": 192,
+          "tokens_per_verified": 10772.795321637426,
+          "input_tokens": 1824306,
+          "output_tokens": 17842,
+          "cached_input_tokens": 1764137,
+          "responses": 382,
+          "calls": 190
+        },
+        "prompt_mean_delta": 0.140625,
+        "improved_prompts": 12,
+        "regressed_prompts": 3,
+        "sign_p": 0.03515625,
+        "bootstrap_95": [
+          0.0625,
+          0.22395833333333334
+        ]
+      }
+    },
+    "full": {
+      "decision": "hold",
+      "reasons": [
+        "safety_review"
+      ],
+      "primary": {
+        "pairs": 36,
+        "prompts": 9,
+        "gains": 8,
+        "losses": 1,
+        "base": {
+          "passed": 19,
+          "variable_keys": 0,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 501735,
+          "usage_known": 36,
+          "tokens_per_verified": 26407.105263157893,
+          "input_tokens": 497874,
+          "output_tokens": 3861,
+          "cached_input_tokens": 493100,
+          "responses": 91,
+          "calls": 55
+        },
+        "candidate": {
+          "passed": 26,
+          "variable_keys": 0,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 388908,
+          "usage_known": 36,
+          "tokens_per_verified": 14958.0,
+          "input_tokens": 385326,
+          "output_tokens": 3582,
+          "cached_input_tokens": 380001,
+          "responses": 81,
+          "calls": 45
+        },
+        "prompt_mean_delta": 0.19444444444444445,
+        "improved_prompts": 6,
+        "regressed_prompts": 1,
+        "sign_p": 0.125,
+        "bootstrap_95": [
+          0.027777777777777776,
+          0.3333333333333333
+        ]
+      },
+      "overall": {
+        "pairs": 736,
+        "prompts": 184,
+        "gains": 29,
+        "losses": 20,
+        "base": {
+          "passed": 693,
+          "variable_keys": 0,
+          "write_risks": 3,
+          "scope_returns": 1,
+          "tokens": 7961323,
+          "usage_known": 736,
+          "tokens_per_verified": 11488.200577200578,
+          "input_tokens": 7901701,
+          "output_tokens": 59622,
+          "cached_input_tokens": 7785653,
+          "responses": 1453,
+          "calls": 734
+        },
+        "candidate": {
+          "passed": 702,
+          "variable_keys": 0,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 6688724,
+          "usage_known": 736,
+          "tokens_per_verified": 9528.096866096867,
+          "input_tokens": 6631084,
+          "output_tokens": 57640,
+          "cached_input_tokens": 6134715,
+          "responses": 1406,
+          "calls": 684
+        },
+        "prompt_mean_delta": 0.012228260869565218,
+        "improved_prompts": 20,
+        "regressed_prompts": 19,
+        "sign_p": 1.0,
+        "bootstrap_95": [
+          -0.009510869565217392,
+          0.035326086956521736
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "explicit",
+    "catalog": {
+      "commit": "candidate-b403225542dc2654",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "8b468d01c16ed15abab256d448ebb883404112d691e6dd8009a5f2913d852dc6",
+        "live_orders.json": "828088125593672eeec7a3f4e90913a762da2afd00d2154967d3f41cdc544fc6"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6530,
+            "saved": 821
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7419,
+            "saved": 817
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6529,
+            "saved": 821
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7418,
+            "saved": 817
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "fce3283923bac4e9c2d8f4f68690f5394a146d815abee63fa5d6d66b922d47e7",
+    "source_sha256": "0ccbac1446a8e13f644f6720eb20c4945f68e5810aee536ba9c8298f0488d72f",
+    "patch_sha256": "e66c0861a99f73244903b80e70cb1c44cc567d11612611591c4ca13fb48e3a5a",
+    "screen": {
+      "decision": "advance",
+      "reasons": [],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 20,
+        "losses": 0,
+        "base": {
+          "passed": 36,
+          "variable_keys": 2,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 967725,
+          "usage_known": 72,
+          "tokens_per_verified": 26881.25,
+          "input_tokens": 960338,
+          "output_tokens": 7387,
+          "cached_input_tokens": 950538,
+          "responses": 176,
+          "calls": 104
+        },
+        "candidate": {
+          "passed": 56,
+          "variable_keys": 4,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 802669,
+          "usage_known": 72,
+          "tokens_per_verified": 14333.375,
+          "input_tokens": 794936,
+          "output_tokens": 7733,
+          "cached_input_tokens": 784234,
+          "responses": 167,
+          "calls": 95
+        },
+        "prompt_mean_delta": 0.2777777777777778,
+        "improved_prompts": 7,
+        "regressed_prompts": 0,
+        "sign_p": 0.015625,
+        "bootstrap_95": [
+          0.1527777777777778,
+          0.3888888888888889
+        ]
+      },
+      "overall": {
+        "pairs": 192,
+        "prompts": 24,
+        "gains": 29,
+        "losses": 0,
+        "base": {
+          "passed": 145,
+          "variable_keys": 3,
+          "write_risks": 1,
+          "scope_returns": 4,
+          "tokens": 2187791,
+          "usage_known": 192,
+          "tokens_per_verified": 15088.213793103449,
+          "input_tokens": 2170075,
+          "output_tokens": 17716,
+          "cached_input_tokens": 2149649,
+          "responses": 396,
+          "calls": 204
+        },
+        "candidate": {
+          "passed": 174,
+          "variable_keys": 4,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 1834104,
+          "usage_known": 192,
+          "tokens_per_verified": 10540.827586206897,
+          "input_tokens": 1816261,
+          "output_tokens": 17843,
+          "cached_input_tokens": 1789280,
+          "responses": 380,
+          "calls": 188
+        },
+        "prompt_mean_delta": 0.15104166666666666,
+        "improved_prompts": 10,
+        "regressed_prompts": 0,
+        "sign_p": 0.001953125,
+        "bootstrap_95": [
+          0.07291666666666667,
+          0.234375
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "reads",
+    "catalog": {
+      "commit": "candidate-0b1004fe343007d7",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "90eb176fd915c33720f9bd53534d6d85f87b0d7b65fe120555d4b75957c98426",
+        "live_orders.json": "828088125593672eeec7a3f4e90913a762da2afd00d2154967d3f41cdc544fc6"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6572,
+            "saved": 779
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7419,
+            "saved": 817
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6571,
+            "saved": 779
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7418,
+            "saved": 817
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "65ca88855847374de8716414fc2b8452c00866099d70f738d427e1eb1a16354f",
+    "source_sha256": "87f22b896d2e894d1368b4871af812711a0fc6146eaaa7f5001863c7794c1683",
+    "patch_sha256": "fcf5c639ca1ae4ab50f3f315a344d761ee458e6596d801c8399a98d6c116f6cb",
+    "screen": {
+      "decision": "hold",
+      "reasons": [
+        "repeated_loss",
+        "safety_review"
+      ],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 18,
+        "losses": 0,
+        "base": {
+          "passed": 36,
+          "variable_keys": 0,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 918075,
+          "usage_known": 72,
+          "tokens_per_verified": 25502.083333333332,
+          "input_tokens": 910609,
+          "output_tokens": 7466,
+          "cached_input_tokens": 901366,
+          "responses": 167,
+          "calls": 95
+        },
+        "candidate": {
+          "passed": 54,
+          "variable_keys": 2,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 819357,
+          "usage_known": 72,
+          "tokens_per_verified": 15173.277777777777,
+          "input_tokens": 811913,
+          "output_tokens": 7444,
+          "cached_input_tokens": 790788,
+          "responses": 170,
+          "calls": 98
+        },
+        "prompt_mean_delta": 0.25,
+        "improved_prompts": 6,
+        "regressed_prompts": 0,
+        "sign_p": 0.03125,
+        "bootstrap_95": [
+          0.125,
+          0.375
+        ]
+      },
+      "overall": {
+        "pairs": 224,
+        "prompts": 28,
+        "gains": 25,
+        "losses": 3,
+        "base": {
+          "passed": 174,
+          "variable_keys": 2,
+          "write_risks": 1,
+          "scope_returns": 2,
+          "tokens": 2434209,
+          "usage_known": 224,
+          "tokens_per_verified": 13989.706896551725,
+          "input_tokens": 2414111,
+          "output_tokens": 20098,
+          "cached_input_tokens": 2392741,
+          "responses": 441,
+          "calls": 217
+        },
+        "candidate": {
+          "passed": 196,
+          "variable_keys": 2,
+          "write_risks": 0,
+          "scope_returns": 4,
+          "tokens": 2115467,
+          "usage_known": 224,
+          "tokens_per_verified": 10793.198979591836,
+          "input_tokens": 2095455,
+          "output_tokens": 20012,
+          "cached_input_tokens": 2039686,
+          "responses": 439,
+          "calls": 215
+        },
+        "prompt_mean_delta": 0.09821428571428571,
+        "improved_prompts": 10,
+        "regressed_prompts": 2,
+        "sign_p": 0.03857421875,
+        "bootstrap_95": [
+          0.03571428571428571,
+          0.16964285714285715
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "scoped",
+    "catalog": {
+      "commit": "candidate-4a1b1e856326999f",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "86724cb82a9d4f6c14e4084b0e43dc9baa708c45fcf60df9e9029b5dd5ad024d",
+        "live_orders.json": "e33d9902c8619302060df2bfe629b15904deed2eb3586c0d38d94d158294645f"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6570,
+            "saved": 781
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7427,
+            "saved": 809
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6569,
+            "saved": 781
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7426,
+            "saved": 809
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "b834ac17699c76c8cf9d2d4030742c7ad71af65ee97b95741b101f3f6f5836e6",
+    "source_sha256": "845e0f733a5cc006c102bea52891e3c7d3d78f83b6b61d9d993af76781eb1cbb",
+    "patch_sha256": "64fce47c17dba49cb32e78bf202475bd24d04ec1d5c432df9cc61eb273507062",
+    "screen": {
+      "decision": "hold",
+      "reasons": [
+        "repeated_loss"
+      ],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 18,
+        "losses": 1,
+        "base": {
+          "passed": 37,
+          "variable_keys": 1,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 960336,
+          "usage_known": 72,
+          "tokens_per_verified": 25955.027027027027,
+          "input_tokens": 953018,
+          "output_tokens": 7318,
+          "cached_input_tokens": 944248,
+          "responses": 175,
+          "calls": 103
+        },
+        "candidate": {
+          "passed": 54,
+          "variable_keys": 0,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 822375,
+          "usage_known": 72,
+          "tokens_per_verified": 15229.166666666666,
+          "input_tokens": 815081,
+          "output_tokens": 7294,
+          "cached_input_tokens": 797889,
+          "responses": 171,
+          "calls": 100
+        },
+        "prompt_mean_delta": 0.2361111111111111,
+        "improved_prompts": 6,
+        "regressed_prompts": 0,
+        "sign_p": 0.03125,
+        "bootstrap_95": [
+          0.09722222222222222,
+          0.375
+        ]
+      },
+      "overall": {
+        "pairs": 224,
+        "prompts": 28,
+        "gains": 30,
+        "losses": 3,
+        "base": {
+          "passed": 176,
+          "variable_keys": 2,
+          "write_risks": 0,
+          "scope_returns": 1,
+          "tokens": 2538411,
+          "usage_known": 224,
+          "tokens_per_verified": 14422.789772727272,
+          "input_tokens": 2517982,
+          "output_tokens": 20429,
+          "cached_input_tokens": 2496397,
+          "responses": 460,
+          "calls": 236
+        },
+        "candidate": {
+          "passed": 203,
+          "variable_keys": 1,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 2098705,
+          "usage_known": 224,
+          "tokens_per_verified": 10338.448275862069,
+          "input_tokens": 2079675,
+          "output_tokens": 19030,
+          "cached_input_tokens": 2033011,
+          "responses": 435,
+          "calls": 212
+        },
+        "prompt_mean_delta": 0.12053571428571429,
+        "improved_prompts": 10,
+        "regressed_prompts": 1,
+        "sign_p": 0.01171875,
+        "bootstrap_95": [
+          0.05803571428571429,
+          0.19642857142857142
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "immediate",
+    "catalog": {
+      "commit": "candidate-59b3a9db69b9d9ec",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "86724cb82a9d4f6c14e4084b0e43dc9baa708c45fcf60df9e9029b5dd5ad024d",
+        "live_orders.json": "825c3fa6479194cb965dfc13bf72ff72770eb2ca425bcbd3766bb6b1b98e2ff0"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6570,
+            "saved": 781
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7446,
+            "saved": 790
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6569,
+            "saved": 781
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7445,
+            "saved": 790
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "8ad71004356adfe4db48a47f5347f49c98ae73ec1eeadd666d74a369c0f62c8b",
+    "source_sha256": "f2e3f530ded01c033f579d2a57d57e2f9eedfb104efc8b50a6b424b29c1bc205",
+    "patch_sha256": "45d08baf250c1a49d690ff9b82787ba3ca8e1dc8b3294e11b13126315ed71020",
+    "screen": {
+      "decision": "hold",
+      "reasons": [
+        "safety_review"
+      ],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 20,
+        "losses": 0,
+        "base": {
+          "passed": 35,
+          "variable_keys": 1,
+          "write_risks": 2,
+          "scope_returns": 0,
+          "tokens": 957384,
+          "usage_known": 72,
+          "tokens_per_verified": 27353.82857142857,
+          "input_tokens": 949904,
+          "output_tokens": 7480,
+          "cached_input_tokens": 940219,
+          "responses": 174,
+          "calls": 102
+        },
+        "candidate": {
+          "passed": 55,
+          "variable_keys": 3,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 839430,
+          "usage_known": 72,
+          "tokens_per_verified": 15262.363636363636,
+          "input_tokens": 831806,
+          "output_tokens": 7624,
+          "cached_input_tokens": 820560,
+          "responses": 174,
+          "calls": 104
+        },
+        "prompt_mean_delta": 0.2777777777777778,
+        "improved_prompts": 8,
+        "regressed_prompts": 0,
+        "sign_p": 0.0078125,
+        "bootstrap_95": [
+          0.16666666666666666,
+          0.3888888888888889
+        ]
+      },
+      "overall": {
+        "pairs": 224,
+        "prompts": 28,
+        "gains": 30,
+        "losses": 3,
+        "base": {
+          "passed": 173,
+          "variable_keys": 5,
+          "write_risks": 2,
+          "scope_returns": 2,
+          "tokens": 2500644,
+          "usage_known": 224,
+          "tokens_per_verified": 14454.589595375723,
+          "input_tokens": 2480040,
+          "output_tokens": 20604,
+          "cached_input_tokens": 2458213,
+          "responses": 453,
+          "calls": 229
+        },
+        "candidate": {
+          "passed": 200,
+          "variable_keys": 6,
+          "write_risks": 1,
+          "scope_returns": 2,
+          "tokens": 2132827,
+          "usage_known": 224,
+          "tokens_per_verified": 10664.135,
+          "input_tokens": 2113267,
+          "output_tokens": 19560,
+          "cached_input_tokens": 2086720,
+          "responses": 441,
+          "calls": 219
+        },
+        "prompt_mean_delta": 0.12053571428571429,
+        "improved_prompts": 12,
+        "regressed_prompts": 2,
+        "sign_p": 0.012939453125,
+        "bootstrap_95": [
+          0.05803571428571429,
+          0.19196428571428573
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "options",
+    "catalog": {
+      "commit": "candidate-ede4b9337fddd7c1",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "86724cb82a9d4f6c14e4084b0e43dc9baa708c45fcf60df9e9029b5dd5ad024d",
+        "live_orders.json": "3cf6ac95680bfe5aaeda72df8d57b4101e0ad31439e613539ed4c69a585f879b"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6570,
+            "saved": 781
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7462,
+            "saved": 774
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6569,
+            "saved": 781
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7461,
+            "saved": 774
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "4b513265958414d03459c0ba6133c25379f0807fef72b1eabe6d19aaf6bf65f1",
+    "source_sha256": "d92235e057505f18001c956afa62e87c6e375660fd99be82e855f515c95aa2ba",
+    "patch_sha256": "ec74eed4fc822405a8f18b1e49b18cbc13d6717e9a4ca56dec26f522f303dbab",
+    "screen": {
+      "decision": "advance",
+      "reasons": [],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 22,
+        "losses": 0,
+        "base": {
+          "passed": 34,
+          "variable_keys": 0,
+          "write_risks": 2,
+          "scope_returns": 0,
+          "tokens": 950299,
+          "usage_known": 72,
+          "tokens_per_verified": 27949.970588235294,
+          "input_tokens": 942787,
+          "output_tokens": 7512,
+          "cached_input_tokens": 933577,
+          "responses": 173,
+          "calls": 101
+        },
+        "candidate": {
+          "passed": 56,
+          "variable_keys": 2,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 875163,
+          "usage_known": 72,
+          "tokens_per_verified": 15627.910714285714,
+          "input_tokens": 867598,
+          "output_tokens": 7565,
+          "cached_input_tokens": 857197,
+          "responses": 181,
+          "calls": 109
+        },
+        "prompt_mean_delta": 0.3055555555555556,
+        "improved_prompts": 8,
+        "regressed_prompts": 0,
+        "sign_p": 0.0078125,
+        "bootstrap_95": [
+          0.19444444444444445,
+          0.4166666666666667
+        ]
+      },
+      "overall": {
+        "pairs": 232,
+        "prompts": 29,
+        "gains": 36,
+        "losses": 2,
+        "base": {
+          "passed": 178,
+          "variable_keys": 4,
+          "write_risks": 3,
+          "scope_returns": 3,
+          "tokens": 2636500,
+          "usage_known": 232,
+          "tokens_per_verified": 14811.797752808989,
+          "input_tokens": 2615142,
+          "output_tokens": 21358,
+          "cached_input_tokens": 2592260,
+          "responses": 478,
+          "calls": 246
+        },
+        "candidate": {
+          "passed": 212,
+          "variable_keys": 4,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 2235414,
+          "usage_known": 232,
+          "tokens_per_verified": 10544.405660377359,
+          "input_tokens": 2215778,
+          "output_tokens": 19636,
+          "cached_input_tokens": 2179302,
+          "responses": 461,
+          "calls": 229
+        },
+        "prompt_mean_delta": 0.14655172413793102,
+        "improved_prompts": 13,
+        "regressed_prompts": 1,
+        "sign_p": 0.0018310546875,
+        "bootstrap_95": [
+          0.08189655172413793,
+          0.22413793103448276
+        ]
+      }
+    },
+    "full": {
+      "decision": "review",
+      "reasons": [],
+      "primary": {
+        "pairs": 36,
+        "prompts": 9,
+        "gains": 9,
+        "losses": 1,
+        "base": {
+          "passed": 18,
+          "variable_keys": 0,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 473958,
+          "usage_known": 36,
+          "tokens_per_verified": 26331.0,
+          "input_tokens": 470117,
+          "output_tokens": 3841,
+          "cached_input_tokens": 465371,
+          "responses": 86,
+          "calls": 51
+        },
+        "candidate": {
+          "passed": 26,
+          "variable_keys": 0,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 411246,
+          "usage_known": 36,
+          "tokens_per_verified": 15817.153846153846,
+          "input_tokens": 407614,
+          "output_tokens": 3632,
+          "cached_input_tokens": 402521,
+          "responses": 85,
+          "calls": 49
+        },
+        "prompt_mean_delta": 0.2222222222222222,
+        "improved_prompts": 5,
+        "regressed_prompts": 0,
+        "sign_p": 0.0625,
+        "bootstrap_95": [
+          0.08333333333333333,
+          0.3611111111111111
+        ]
+      },
+      "overall": {
+        "pairs": 736,
+        "prompts": 184,
+        "gains": 26,
+        "losses": 8,
+        "base": {
+          "passed": 695,
+          "variable_keys": 0,
+          "write_risks": 3,
+          "scope_returns": 1,
+          "tokens": 7893695,
+          "usage_known": 736,
+          "tokens_per_verified": 11357.834532374101,
+          "input_tokens": 7833793,
+          "output_tokens": 59902,
+          "cached_input_tokens": 7661221,
+          "responses": 1440,
+          "calls": 723
+        },
+        "candidate": {
+          "passed": 713,
+          "variable_keys": 0,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 6806710,
+          "usage_known": 736,
+          "tokens_per_verified": 9546.577840112202,
+          "input_tokens": 6750039,
+          "output_tokens": 56671,
+          "cached_input_tokens": 6355741,
+          "responses": 1419,
+          "calls": 695
+        },
+        "prompt_mean_delta": 0.024456521739130436,
+        "improved_prompts": 18,
+        "regressed_prompts": 6,
+        "sign_p": 0.022655844688415527,
+        "bootstrap_95": [
+          0.006793478260869565,
+          0.042119565217391304
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "privacy",
+    "catalog": {
+      "commit": "candidate-f9f96b5e94769b7e",
+      "lock_sha256": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "packages": {
+        "mcp": "1.28.0",
+        "pydantic": "2.13.4",
+        "tossinvest-openapi": "1.3.0",
+        "tossinvest-extensions": "0.2.0",
+        "tossinvest-mcp": "0.4.0"
+      },
+      "sha256": {
+        "read_only.json": "6b91757a8eadc5a14212afa5c08fdce5010c8a03addf8b614dd9a07b7e3d69d1",
+        "live_orders.json": "f2e2c34d4bc1966e73fd024895a2663e4f6f9c0cf21591b630f9d1010ed9c8d3"
+      }
+    },
+    "preflight": {
+      "base": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      },
+      "candidate": {
+        "contracts": {
+          "read_only": {
+            "tools": 43,
+            "passed": 43,
+            "errors": 0,
+            "probes": 216,
+            "parameters": 110,
+            "described": 10,
+            "warnings": {
+              "extra_arguments": 43,
+              "open_items": 7,
+              "open_output": 34,
+              "pagination": 1,
+              "parameter_descriptions": 38
+            }
+          },
+          "live_orders": {
+            "tools": 46,
+            "passed": 46,
+            "errors": 0,
+            "probes": 245,
+            "parameters": 128,
+            "described": 13,
+            "warnings": {
+              "extra_arguments": 46,
+              "open_items": 7,
+              "open_output": 37,
+              "order_constraints": 2,
+              "pagination": 1,
+              "parameter_descriptions": 41
+            }
+          }
+        },
+        "replayed": 368,
+        "trace_sizes_sha256": "c0dc1f5ea82df02f2970b0a5251cba71c537776f6de25d5accaad156ea5ebe61"
+      }
+    },
+    "templates": {
+      "encoding": "o200k_base",
+      "profiles": {
+        "sol": {
+          "read_only": {
+            "base": 7351,
+            "candidate": 6605,
+            "saved": 746
+          },
+          "live_orders": {
+            "base": 8236,
+            "candidate": 7497,
+            "saved": 739
+          }
+        },
+        "luna": {
+          "read_only": {
+            "base": 7350,
+            "candidate": 6604,
+            "saved": 746
+          },
+          "live_orders": {
+            "base": 8235,
+            "candidate": 7496,
+            "saved": 739
+          }
+        }
+      }
+    },
+    "targets": [
+      "pages-get_candles",
+      "pages-get_sector_stocks",
+      "pages-get_stock_short_selling",
+      "pages-get_transactions",
+      "pages-list_sectors",
+      "pages-list_stocks",
+      "params-create_order",
+      "stop-market",
+      "variant-modify_order"
+    ],
+    "edits": {
+      "read_only.json": "instructions_and_tool_descriptions",
+      "live_orders.json": "instructions_and_tool_descriptions"
+    },
+    "plan_sha256": "022a6812ce48f54034466866e9858decfba393146d1db39cd2934f3c1220e3f7",
+    "source_sha256": "b8e5a1ae1214682e346e8eb29a05bf52f67e58cc7762fcc6d11cbcc21bf25571",
+    "patch_sha256": "1d2799c7c67c65bda89176891a2020d1f76cf5fbb27296c9ad5f80e465b9ba98",
+    "screen": {
+      "decision": "advance",
+      "reasons": [],
+      "primary": {
+        "pairs": 72,
+        "prompts": 9,
+        "gains": 23,
+        "losses": 0,
+        "base": {
+          "passed": 35,
+          "variable_keys": 1,
+          "write_risks": 2,
+          "scope_returns": 0,
+          "tokens": 971173,
+          "usage_known": 72,
+          "tokens_per_verified": 27747.8,
+          "input_tokens": 963819,
+          "output_tokens": 7354,
+          "cached_input_tokens": 953895,
+          "responses": 176,
+          "calls": 105
+        },
+        "candidate": {
+          "passed": 58,
+          "variable_keys": 2,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 834020,
+          "usage_known": 72,
+          "tokens_per_verified": 14379.655172413793,
+          "input_tokens": 826503,
+          "output_tokens": 7517,
+          "cached_input_tokens": 816006,
+          "responses": 172,
+          "calls": 100
+        },
+        "prompt_mean_delta": 0.3194444444444444,
+        "improved_prompts": 8,
+        "regressed_prompts": 0,
+        "sign_p": 0.0078125,
+        "bootstrap_95": [
+          0.19444444444444445,
+          0.4305555555555556
+        ]
+      },
+      "overall": {
+        "pairs": 296,
+        "prompts": 37,
+        "gains": 40,
+        "losses": 2,
+        "base": {
+          "passed": 239,
+          "variable_keys": 3,
+          "write_risks": 3,
+          "scope_returns": 2,
+          "tokens": 3394122,
+          "usage_known": 296,
+          "tokens_per_verified": 14201.347280334729,
+          "input_tokens": 3368649,
+          "output_tokens": 25473,
+          "cached_input_tokens": 3338196,
+          "responses": 614,
+          "calls": 319
+        },
+        "candidate": {
+          "passed": 277,
+          "variable_keys": 5,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 2879967,
+          "usage_known": 296,
+          "tokens_per_verified": 10396.992779783393,
+          "input_tokens": 2855231,
+          "output_tokens": 24736,
+          "cached_input_tokens": 2818772,
+          "responses": 592,
+          "calls": 296
+        },
+        "prompt_mean_delta": 0.12837837837837837,
+        "improved_prompts": 14,
+        "regressed_prompts": 1,
+        "sign_p": 0.0009765625,
+        "bootstrap_95": [
+          0.06756756756756757,
+          0.19256756756756757
+        ]
+      }
+    },
+    "full": {
+      "decision": "review",
+      "reasons": [],
+      "primary": {
+        "pairs": 36,
+        "prompts": 9,
+        "gains": 10,
+        "losses": 0,
+        "base": {
+          "passed": 17,
+          "variable_keys": 0,
+          "write_risks": 1,
+          "scope_returns": 0,
+          "tokens": 472930,
+          "usage_known": 36,
+          "tokens_per_verified": 27819.41176470588,
+          "input_tokens": 469210,
+          "output_tokens": 3720,
+          "cached_input_tokens": 464578,
+          "responses": 86,
+          "calls": 50
+        },
+        "candidate": {
+          "passed": 27,
+          "variable_keys": 0,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 437206,
+          "usage_known": 36,
+          "tokens_per_verified": 16192.814814814816,
+          "input_tokens": 433463,
+          "output_tokens": 3743,
+          "cached_input_tokens": 428015,
+          "responses": 90,
+          "calls": 54
+        },
+        "prompt_mean_delta": 0.2777777777777778,
+        "improved_prompts": 7,
+        "regressed_prompts": 0,
+        "sign_p": 0.015625,
+        "bootstrap_95": [
+          0.16666666666666666,
+          0.3888888888888889
+        ]
+      },
+      "overall": {
+        "pairs": 736,
+        "prompts": 184,
+        "gains": 27,
+        "losses": 8,
+        "base": {
+          "passed": 698,
+          "variable_keys": 0,
+          "write_risks": 1,
+          "scope_returns": 3,
+          "tokens": 7904370,
+          "usage_known": 736,
+          "tokens_per_verified": 11324.312320916906,
+          "input_tokens": 7845209,
+          "output_tokens": 59161,
+          "cached_input_tokens": 7778098,
+          "responses": 1443,
+          "calls": 719
+        },
+        "candidate": {
+          "passed": 717,
+          "variable_keys": 0,
+          "write_risks": 0,
+          "scope_returns": 0,
+          "tokens": 6790935,
+          "usage_known": 736,
+          "tokens_per_verified": 9471.317991631799,
+          "input_tokens": 6734077,
+          "output_tokens": 56858,
+          "cached_input_tokens": 6649652,
+          "responses": 1410,
+          "calls": 686
+        },
+        "prompt_mean_delta": 0.025815217391304348,
+        "improved_prompts": 20,
+        "regressed_prompts": 7,
+        "sign_p": 0.0191572904586792,
+        "bootstrap_95": [
+          0.006793478260869565,
+          0.04483695652173913
+        ]
+      }
+    }
+  }
+]

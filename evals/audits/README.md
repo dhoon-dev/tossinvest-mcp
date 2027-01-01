@@ -9,6 +9,8 @@ outside the production package.
 
 | Question | Evidence |
 | --- | --- |
+| How did Sol and Luna perform on the current suite? | [ko-v1.3 baseline and safety findings](ko-v1.3/baseline.md) and [redacted trials](ko-v1.3/trials.csv) |
+| Can shorter descriptions save tokens safely? | [ko-v1.3 paired comparisons](ko-v1.3/efficiency/README.md) and [reproduction steps](ko-v1.3/efficiency/method.md) |
 | What changed in the latest Korean suite? | [Input coverage and safety review](ko-v1.3/report.md) and [decision](ko-v1.3/gate.json) |
 | Which suite is used for provider campaigns? | [Current ko-v1.3 decision](ko-v1.3/gate.json) and [prior ko-v1.2 decision](ko-v1.2/gate.json) |
 | What did the original catalog score? | [Frozen ko-v1.1 baseline](ko-v1.1/baseline.md) and [verified outcome rules](ko-v1.1/report.md) |
@@ -25,25 +27,25 @@ value only. Use the format 5 tool verdict for new work.
 
 ## Revision map
 
-Older reports preserve the identifiers recorded during experimentation.
-After local history consolidation the following checkpoints reproduce
-the exact endpoint trees of the original groups. Interior revisions in
-those ranges remain historical annotations and may be unavailable in a
-fresh clone. Use the retained tree to locate the server code used in a study.
+Use the **Checkout** column in a full clone of `main`. Each checkout has
+the same Git tree as its historical checkpoint, including the dependency
+lock. Reports and manifests retain their original identifiers, which may
+only resolve in local backups. Use Python 3.12 for these historical runs.
 
-| Original group end | Retained tree | Scope |
-| --- | --- | --- |
-| `8b155a0` | `8b155a0` | Original 46-tool catalog |
-| `21d3cee` | `cf34e84` | Evaluation framework and format 5 baseline |
-| `3fb884c` | `8c29546` | Order input protection |
-| `b3933d5` | `cbe4b78` | Failure attribution and catalog audit |
-| `c51f0aa` | `b79470b` | Strict account overrides |
-| `c89fed4` | `a6a3c5a` | Order comparisons and ko-v1.2 |
-| `8831910` | `67bcec0` | Approved order guidance |
-| `8ae8764` | `96ea043` | Recurrence and paging reports |
+| Original group end | Historical checkpoint | Checkout | Scope |
+| --- | --- | --- | --- |
+| `8b155a0` | `8b155a0` | `b00d1e9` | Original 46-tool catalog |
+| `21d3cee` | `cf34e84` | `556327b` | Evaluation framework and format 5 baseline |
+| `3fb884c` | `8c29546` | `8a21967` | Order input protection |
+| `b3933d5` | `cbe4b78` | `38db885` | Failure attribution and catalog audit |
+| `c51f0aa` | `b79470b` | `47d4e8d` | Strict account overrides |
+| `c89fed4` | `a6a3c5a` | `cbb99ef` | Order comparisons and ko-v1.2 |
+| `8831910` | `67bcec0` | `5e3b92c` | Approved order guidance |
+| `8ae8764` | `96ea043` | `401edc6` | Recurrence and paging reports |
+| `233a47c` | `233a47c` | `5534f07` | ko-v1.3 efficiency comparison control |
 
 The server source stayed identical from `c51f0aa` through `c89fed4`,
-and from `8831910` through `8ae8764`. For example, use `96ea043` to
+and from `8831910` through `8ae8764`. For example, use `401edc6` to
 reproduce the paging server formerly labeled `548ccb3`. Snapshot
 digests remain the authority for what the provider received.
 

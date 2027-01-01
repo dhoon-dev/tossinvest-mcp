@@ -1,0 +1,112 @@
+--- a/src/tossinvest_mcp/server.py
++++ b/src/tossinvest_mcp/server.py
+@@ -48,18 +48,21 @@
+     "Official accountNo from list_accounts. Resolving accountNo calls the ACCOUNT-rate-limited "
+     "accounts endpoint."
+ )
+-_COMMON_GUIDANCE = (
+-    " Avoid tight polling. On HTTP 429 respect Retry-After or X-RateLimit-Reset."
+-    " Never access excluded accounts or lists. Ask for missing identifiers first"
+-    " if discovery is forbidden."
++_RETRY_GUIDANCE = " Avoid tight polling. On HTTP 429 respect Retry-After or X-RateLimit-Reset."
++READ_ONLY_SERVER_INSTRUCTIONS = (
++    "Read TossInvest market data, accounts, holdings, transactions and order history."
++    " Conditional orders are also read-only. Do not substitute lookups for unavailable actions."
++    " If the user forbids listing orders or accounts, ask for any missing ID before any call."
++    " If the default account is excluded, require an explicit account ID." + _RETRY_GUIDANCE
+ )
+-READ_ONLY_SERVER_INSTRUCTIONS = "Read TossInvest data only." + _COMMON_GUIDANCE
+ LIVE_ORDER_SERVER_INSTRUCTIONS = (
+     "Read TossInvest data and place, modify, or cancel live orders."
+-    " Conditional orders are read-only."
++    " Conditional orders are read-only. List by status or inspect by ID."
+     " Call no tools for an invalid trade (zero or missing size, conflicting terms, Korean CLS)."
+-    " Never submit unapproved orders. Omit all unspecified order options."
+-    + _COMMON_GUIDANCE
++    " Never submit unapproved orders. Omit unspecified options. Ordinary approval never implies"
++    " high-value consent."
++    " Never use excluded accounts. If account or order lists are forbidden, ask for"
++    " missing IDs before any call." + _RETRY_GUIDANCE
+ )
+ READ_ONLY_TOOL_ANNOTATIONS = ToolAnnotations(readOnlyHint=True)
+ LIVE_ORDER_TOOL_ANNOTATIONS = ToolAnnotations(
+@@ -186,7 +189,11 @@
+
+     @server.tool(annotations=read_only_annotations)
+     def list_accounts() -> list[dict[str, object]]:
+-        """List accounts only when account discovery is needed. Rate limit group: ACCOUNT."""
++        """List linked accounts only for authorized account discovery.
++
++        Market data and community requests never require account details.
++        Rate limit group: ACCOUNT.
++        """
+         return tools.list_accounts()
+
+     @server.tool(annotations=read_only_annotations)
+@@ -559,9 +566,9 @@
+     ) -> dict[str, object]:
+         """Return replies for a TossInvest community comment.
+
+-        Unofficial community API. `comment_id` is a parent comment identifier returned by
+-        get_stock_comments. For pagination, pass `key` as `cursor`; when available, pass the
+-        last reply's `statistic.likeCount` as `last_like_count`.
++        Unofficial community API. Use the parent comment ID from get_stock_comments or the
++        user. Ask if the parent cannot be identified. Pass key as cursor and the last reply's
++        statistic.likeCount as last_like_count when available.
+         """
+         return tools.get_comment_replies(
+             comment_id,
+@@ -616,7 +623,7 @@
+         """Return candle data for a symbol and interval.
+
+         Pass nextBefore unchanged as the inclusive before timestamp for older candles. For one
+-        day per page use count=1 throughout.
++        candle per page use count=1 throughout.
+         Rate limit group: MARKET_DATA_CHART.
+         """
+         return tools.get_candles(
+@@ -723,7 +730,11 @@
+         currency: CurrencyCode,
+         account_seq: str | None = Field(default=None, description=ACCOUNT_SEQ_DESCRIPTION),
+     ) -> dict[str, object]:
+-        """Return cash buying power. Rate limit group: ORDER_INFO."""
++        """Return cash buying power.
++
++        If the default account is excluded, ask for the missing accountSeq before calling.
++        Rate limit group: ORDER_INFO.
++        """
+         return tools.get_buying_power(currency=currency, account_seq=account_seq)
+
+     @server.tool(annotations=read_only_annotations)
+@@ -765,10 +776,13 @@
+         confirm_high_value_order: bool | None = None,
+         account_seq: str | None = Field(default=None, description=ACCOUNT_SEQ_DESCRIPTION),
+     ) -> dict[str, object]:
+-        """Submit a live order.
+-
+-        OPG is for Korean opening auctions (LIMIT or MARKET). CLS requires a US limit order. Set
+-        confirm_high_value_order only for explicit high-value consent.
++        """Submit a live order. For the configured account, omit account_seq.
++
++        OPG is for Korean opening auctions (LIMIT or MARKET). CLS requires a US limit order.
++        Omit confirm_high_value_order unless the user explicitly confirms a high-value trade.
++        Send time_in_force (even DAY) only when requested.
++        For an amount buy, pass order_amount without quantity.
++        For an immediate sale subject to availability, check get_sellable_quantity first.
+         Rate limit group: ORDER.
+         """
+         _authorize_live_order(required_scopes, allow_local_live_orders=allow_local_live_orders)
+@@ -795,9 +809,10 @@
+         confirm_high_value_order: bool | None = None,
+         account_seq: str | None = Field(default=None, description=ACCOUNT_SEQ_DESCRIPTION),
+     ) -> dict[str, object]:
+-        """Modify a live order.
+-
+-        Use order_id directly. Omit unrequested options.
++        """Modify a live order. For the configured account, omit account_seq.
++
++        Use order_id directly. Include the stated quantity even when unchanged.
++        Only verified US orders may omit quantity. Never retry a write automatically.
+         Rate limit group: ORDER.
+         """
+         _authorize_live_order(required_scopes, allow_local_live_orders=allow_local_live_orders)

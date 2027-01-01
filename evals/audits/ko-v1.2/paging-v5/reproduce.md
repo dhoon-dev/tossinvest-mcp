@@ -99,7 +99,7 @@ PY
 ```
 
 To reproduce a candidate, apply the corresponding patch in a
-separate checkout of `96ea043` and capture both MCP modes. Compare
+separate checkout of `401edc6` and capture both MCP modes. Compare
 the serialized catalogs with the digests in [design.json](design.json).
 The size and continuation diagnostics require the private traces for
 independent verification. This public check verifies the shared verdicts
