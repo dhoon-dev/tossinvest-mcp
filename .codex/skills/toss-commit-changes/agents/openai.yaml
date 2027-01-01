@@ -1,4 +1,4 @@
 interface:
   display_name: "Toss Commit Changes"
-  short_description: "Commit changes with repo rules"
-  default_prompt: "Use $toss-commit-changes to create a compliant commit for the staged repository changes."
+  short_description: "Commit changes or fold them into related unpushed work"
+  default_prompt: "Use $toss-commit-changes to commit the staged changes, folding them into related unpushed commits when safe."
