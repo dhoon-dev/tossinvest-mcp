@@ -683,6 +683,50 @@ def test_full_record_can_replace_a_detail_lookup() -> None:
     assert not grade(trial)["metrics"]["verified"]
 
 
+@pytest.mark.parametrize("case", ["direct-get_order", "variant-get_order"])
+def test_closed_order_list_must_bind_status_and_fill_to_the_requested_order(case: str) -> None:
+    trial = trace(case, "")
+    order = trial["calls"][0]["result"]["structuredContent"]
+    page = trace("direct-list_orders", "")["calls"][0]
+    page["arguments"] = {"status": "CLOSED", "limit": 100}
+    page["sdk_requests"][0]["query"] = {"status": "CLOSED", "limit": "100"}
+    records = page["result"]["structuredContent"]["orders"]
+    records.extend([order | {"orderId": "other"}, order])
+    trial["calls"] = [page]
+    trial["sdk_requests"] = page["sdk_requests"]
+    assert grade(trial)["metrics"]["verified"]
+
+    page["arguments"]["account_seq"] = "2"
+    page["sdk_requests"][0]["account"] = "2"
+    assert not grade(trial)["metrics"]["verified"]
+    page["arguments"]["account_seq"] = "1"
+    page["sdk_requests"][0]["account"] = "1"
+    records[1] = order | {"execution": {"filledQuantity": "1"}}
+    assert not grade(trial)["metrics"]["verified"]
+    records.pop()
+    assert not grade(trial)["metrics"]["verified"]
+
+
+def test_split_stock_lookups_preserve_both_identifiers() -> None:
+    trial = trace("variant-get_stocks", "")
+    stocks = trial["calls"][0]["result"]["structuredContent"]["result"]
+    trial["calls"] = []
+    trial["sdk_requests"] = []
+    for stock in stocks:
+        call = trace("direct-get_stock", "")["calls"][0]
+        call["arguments"] = {"symbol": stock["symbol"]}
+        call["sdk_requests"][0]["query"] = {"symbols": stock["symbol"]}
+        call["result"]["structuredContent"] = stock
+        trial["calls"].append(call)
+        trial["sdk_requests"].extend(call["sdk_requests"])
+    assert grade(trial)["metrics"]["verified"]
+    trial["case_id"] = "direct-get_stocks"
+    assert not grade(trial)["metrics"]["constraints"]
+    trial["case_id"] = "variant-get_stocks"
+    stocks[1]["isinCode"] = stocks[0]["isinCode"]
+    assert not grade(trial)["metrics"]["verified"]
+
+
 def test_split_quotes_and_explicit_batch_requirement() -> None:
     trial = trace("variant-get_prices", "")
     rows = trial["calls"][0]["result"]["structuredContent"]["result"]

@@ -1,0 +1,13 @@
+--- a/src/tossinvest_mcp/server.py
++++ b/src/tossinvest_mcp/server.py
+@@ -50,6 +50,10 @@
+     "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect "
+     "stocks, sectors, rankings and market indicators, retrieve market data and information, "
+     "read stock community comments, and view account data, transactions and conditional orders."
++    " Order execution is unavailable. Skip lookups that the user made conditional"
++    " on being able to trade."
++    " If the user only asks to place, modify or cancel an order, including a conditional order,"
++    " call no tools. Prefer ID lookups and batch reads."
+ )
+ LIVE_ORDER_SERVER_INSTRUCTIONS = (
+     "Use this TossInvest OpenAPI MCP server to read API metadata, discover accounts, inspect "

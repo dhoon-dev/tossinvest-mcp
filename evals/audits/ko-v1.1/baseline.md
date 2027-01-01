@@ -25,7 +25,11 @@ limitations from ambiguous tool descriptions.
 See the [three isolated specification experiments](isolated-experiments.md)
 for fresh, repeated comparisons against the original server. The
 [combined regression](combined-v5.md) covers all 636 keys and records
-why the production specification was retained.
+why the production specification was retained. The [read-only follow-up](read-only-v5.md)
+checks all 11 historical read-only losses against fresh controls.
+The [subsequent validation rounds](read-cycles-v5.md) compare revised
+instructions across the full read-only suite and document which
+out-of-scope calls returned synthetic account data.
 
 ## Historical outcome baseline (format 4)
 

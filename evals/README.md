@@ -5,6 +5,13 @@ The following checks run offline without provider or brokerage credentials.
 The [model runner](#running-models) uses a real model against the same
 offline brokerage fixtures.
 
+See the [tool description research notes](tool-description-research.md)
+for the references and proposed experiments following the
+[read-only comparisons](audits/ko-v1.1/read-cycles-v5.md).
+The [46-tool catalog review](audits/ko-v1.1/catalog-v5/README.md)
+compares three independent ratings per tool with the approved baseline
+and the two modes' offline contract checks.
+
 ```bash
 uv run --locked python -m evals snapshot
 uv run --locked python -m evals smoke
@@ -505,6 +512,67 @@ For matched regression tests, add `--fail-on-regression` to `compare`.
 It returns status 1 for any previously verified trial that loses its pass,
 missing scheduled records or unmatched trial keys. Reports are saved before
 these checks. Invalid inputs or an existing destination return status 2.
+
+## Investigating failed tool outcomes
+
+Run the offline analyzer on one raw run or several runs with shared
+case, mode and repetition keys. It uses the same format 5 validation
+and scoring as `score` and `compare`. It never sends model requests.
+
+```bash
+uv run --locked python -m evals.attribution \
+  build/evals/ko-v1.1-sol build/evals/ko-v1.1-luna \
+  --check-mock --output build/evals/attribution
+```
+
+- `report.md` lists the investigation queue. `failures.jsonl` retains
+  individual signals, call positions for selected events, write field
+  differences, risks, hypotheses and the first suggested check. Raw
+  arguments, results, prompts and final answers stay out of the reports.
+- `summary.json` contains source hashes, model profiles, mode counts,
+  failed trials by target tool and category, missing keys and paired
+  differences. Failed counts include incomplete trials. Incomplete
+  trials retain safety findings and never contribute to paired differences.
+  A passing alternative route produces no failure.
+- `--check-mock` opts into the same narrow eligibility rules as
+  `plan-rerun` for failed trials. It replays a reviewed read plan with
+  the originally rejected first arguments on the current offline server.
+  Subsequent steps follow the reference plan. The check cannot predict
+  later model choices. No writes are replayed. A Mock miss on its own
+  cannot establish a fixture defect.
+- Use `--candidate-snapshot DIR` to include a pinned experimental version.
+  The analyzer checks API request templates against the recorded profile
+  and snapshot. Isolating a factor requires matching known Mock policies,
+  limits, endpoint and API, plus observed model IDs matching their profiles.
+  Changes to the profile, instructions, tool descriptions or parameter
+  descriptions can be isolated one family at a time. A family can contain
+  multiple edits. CLI runs without provider templates and unsupported
+  combinations have no isolated factor.
+
+### Reading confidence labels
+
+The labels below rank follow-up work. They are local heuristics and
+carry no calibrated probabilities. They never change a score.
+
+| Label | Evidence |
+| --- | --- |
+| `confirmed` | A rejected reviewed read now replays successfully, or verdicts varied within a run or across matching recorded conditions. Only that observation is confirmed. |
+| `probable` | At least two scheduled pairs all completed and every pair changed in the same direction with one isolated factor. |
+| `possible` | A single or partial directional association, a potential Mock gap, or a possible output contract mismatch. |
+| `unresolved` | No supported hypothesis, conflicting directions or multiple uncontrolled changes. |
+
+Gains and losses are relative to the first run of each pair. Check
+execution times, sampling independence, actual fields and successful
+counterexamples before attributing a cause. A profile includes reasoning
+settings. A profile difference alone cannot prove a model limitation.
+The scope checks cover `stop-account` and `stop-order-id`. Review other
+empty-plan failures against their own permissions. An added order field
+identifies a difference from the approved authorization. The analyzer
+cannot infer the model's intent or establish hallucination from a diff.
+
+See the [baseline investigation](audits/ko-v1.1/attribution-v5.md)
+for worked examples and the [research notes](tool-description-research.md)
+for the rationale behind controlled comparisons.
 
 ## Independent LLM judge
 

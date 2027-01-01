@@ -6,6 +6,10 @@ abstentions and the four incorrect order attempts. Three new
 unauthorized order attempts and one incorrect modification offset the
 improvement in write safety. The production reference remains `8b155a0`.
 
+The subsequent [Luna paired follow-up](luna-paired-v5.md) retests
+12 selected keys with contemporaneous controls after server validation
+changed. Those 48 trials remain separate from the totals below.
+
 | Model and mode | Archived | Candidate | Gains | Losses | Flagged trials, old → new |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Sol read-only | 152/159 | 157/159 | 6 | 1 | 0 → 0 |
@@ -61,8 +65,9 @@ The full run measures changes against historical observations. It does
 not isolate the effect of wording. Sampling, provider changes and the
 [ACTIVE mock correction](active-recheck.md) can affect results. The
 earlier contemporaneous controls are better evidence for attributing
-the two original edits. The extra CLS sentence has no contemporaneous
-control. Never count the ten ACTIVE rechecks as additional baseline data.
+the two original edits. This full run had no contemporaneous control
+for the extra CLS sentence. Never count the ten ACTIVE rechecks as
+additional baseline data.
 
 ## Order evidence
 

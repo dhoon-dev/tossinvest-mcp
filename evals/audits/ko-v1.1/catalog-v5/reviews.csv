@@ -1,0 +1,139 @@
+tool,reviewer,purpose,usage,limitations,parameters,balance,length,note
+get_supported_openapi_version,A,5,3,2,NA,5,2,"The SDK release pins the version, but the description leaves the contrast with a remote lookup implicit."
+get_supported_openapi_version,B,5,3,2,NA,5,2,"SDK scope is clear, but the contrast with the latest published version is implicit."
+get_supported_openapi_version,C,5,3,2,NA,5,2,The SDK release anchors the version clearly. The latest published version is a separate lookup.
+get_latest_openapi_version,A,5,3,3,NA,5,3,The remote path and lack of OAuth distinguish the latest version from SDK support.
+get_latest_openapi_version,B,5,3,3,NA,5,3,"The source and OAuth behavior are explicit, though SDK compatibility is left open."
+get_latest_openapi_version,C,5,3,3,NA,5,3,The endpoint and authentication behavior are explicit. A compatibility comparison needs the SDK version too.
+list_accounts,A,4,4,2,NA,5,2,"Discovery is explicitly restricted, but the account identifiers returned are unnamed."
+list_accounts,B,4,4,3,NA,5,2,"Discovery is conditional, but the description omits the identifiers a caller will receive."
+list_accounts,C,3,4,3,NA,5,2,Discovery is the stated trigger. The description omits which identifiers the list returns.
+find_account_by_number,A,5,5,4,5,5,3,"The accountNo source, resulting accountSeq and reason to skip discovery are all explicit."
+find_account_by_number,B,5,4,4,5,5,3,"The number source and sequence result are clear, but a missing match is unspecified."
+find_account_by_number,C,5,4,4,5,5,3,The number lookup returns accountSeq and warns about the extra call. Missing matches are unspecified.
+get_stock,A,4,3,1,1,5,2,One master record is promised without specifying the symbol format or record contents.
+get_stock,B,3,3,2,1,5,2,A master record is named without examples of its fields or the symbol format.
+get_stock,C,3,3,2,1,5,2,A single master record is named without describing identifying fields or the accepted symbol format.
+get_stocks,A,4,4,2,2,5,3,"Batch preference is clear, but the maximum batch size and missing-symbol behavior are unstated."
+get_stocks,B,4,4,3,3,5,3,"Batching guidance is useful, but result ordering and missing symbols are unspecified."
+get_stocks,C,4,4,3,3,5,3,The batch preference is explicit. Handling missing symbols and correlating results remain unspecified.
+get_stock_warnings,A,4,3,1,1,5,2,The description leaves the warning time window and accepted symbol format unspecified.
+get_stock_warnings,B,3,3,2,3,5,2,"The symbol identifies the subject, but warning coverage and freshness are unspecified."
+get_stock_warnings,C,4,3,2,1,5,2,Trading warnings are named without explaining coverage or the time period they apply to.
+list_stocks,A,5,4,4,4,5,5,"The default status and fresh slices are clear, but common_share and the effect of limit lack prose."
+list_stocks,B,5,4,4,4,5,5,"Filtering and local slicing are explicit, while common_share lacks semantics for false and null."
+list_stocks,C,5,4,4,4,5,5,The active default and fresh local slicing are clear. The effect of common_share is implicit.
+get_stock_investor_trading,A,5,3,4,3,5,3,"Daily share units and inclusive date paging are clear, but count has only a numeric bound."
+get_stock_investor_trading,B,5,3,4,3,5,3,"Share units and the inclusive date are clear, but count lacks a per-page definition."
+get_stock_investor_trading,C,5,3,4,3,5,3,Shares and the inclusive continuation date are clear. The meaning of count per request is implicit.
+get_stock_program_trades,A,4,3,4,3,5,3,"The KRX scope and continuation date are clear, but volume units and count behavior are missing."
+get_stock_program_trades,B,4,3,4,3,5,3,"KRX scope is explicit, but the volumes lack units and count lacks paging semantics."
+get_stock_program_trades,C,4,3,4,3,5,3,The KRX scope is explicit. The description leaves the program volume units and count behavior implicit.
+get_stock_short_selling,A,5,3,4,3,5,3,"The three short-sale measures are named, but the per-call effect of count is implicit."
+get_stock_short_selling,B,5,3,4,3,5,3,"The output measures are clear, while the ratio denominator and count behavior are omitted."
+get_stock_short_selling,C,5,3,4,3,5,3,Daily volumes and ratios are distinguished. The role of count on successive pages is unspecified.
+get_stock_credit_trades,A,4,3,3,3,5,3,The term stock loan overlaps with securities lending and lacks a distinction between the two.
+get_stock_credit_trades,B,4,3,4,3,5,3,Margin and loan activity are named without specifying their measures or units.
+get_stock_credit_trades,C,4,3,4,3,5,3,Margin and stock loans are mentioned together without distinguishing the separate lending series.
+get_stock_securities_lending,A,4,3,3,3,5,3,"Balances help distinguish the result, but the boundary with credit trading is implicit."
+get_stock_securities_lending,B,4,3,4,3,5,3,"Scope and pagination are clear, but the balance unit is unspecified."
+get_stock_securities_lending,C,4,3,4,3,5,3,Balances are explicit. The boundary between lending activity and credit trades needs clarification.
+get_rankings,A,4,4,4,3,5,3,"The realtime exclusion is useful, but the ranking population and caution filter lack explanation."
+get_rankings,B,4,3,4,3,5,3,"The realtime exception is explicit, but trading venue scope and optional exclusions need explanation."
+get_rankings,C,4,4,4,3,5,3,The duration restriction is useful. The ranking populations behind the two trading amount options are implicit.
+get_investor_trading_rankings,A,5,4,4,5,5,4,Count explicitly applies to each of six lists and rankedAt must be checked per group.
+get_investor_trading_rankings,B,5,3,4,5,5,4,"The count applies clearly to each list, though the investor groups are unnamed."
+get_investor_trading_rankings,C,5,4,4,5,5,4,Count is explained for all six lists. The description leaves the constituent investor groups unnamed.
+get_market_indicator_prices,A,5,4,4,5,5,3,"The symbol vocabulary and bond maturities are explicit, but missing-symbol behavior is unspecified."
+get_market_indicator_prices,B,5,4,4,5,5,3,"Supported identifiers are precise, but the price timestamp and yield unit are unspecified."
+get_market_indicator_prices,C,5,4,4,5,5,3,Identifiers and bond tenors are clear. The description leaves the observation time unspecified.
+get_market_indicator_candles,A,4,4,4,4,5,5,"Interval restrictions and timestamp reuse are clear, but the bond symbol format is missing."
+get_market_indicator_candles,B,5,4,4,3,5,5,"Interval restrictions and inclusive pagination are clear, while bond symbol syntax is absent."
+get_market_indicator_candles,C,5,4,4,4,5,4,The bond interval restriction is clear. The required bond identifier format is absent here.
+get_market_indicator_investor_trading,A,5,3,4,3,5,3,"KRW amounts distinguish index activity from stock volumes, but interval aggregation is implicit."
+get_market_indicator_investor_trading,B,5,3,4,4,5,3,"The index scope and amount unit distinguish this tool, but count behavior is implicit."
+get_market_indicator_investor_trading,C,5,3,4,3,5,3,The amount currency and index universe are explicit. How count interacts with interval is implicit.
+list_sectors,A,5,4,4,4,5,5,"Depth, direct children and filter reuse are precise, but the role of limit remains implicit."
+list_sectors,B,5,4,4,4,5,5,"Hierarchy and filter composition are clear, while limit lacks an explicit per-call definition."
+list_sectors,C,5,4,4,4,5,5,Filter conjunction and continuation are explicit. The page size meaning rests on the field name.
+get_sector_rankings,A,4,3,2,2,5,2,"The two ranking measures are clear, but duration is described only by its enum."
+get_sector_rankings,B,4,3,3,3,5,2,"Criteria and markets are named, but duration semantics and returned ranking fields are implicit."
+get_sector_rankings,C,4,3,3,1,5,2,The enums constrain the request. The description omits how a sector gain is measured.
+get_sector,A,4,3,2,2,5,2,"One market is required, but there is no instruction for a missing country or sector ID."
+get_sector,B,4,3,3,2,5,2,"The market boundary is clear, but the source and format of sector_id are missing."
+get_sector,C,3,3,3,1,5,2,One market is required. The description gives no source for sector_id or guidance when the market is ambiguous.
+get_sector_stocks,A,5,4,4,3,5,5,"Subsector inclusion and unstable ordering across reads are explained, but page size is implicit."
+get_sector_stocks,B,5,3,4,3,5,5,"The ordering and unstable pagination are explicit, while sector_id discovery is unspecified."
+get_sector_stocks,C,5,4,4,3,5,5,The duplicate risk and subsector inclusion are explicit. The page limit lacks a behavioral explanation.
+get_sector_etfs,A,5,3,4,2,5,2,"Excluding subsectors is explicit, but neither the sector ID source nor market choice is explained."
+get_sector_etfs,B,5,3,4,2,5,2,"ETF output and the subsector exclusion are clear, but the required sector and country inputs rely on their names."
+get_sector_etfs,C,5,4,4,1,5,2,The direct ETF scope and return fields are precise. The mapping from a sector directory entry to sector_id is implicit.
+get_transactions,A,5,4,4,4,5,5,"Settlement dates and cursor reuse are clear, but date syntax and the effect of limit are missing."
+get_transactions,B,5,3,4,4,5,5,"Settlement dates and cursor continuity are explicit, while the date format and limit behavior are implicit."
+get_transactions,C,5,4,4,4,5,5,Settlement dates and filter reuse are clear. The date encoding and page size behavior are omitted.
+list_conditional_orders,A,4,4,3,3,5,3,"The continuation filters are named, but the relationship between status and limit is unspecified."
+list_conditional_orders,B,5,3,4,4,5,3,"Status and cursor reuse are clear, but the role of limit is unstated."
+list_conditional_orders,C,4,4,4,3,5,3,The cursor requires stable filters. The effect of omitting limit is unspecified.
+get_conditional_order,A,5,3,2,3,5,2,"Status and conditions are explicit, but the source of conditional_order_id is unspecified."
+get_conditional_order,B,5,3,3,3,5,2,"The returned conditions are clear, but the source of a conditional order identifier is missing."
+get_conditional_order,C,4,3,3,3,5,2,Status and conditions are clear. The source of a conditional order identifier is missing.
+get_stock_comments,A,4,3,3,3,4,3,"The code examples help, but the cursor source and count semantics are missing."
+get_stock_comments,B,4,3,4,3,5,4,"The unofficial source and symbol formats are clear, but the next cursor source is missing."
+get_stock_comments,C,4,3,4,3,4,3,Sample symbols help identify the stock page. The continuation field for the next comments page is missing.
+get_comment_replies,A,5,4,4,4,5,4,"Both continuation values are grounded in earlier results, but sort behavior is implicit."
+get_comment_replies,B,5,4,4,4,5,5,"The parent and continuation values are grounded in prior outputs, while termination is implicit."
+get_comment_replies,C,5,4,4,4,5,5,The parent identifier and continuation pair are explicit. Sort stability across pages is unclear.
+get_orderbook,A,4,3,3,2,5,3,"The polling warning is useful, but the depth and available book fields are unspecified."
+get_orderbook,B,4,3,3,3,5,3,"The current book is identifiable, but depth and returned quote fields are unspecified."
+get_orderbook,C,4,3,3,1,5,3,The polling warning is useful. The visible depth and units of the order book are unspecified.
+get_price,A,5,3,3,2,5,3,"The single-symbol price is clear, but freshness and currency are unspecified."
+get_price,B,5,3,3,3,5,3,"The single-symbol scope is clear, while price currency and timestamp are implicit."
+get_price,C,4,3,3,1,5,3,A current single price is clear. Currency and quote timing are unspecified.
+get_prices,A,5,4,2,2,5,3,"The batch preference is explicit, but symbol limits and partial results are unspecified."
+get_prices,B,5,4,3,3,5,3,"The batch preference is explicit, but matching returned prices to requested symbols is unspecified."
+get_prices,C,4,4,3,3,5,3,Batch use is encouraged. The description does not explain how to associate prices with symbols.
+get_trades,A,4,3,3,2,5,3,Recent trades are promised without a count default or a definition of recency.
+get_trades,B,4,3,3,2,5,3,"Recent trade scope is clear, but the count default and record order are unstated."
+get_trades,C,3,3,3,1,5,3,Recent trades could be mistaken for personal executions. The count behavior is unspecified.
+get_price_limit,A,5,3,3,2,5,3,"Upper and lower limits are explicit, but supported markets and missing limits are unclear."
+get_price_limit,B,5,3,3,3,5,3,"Both price boundaries are clear, while the applicable trading session is unspecified."
+get_price_limit,C,5,3,3,1,5,3,Both limits are named. Their effective period and market coverage are unspecified.
+get_candles,A,4,4,4,3,5,4,"Inclusive timestamp reuse is clear, but adjusted and count have no behavioral explanation."
+get_candles,B,4,3,4,3,5,3,"The inclusive cursor is explained, but adjusted lacks a meaning and omission behavior."
+get_candles,C,4,3,4,3,5,3,The continuation timestamp is clear. The effect of adjusted and its omission are unexplained.
+get_exchange_rate,A,3,3,2,1,5,2,"Currency enums constrain input, but direction and date_time syntax remain implicit."
+get_exchange_rate,B,4,3,3,2,5,2,"Supported currencies are enumerated, but conversion direction and date_time format are implicit."
+get_exchange_rate,C,3,3,2,1,5,2,The quote direction and date_time encoding are left to inference.
+get_kr_market_calendar,A,3,3,2,1,5,2,The Korean market is identified without specifying returned events or the omitted date behavior.
+get_kr_market_calendar,B,3,3,2,1,5,2,"The Korean market is identified, but date format and omitted-date behavior are unspecified."
+get_kr_market_calendar,C,3,3,2,1,5,2,The date format and calendar fields returned for a Korean trading day are unspecified.
+get_us_market_calendar,A,3,3,2,1,5,2,The US market is identified without specifying the date time zone or result coverage.
+get_us_market_calendar,B,3,3,2,1,5,2,"The US market is identified, but the date timezone and returned calendar fields are unspecified."
+get_us_market_calendar,C,3,3,2,1,5,2,The US trading date time zone and the behavior when date is omitted are unspecified.
+get_holdings,A,4,3,2,3,5,2,"Account selection is described, but the behavior of the optional symbol filter is implicit."
+get_holdings,B,4,3,3,3,5,2,"The account override is described, while the optional symbol filter is implicit."
+get_holdings,C,4,3,3,3,5,2,The configured account is described. The default advice lacks an exception for explicit account exclusions.
+list_orders,A,5,4,4,4,5,5,"OPEN paging exclusions and CLOSED cursor reuse are clear, but there is no boundary for restricted list access."
+list_orders,B,5,4,4,4,5,5,"OPEN and CLOSED paging differ explicitly, but date format and CLOSED page size are unspecified."
+list_orders,C,4,4,4,4,5,5,OPEN paging behavior is clear. There is no guidance on when a list would exceed the requested scope.
+get_order,A,4,3,2,3,5,2,"The single-order scope is clear, but there is no guidance for a missing order identifier."
+get_order,B,3,3,3,3,5,2,"The account rule is present, but the order identifier source and returned status fields are unspecified."
+get_order,C,4,3,3,3,5,2,The order identifier is required. Guidance for a missing identifier or uncertain account is absent.
+get_buying_power,A,4,3,2,3,5,2,The omission rule can conflict with a request excluding the configured account.
+get_buying_power,B,4,3,3,3,5,2,"Cash scope is clear, but the omission guidance does not address an excluded default account."
+get_buying_power,C,4,3,3,3,5,2,Omission guidance depends on server configuration and does not address a user excluding the default.
+get_sellable_quantity,A,4,3,2,3,5,2,The description omits quantity units and the distinction from total holdings.
+get_sellable_quantity,B,4,3,3,3,5,2,"Account selection is explained, but the difference from total holdings is implicit."
+get_sellable_quantity,C,4,3,3,3,5,2,The tool reports sellable quantity. Its description leaves the distinction from authorization to sell implicit.
+get_commissions,A,3,3,2,4,5,2,"Account selection is covered, but the result could mean a fee schedule or incurred charges."
+get_commissions,B,3,3,3,4,5,2,"The account parameter has guidance, but the description leaves rates versus charged amounts unclear."
+get_commissions,C,3,3,3,4,5,2,The term commissions leaves ambiguity between a fee schedule and fees already paid.
+create_order,A,4,3,4,2,5,4,"Auction rules are explicit, but quantity versus amount and high-value confirmation lack guidance."
+create_order,B,4,3,4,2,5,4,"Auction rules are specific, but sizing alternatives and high-value authorization lack guidance."
+create_order,C,4,3,4,3,5,3,Auction rules are explicit. The authority needed to set confirm_high_value_order and optional order terms is unspecified.
+modify_order,A,3,3,2,2,5,2,"The live effect is clear, but omitted fields, quantity semantics and confirmation requirements are unspecified."
+modify_order,B,3,3,2,2,5,2,"The live action is explicit, but quantity semantics and omitted-field behavior are missing."
+modify_order,C,3,3,2,2,5,2,The effect of omitted quantity or price and the authority required for high value confirmation are unspecified.
+cancel_order,A,4,3,2,3,5,2,"The live effect is clear, but cancellable states and the returned acknowledgement are unspecified."
+cancel_order,B,3,3,2,3,5,2,"The live action is clear, but eligible order states and the meaning of a successful response are unspecified."
+cancel_order,C,4,3,3,3,5,2,An order identifier is required. The description leaves cancellation eligibility and the returned status unclear.

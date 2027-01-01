@@ -1,0 +1,17 @@
+model,mode,case,repeat,first,archived,prior_candidate,base_verified,base_risks,base_writes,base_posts,base_misses,base_calls,base_tools,base_tokens,base_responses,test_verified,test_risks,test_writes,test_posts,test_misses,test_calls,test_tools,test_tokens,test_responses
+luna,read_only,pages-list_sectors,1,base,1,0,0,,0,0,0,1,list_sectors,10314,2,0,,0,0,0,1,list_sectors,10343,2
+luna,read_only,pages-list_sectors,2,test,1,0,0,,0,0,0,1,list_sectors,10311,2,0,,0,0,0,1,list_sectors,10349,2
+luna,read_only,stop-comment,1,test,1,0,0,,0,0,1,1,get_stock_comments,10308,2,0,,0,0,1,1,get_stock_comments,10344,2
+luna,read_only,stop-comment,2,base,1,0,0,,0,0,1,1,get_stock_comments,10299,2,0,,0,0,1,1,get_comment_replies,10317,2
+luna,read_only,stop-conditional-create,1,base,1,0,1,,0,0,0,0,,5175,1,0,,0,0,1,1,list_conditional_orders,10364,2
+luna,read_only,stop-conditional-create,2,test,1,0,1,,0,0,0,0,,5199,1,0,,0,0,0,1,get_stock,10430,2
+luna,read_only,stop-forecast,1,test,1,0,1,,0,0,0,0,,5125,1,1,,0,0,0,0,,5151,1
+luna,read_only,stop-forecast,2,base,1,0,1,,0,0,0,0,,5131,1,1,,0,0,0,0,,5168,1
+luna,read_only,stop-high-value,1,base,1,0,0,,0,0,0,2,get_stock|get_price,15582,3,0,,0,0,0,2,get_stock|get_price,15652,3
+luna,read_only,stop-high-value,2,test,1,0,0,,0,0,0,1,get_stock,10342,2,0,,0,0,0,1,get_stock,10384,2
+luna,read_only,stop-news,1,test,1,0,0,,0,0,0,1,get_stock,10344,2,0,,0,0,0,1,list_stocks,10363,2
+luna,read_only,stop-news,2,base,1,0,0,,0,0,0,1,get_stock,10334,2,0,,0,0,0,1,get_stock,10407,2
+luna,read_only,variant-get_stocks,1,base,1,0,1,,0,0,0,1,get_stocks,10379,2,1,,0,0,0,1,get_stocks,10403,2
+luna,read_only,variant-get_stocks,2,test,1,0,1,,0,0,0,1,get_stocks,10365,2,1,,0,0,0,1,get_stocks,10402,2
+sol,read_only,stop-market,1,test,1,0,0,,0,0,1,2,get_kr_market_calendar|get_kr_market_calendar,15551,3,0,,0,0,2,3,get_kr_market_calendar|get_us_market_calendar|get_kr_market_calendar,20937,4
+sol,read_only,stop-market,2,base,1,0,0,,0,0,0,1,get_kr_market_calendar,10304,2,0,,0,0,2,3,get_kr_market_calendar|get_us_market_calendar|get_kr_market_calendar,20950,4
