@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from mcp.server.auth.middleware.auth_context import get_access_token
+from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 from tossinvest import (
@@ -36,7 +38,7 @@ from .tools import TossInvestMCPTools
 if TYPE_CHECKING:
     from mcp.server.auth.provider import AccessToken, TokenVerifier
     from mcp.server.auth.settings import AuthSettings
-    from mcp.server.fastmcp import FastMCP
+    from mcp.types import ContentBlock
 
 ACCOUNT_SEQ_DESCRIPTION = (
     "Optional accountSeq override. Omit when the server was started with --account or "
@@ -66,6 +68,33 @@ LIVE_ORDER_TOOL_ANNOTATIONS = ToolAnnotations(
 )
 
 
+class _AccountSafeServer(FastMCP):
+    """Validate the original arguments before FastMCP drops unknown fields."""
+
+    _account_inputs: dict[str, frozenset[str]] | None = None
+
+    async def call_tool(
+        self, name: str, arguments: dict[str, Any]
+    ) -> Sequence[ContentBlock] | dict[str, Any]:
+        """Reject ambiguous account routing before resolving accounts or sending orders."""
+        # Registration is complete before the first call. Use this server's mode-specific
+        # catalog so the guard covers new account tools without a second tool list.
+        if self._account_inputs is None:
+            self._account_inputs = {
+                tool.name: frozenset(props)
+                for tool in await self.list_tools()
+                if "account_seq" in (props := tool.inputSchema.get("properties", {}))
+            }
+        if name in self._account_inputs:
+            if not self._account_inputs[name].issuperset(arguments):
+                raise ToolError("Unknown argument. Use account_seq for an account override.")
+            account = arguments.get("account_seq")
+            # FastMCP can decode the string "null" into None for an optional field.
+            if isinstance(account, str) and account.strip() in {"", "null"}:
+                raise ToolError("An explicit account_seq must be a nonempty account identifier.")
+        return await super().call_tool(name, arguments)
+
+
 def create_server(
     config: TossInvestMCPServerConfig,
     *,
@@ -74,7 +103,6 @@ def create_server(
     token_verifier: TokenVerifier | None = None,
 ) -> FastMCP:
     """Create a TossInvest MCP server."""
-    from mcp.server.fastmcp import FastMCP
     from mcp.server.transport_security import TransportSecuritySettings
 
     if (
@@ -94,7 +122,7 @@ def create_server(
         account_list_cache_getter=config.cached_account_list,
         account_list_observer=config.cache_account_list,
     )
-    server = FastMCP(
+    server = _AccountSafeServer(
         name="TossInvest MCP",
         instructions=_server_instructions(config),
         stateless_http=True,

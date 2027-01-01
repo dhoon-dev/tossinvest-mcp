@@ -84,9 +84,38 @@ async def test_lazy_account_and_effective_account_trace() -> None:
         default = await call(session, "get_buying_power", currency="KRW")
         assert default["cashBuyingPower"] == "100000"
         assert session.requests()[-2]["path"] == "/api/v1/accounts"
-        # The baseline accepts an unknown camelCase argument and falls back to account 1.
-        await call(session, "get_buying_power", currency="KRW", accountSeq="7")
+        await call(session, "get_buying_power", currency="KRW", account_seq=None)
         assert session.requests()[-1]["account"] == "1"
+
+
+@pytest.mark.parametrize("mock_orders", [False, True])
+async def test_account_arguments_rejected_before_resolution_or_execution(
+    *, mock_orders: bool
+) -> None:
+    examples = json.loads((ROOT / "evals/smoke.json").read_bytes())
+    async with open_session(mock_orders=mock_orders, resolve_account=True) as session:
+        scoped = {
+            tool.name
+            for tool in (await session.client.list_tools()).tools
+            if "account_seq" in tool.inputSchema["properties"]
+        }
+        assert len(scoped) == (12 if mock_orders else 9)
+        for name in sorted(scoped):
+            for extra in (
+                {"accountSeq": "7"},
+                {"account_no": "private"},
+                {"account_seq": "7", "accountNo": "private"},
+                {"acount_seq": "7"},
+                {"account_seq": " "},
+                {"account_seq": "null"},
+                {"account_seq": " null "},
+            ):
+                result = await session.client.call_tool(name, examples[name] | extra)
+                assert result.isError, name
+                assert result.structuredContent is None
+                assert "account_seq" in result.model_dump_json()
+                assert "private" not in result.model_dump_json()
+        assert session.requests() == []
 
 
 async def test_invalid_cls_orders_stop_before_mock_http() -> None:
@@ -276,7 +305,7 @@ async def test_contract_report_covers_all_modes_and_categories(tmp_path: Path) -
     assert live["summary"]["described"] == 13
     assert live["summary"]["warnings"]["open_items"] == 7
     assert live["summary"]["warnings"]["open_output"] == 37
-    assert "account_fallback" in live["tools"]["get_buying_power"]["warnings"]
+    assert "account_fallback" not in live["tools"]["get_buying_power"]["warnings"]
     assert "pagination" in live["tools"]["get_stock_comments"]["warnings"]
     assert "order_constraints" in live["tools"]["create_order"]["warnings"]
     assert live["sizes"]["tools"] == {"bytes": 38929}

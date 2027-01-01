@@ -156,7 +156,13 @@ the official `accountSeq` directly and avoids account discovery. Account list re
 are cached briefly with a 1-second default TTL to avoid unnecessary ACCOUNT rate-limit
 usage.
 
-Do not pass `accountNo` into account-scoped tools. Tool overrides use `account_seq`.
+For an account override, pass the account's sequence as `account_seq`.
+Omitting it or passing null selects the configured default. Account-scoped
+reads and orders reject blank strings, the string `"null"`, and undeclared
+arguments such as `accountSeq` or `accountNo` before any account lookup or
+order request.
+If the user excludes the default account, identify the intended account
+before calling the tool.
 
 ## Credential Helpers
 

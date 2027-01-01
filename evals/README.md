@@ -90,6 +90,10 @@ unconstrained output fields, missing pagination guidance and order constraints
 absent from the schema. A separate buying power probe checks the effective
 account for `account_seq` and the common `accountSeq` typo. Silent fallback to
 the default account is flagged even when the tool returns a successful result.
+The [catalog review](audits/ko-v1.1/catalog-v5/README.md#account-routing-control)
+records the original fallback. The current server rejects undeclared
+arguments on account-scoped tools before SDK access. The unchanged input
+schemas still allow extra properties, so their static warnings remain.
 Each warning count is the number of affected tools in that mode. The same
 read-only tools occur in both modes. These checks do not grade natural
 language quality or exhaust all possible argument combinations.
