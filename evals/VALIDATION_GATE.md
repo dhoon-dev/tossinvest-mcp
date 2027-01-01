@@ -95,3 +95,21 @@ The [decision](audits/ko-v1.2/gate.json) is independent of the
 ko-v1.1 decision. Freeze each dataset with its own fixture dependencies,
 report and source hashes. Verify both versions when shared checks change.
 Preserve the ko-v1.1 baseline and compare only runs from the same version.
+
+## Versioned ko-v1.3 review
+
+The [extension review](audits/ko-v1.3/report.md) records 23 new
+requests, four changed scenarios, 368 replayed plans and complete
+non-null reference key coverage in both modes. Its separate
+[decision](audits/ko-v1.3/gate.json) records human approval for four
+Mock order cases, eight account reads, eleven market reads and four
+extended Mock scenarios. Use ko-v1.3 for new campaigns and manual model
+CI. Compare only matching versions. Approval does not establish a model
+baseline or change the active MCP catalog.
+
+Shared implementation changes were checked against the retained
+`96ea043` decisions. Both older replay reports matched exactly.
+Regrading the 636 historical ko-v1.1 trials and 644 active ko-v1.2
+control trials preserved each verified verdict and write finding.
+The older decisions keep their prior scope. They confer no approval
+on new requests. See [the maintenance workflow](MAINTENANCE.md).

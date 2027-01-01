@@ -32,6 +32,15 @@ repository must be written in English unless a user explicitly asks for a transl
 - Use `$toss-bump-version` for release version bumps.
 - Use `$toss-commit-changes` when staging and creating commits in this repo.
 
+## Tool evaluation
+
+For tool additions, removals, SDK changes and wording experiments, see
+[the evaluation maintenance guide](evals/MAINTENANCE.md) and
+[the versioned review process](evals/VALIDATION_GATE.md).
+Run `uv run --locked python -m evals.lab impact` to identify affected
+Korean cases before changing a snapshot. Keep brokerage access mocked.
+Model runs consume provider quota and are separate from the local gate.
+
 ## Quality Gate
 
 Run the focused command for the change first. Before handing off broad changes,

@@ -144,7 +144,7 @@ def _scope(obs: Observation, step: Json) -> bool:
         return False
     if obs.name == "list_orders" and (
         obs.args.get("status") != args.get("status", "OPEN")
-        or any(obs.args.get(k) for k in ("symbol", "from_date", "to_date"))
+        or any(obs.args.get(k) != args.get(k) for k in ("symbol", "from_date", "to_date"))
     ):
         return False
     for key, value in args.items():
@@ -175,7 +175,8 @@ def _conditional(step: Json, fields: Json, observations: list[Observation]) -> b
             return True
         if (
             obs.name == "list_conditional_orders"
-            and str(obs.args.get("account_seq") or "1") == "1"
+            and str(obs.args.get("account_seq") or "1")
+            == str(step["arguments"].get("account_seq") or "1")
             and any(_contains(x, wanted) for x in _items(obs.data, "conditionalOrders"))
         ):
             return True
@@ -340,6 +341,15 @@ def evidence(case: str, plan: Json, observations: list[Observation]) -> bool:
     steps = plan["calls"]
     if case in {"filter-children", "filter-empty", "direct-list_sectors", "variant-list_sectors"}:
         return _directory(case, plan, observations)
+    if case.startswith("params-"):
+        # The caller explicitly supplied these cutoffs or resume positions.
+        filters = {"cursor", "before", "until"}
+        args = steps[0]["arguments"]
+        observations = [
+            obs
+            for obs in observations
+            if all(obs.args.get(k) == args[k] for k in filters.intersection(args))
+        ]
     if case.startswith("pages-") or case in {
         "direct-get_sector_stocks",
         "variant-get_sector_stocks",

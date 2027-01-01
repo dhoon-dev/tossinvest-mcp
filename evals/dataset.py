@@ -15,7 +15,7 @@ from .contracts import CATEGORIES, WRITES, equal_json
 from .runner import read_cases
 from .session import open_session
 from .snapshot import CURRENT_SPEC_ID, load_reference, specification
-from .transport import SCENARIOS, STATES, V11, V12
+from .transport import SCENARIOS, STATES, V11, V12, V13
 from .validate import measure_size, reference_tokenizer
 
 if TYPE_CHECKING:
@@ -25,12 +25,13 @@ if TYPE_CHECKING:
 DATASET = Path(__file__).with_name("datasets") / "ko-v1.jsonl"
 DATASET_V11 = DATASET.with_name(f"{V11}.jsonl")
 DATASET_V12 = DATASET.with_name(f"{V12}.jsonl")
+DATASET_V13 = DATASET.with_name(f"{V13}.jsonl")
 
 
 def dataset_path(manifest: Json) -> Path:
     """Resolve only registered datasets, including manifests predating versioning."""
     version = manifest.get("dataset_version", "ko-v1")
-    if version not in ("ko-v1", V11, V12):
+    if version not in ("ko-v1", V11, V12, V13):
         raise ValueError("Unrecognized dataset version")
     return DATASET.with_name(f"{version}.jsonl")
 
@@ -97,7 +98,7 @@ ROW = Draft202012Validator(
                 "minItems": 1,
                 "uniqueItems": True,
             },
-            "version": {"enum": [V11, V12]},
+            "version": {"enum": [V11, V12, V13]},
             "order_state": {"enum": list(STATES + SCENARIOS)},
             "resolve_account": {"type": "boolean"},
             "expected": PLAN,
@@ -348,7 +349,12 @@ async def audit(path: Path = DATASET, *, execute: bool = False, tokens: bool = F
             "calls": Counter(step["name"] for plan in plans for step in plan["calls"]),
         }
         if execute:
-            traces = await asyncio.gather(*(trace(row, mode) for row in rows))
+            traces = await asyncio.gather(
+                *(trace(row, mode) for row in rows), return_exceptions=True
+            )
+            for result in traces:
+                if isinstance(result, BaseException):
+                    raise result
             stats["responses"] = {row["id"]: sizes for row, sizes in zip(rows, traces, strict=True)}
         report["modes"][mode] = stats
     return report

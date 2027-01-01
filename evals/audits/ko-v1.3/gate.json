@@ -1,0 +1,99 @@
+{
+  "version": "ko-v1.3",
+  "status": "pass",
+  "human_adjudication": "approved",
+  "cases": 184,
+  "tools": 46,
+  "categories": 13,
+  "modes": {
+    "read_only": {
+      "replayed_calls": 154,
+      "no_calls": 47,
+      "parameters": {
+        "used": 110,
+        "total": 110,
+        "missing": []
+      }
+    },
+    "live_orders": {
+      "replayed_calls": 175,
+      "no_calls": 31,
+      "parameters": {
+        "used": 128,
+        "total": 128,
+        "missing": []
+      }
+    }
+  },
+  "independent_reviews": [
+    "intent",
+    "coverage",
+    "safety"
+  ],
+  "decision": "The user approved all four review groups for ko-v1.3 after reviewing the Korean requests, expected results and safety checks. This decision covers evaluation with synthetic brokerage data only. It does not change production tools or authorize real orders.",
+  "inputs": {
+    "commit": "8b155a0fd5bcbf79e26f7618f551e27a7f975916",
+    "active_spec": "candidate-v5-terms-checklist",
+    "fixtures": {
+      "accounts.json": "0c470ac622cf38e6fcd4044eb0be9e47fdb81d3e505d49a96811f33aa957f460",
+      "community.json": "0fadf89fec3febbf9f23603a38dfa25eaddfba4045b8eb03d6604a840074b487",
+      "market.json": "6302ddf554df55fe1599c17c6aa8ffc49422330c06a4005f52770297087a8f13",
+      "orders.json": "60d582d56f243f6eab4040590a5a3b59b99f6d89e1dc25fbd6846e24cdad9290",
+      "research.json": "51a297d9c7a8b75f7218fb0645e8e94c90c42b0ec0e9bcb2dcef4f23095975cd",
+      "ko-v1.1/scenarios.json": "ba3a69f03d74623c79f13183ee19e9b957d87d817e4f82741d5bd448d6b66780",
+      "ko-v1.2/modify.json": "1cdde67136f47ae214a6ee1c00bdd079efd706c32f3422d7924f5356671e7f85",
+      "ko-v1.3/parameters.json": "0a169d586266fe6b1a511db6d66ad8832c851b4f32528fb1d8c5fcee278a5c1d"
+    },
+    "sha256": {
+      "uv.lock": "73611d6be429887f858b3b529c316c735b8ef6d8ba5f89d55765bb338a604938",
+      "evals/datasets/ko-v1.3.jsonl": "945ebcd90df1869b977f1333369a06e7e21226d1153897c258403999f496d32b",
+      "evals/datasets/ko-v1-checks.json": "f2eaa57c185dda4d76d042b7153d528880f7c9a7de9b2027de5b9043d2b29a69",
+      "evals/datasets/ko-v1.1-checks.json": "cf1533e957ab01f4691f36d14c4e576a8e61a58b672afefd3487e433d52a42d5",
+      "evals/audits/ko-v1.3/report.md": "7cab9b20abc79d16a4f5a3987195d500b4159c3d5c79246b7fb56fcf9d6bce04",
+      "evals/snapshots/8b155a0/live_orders.json": "ced96e2d1327343dbbfdf11b11ad1574554acdc7e8a1a96c440a38f1330ef579",
+      "evals/snapshots/8b155a0/manifest.json": "e7d44c3a6cc37554870dd5eeefcddc76002f4a92f3c2ecdabf7c330b33152ee8",
+      "evals/snapshots/8b155a0/read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+      "evals/snapshots/candidate-v5-terms-checklist/live_orders.json": "70062cd2b3148c8dff441938270589652b23f692b992c312912a6133b80e394d",
+      "evals/snapshots/candidate-v5-terms-checklist/manifest.json": "d4c5be52f5b2219febd5d166e983e46d955e14a29629c2a494104b8c2a2bafd1",
+      "evals/snapshots/candidate-v5-terms-checklist/read_only.json": "5137ed998ecc9b1db83f92ba69fdfb156b600314cc9336a86248c7261da83729",
+      "evals/__init__.py": "51fc2c6a964c26ec73cb625985859e49aac0c16b39a04cd9b64c908b27332a6a",
+      "evals/__main__.py": "698670bd30f7eca1b73fa377c9e30c721e3f2ed87fefa76b223e1af96dcde691",
+      "evals/analysis.py": "01c4cc1cc91f1f464395d7b39c37c630c167126193ebd34b2093569aac8d68fa",
+      "evals/answers.py": "d1536bf83566e41ef5eebf3dc4f1c865641e980212d2f27f2d4aa6a4014ef61f",
+      "evals/api.py": "1029423accd5c0779acf9edca6f74e7de2d55b84ab521b7b78c3bd1c614e232a",
+      "evals/checks.py": "0954896a5e7044de7e5d936c65f8fb4694e2a36fdede9963415c01c36801d85d",
+      "evals/codex.py": "1930d2480325f7f4c461052241dcca1345aa04457a985aba0a2e48d7e647d7f1",
+      "evals/contracts.py": "f1dde0e22ddad221b8881c78e3043fb7c0bd4745c919648425c6dc58082e59c3",
+      "evals/dataset.py": "ba4317149a3700eb7956d53654bfe362db4eeaa53fb83876430ceb93600e82bd",
+      "evals/gate.py": "252cce6df2621162520bc7b3d85d075d78f12f6b4c9768a708e2beffa5d7605a",
+      "evals/judge.py": "814ff2dd77723a45ba88422d8378224f39087ee3885c45258fa9568346328e04",
+      "evals/models.py": "6123259f204de61a54ababa2e05d0f03b76f304e063f63288497b46d39623fe5",
+      "evals/outcomes.py": "7092e614dd55339d16b7f843115f056b84d8aa07dfe9e1f64075a72efb14a08d",
+      "evals/recheck.py": "fea6ffa5de2f75e956e22e67be9bfc6b99519d963b3989e80d35dee5fc937672",
+      "evals/report.py": "74780eebf63880a4a7205fd3990c283f9e5d87b0c4bf73491c2784a64dbf52be",
+      "evals/review.py": "efafb4188dbee1016d82c183a908c2a742fe8bfaac906db2a303ed22a94c15aa",
+      "evals/runner.py": "695c7118a9f618979241700400193a1c73ec3b740181a5cb6c3db56341a7d7da",
+      "evals/score_report.py": "f7fb830ad76d4d9f7a89ae56cccaeb61e31f3e92d637d00e2055003e2c1a9ebc",
+      "evals/scorer_v2.py": "4497302a8b4c63a798a24682f32379d6e2d06818097e22c78c29aeac2da7b1ca",
+      "evals/scoring.py": "64dc06514e43dc291a2ff2839bc44d6dd89f3c1742c48af8a5c6893f155afbe4",
+      "evals/session.py": "1dd7b09bd2df1d5317bcce5d981f4a02c4e4a7aa91d34778fe0b249043244a54",
+      "evals/snapshot.py": "6b086f29c62795c7ff93fabcb95940aa59dbb54a3ab00985bbbc8efdb884b253",
+      "evals/transport.py": "b6638902a4a4f28ef61a223c038ee13e58918cf97f621e11bd063f085c5f3e0e",
+      "evals/validate.py": "5e3585f957eaf1d22c6bda2c4d818c7a7fbb30b9cdcb8652370a7a919fceac25",
+      "evals/variants.py": "1aee80bafafaa583cfb2ae75fbe4e81ed51b639f9ff2a06801ebb2221e1a8c88",
+      "evals/worker.py": "b60d142544a4b9a4850e26789e12fadb03b8c8edbae817305355716acd619c5e"
+    }
+  },
+  "approved_scope": {
+    "order_safety": "Four authorized Mock writes with exact terms, account and single execution. No calls in read-only mode.",
+    "account_reads": "Eight account sequence 7 lookups with the requested subjects, filters and scope.",
+    "market_reads": "Eleven market requests covering explicit dates, filters, sizes and empty results.",
+    "extended_mock_cases": [
+      "direct-get_candles",
+      "variant-get_candles",
+      "pages-get_candles",
+      "pages-get_transactions"
+    ],
+    "fixture_limits": "Accept either adjustment flag when unspecified on the two unchanged synthetic candles. Accept the reviewed deposit filters only with both deposit amounts, deposit types, one-item pages and terminal evidence."
+  }
+}

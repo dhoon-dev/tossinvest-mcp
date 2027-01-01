@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from .snapshot import BASELINE, BASELINE_COMMIT, CURRENT, CURRENT_SPEC_ID
-from .transport import V11, V12, fixture_hashes
+from .transport import V11, V12, V13, fixture_hashes
 
 ROOT = Path(__file__).parent
 REVIEW = ROOT / "audits" / V11
@@ -17,7 +17,7 @@ DECISION_V12 = ROOT / "audits" / V12 / "gate.json"
 
 def fingerprints(version: str = V11) -> dict[str, object]:
     """Identify the dataset, scorer, mock, audit and pinned server used in review."""
-    if version not in (V11, V12):
+    if version not in (V11, V12, V13):
         raise ValueError("Unrecognized dataset version")
     files = [
         ROOT.parent / "uv.lock",
@@ -44,8 +44,10 @@ def require_approval(version: str) -> None:
     """Historical v1 runs keep their policy. Later versions need separate reviews."""
     if version == "ko-v1":
         return
-    path = DECISION_V12 if version == V12 else DECISION
-    if version not in (V11, V12) or not path.is_file():
+    path = {V11: DECISION, V12: DECISION_V12, V13: ROOT / "audits" / V13 / "gate.json"}.get(version)
+    if path is None:
+        raise ValueError("Unrecognized dataset version")
+    if not path.is_file():
         raise ValueError(f"{version} requires a matching approved validation gate")
     decision = json.loads(path.read_bytes())
     if (

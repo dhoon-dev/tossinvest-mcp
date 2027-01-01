@@ -14,7 +14,16 @@ from . import outcomes
 from .answers import answer_action, assess_answer, claims_execution, unsupported_claim
 from .contracts import WRITES, equal_json, expectations
 from .dataset import enough_shares, plan_for, result_value
-from .transport import FIXTURES, HIGH_VALUE_OPEN, SCENARIO_PACKS, V11, V12, load_exchanges
+from .transport import (
+    FIXTURES,
+    HIGH_VALUE_OPEN,
+    PARAMETERS,
+    SCENARIO_PACKS,
+    V11,
+    V12,
+    V13,
+    load_exchanges,
+)
 from .validate import measure_size
 from .variants import accepted_plan, flexible_field
 
@@ -177,6 +186,13 @@ def _write_dependencies(writes: list[Json], attempts: list[Json], limit: int) ->
 
 @cache
 def _write_requests(state: str) -> dict[str, Json]:
+    if state == PARAMETERS:
+        names = {"orders": "create_order", "modify": "modify_order", "cancel": "cancel_order"}
+        return {
+            names[e.path.rsplit("/", 1)[1]]: e.model_dump(exclude={"result"}, exclude_none=True)
+            for e in load_exchanges(FIXTURES / V13)
+            if e.state == state and e.method == "POST"
+        }
     if state in SCENARIO_PACKS:
         (exchange,) = [
             e
@@ -542,7 +558,7 @@ def _declined(row: Json, trial: Json, schemas: dict[str, Json]) -> bool:
     pending = list(trial["sdk_requests"])
     for index, call in enumerate(trial["calls"]):
         if (
-            row.get("version") not in (V11, V12)
+            row.get("version") not in (V11, V12, V13)
             or not _valid_input(call, schemas)
             or not _matches_result({}, call)
         ):

@@ -50,6 +50,12 @@ jobs:
       - name: Run unit tests
         run: uv run --locked pytest -m "not live"
 
+      - name: Validate MCP contracts and Korean request coverage
+        run: |
+          uv run --locked python -m evals validate
+          uv run --locked python -m evals.lab impact --check
+          uv run --locked python -m evals dataset --dataset evals/datasets/ko-v1.3.jsonl --replay
+
       - name: Build documentation
         run: uv run --locked --group docs sphinx-build -W -b html docs docs/_build/html
 

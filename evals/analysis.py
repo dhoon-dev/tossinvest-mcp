@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 from .answers import RULES, RULES_V11
 from .contracts import equal_json
-from .dataset import DATASET_V11, DATASET_V12, MODES, dataset_path, load_dataset
+from .dataset import DATASET_V11, DATASET_V12, DATASET_V13, MODES, dataset_path, load_dataset
 from .judge import PROMPT_HASH, apply_judgments
 from .runner import read_cases
 from .scoring import legacy_score_trial, score_trial
@@ -373,8 +373,8 @@ def _analyze(
     if len(datasets) != 1:
         raise ValueError("Expected one dataset version for comparison")
     dataset = datasets.pop()
-    if legacy and dataset == DATASET_V12:
-        raise ValueError("ko-v1.2 supports tool-only scoring")
+    if legacy and dataset in (DATASET_V12, DATASET_V13):
+        raise ValueError(f"{dataset.stem} supports tool-only scoring")
     rows = {row["id"]: row for row in load_dataset(dataset)}
     references = {case.id: asdict(case) for case in read_cases(dataset)}
     count = reference_tokenizer() if tokens else None

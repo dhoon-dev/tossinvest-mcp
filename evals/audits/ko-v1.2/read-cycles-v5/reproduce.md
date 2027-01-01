@@ -95,7 +95,7 @@ print(len(trials), "trials verified")
 PY
 ```
 
-To test the proposed source change, use a separate checkout at `8831910`
+To test the proposed source change, use a separate checkout at `67bcec0`
 and apply [combined.patch](combined.patch) there. The patch wraps long
 strings across lines. Both STDIO snapshots from that patch were checked
 byte for byte against the measured candidate. Keep the pinned catalogs

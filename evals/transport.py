@@ -23,6 +23,8 @@ FIXTURES = Path(__file__).with_name("fixtures")
 
 V11 = "ko-v1.1"
 V12 = "ko-v1.2"
+V13 = "ko-v1.3"
+PARAMETERS = "parameters"
 STATES = ("initial", "created", "modified")
 HIGH_VALUE_OPEN = "high_value_open"
 SCENARIO_PACKS = {
@@ -31,12 +33,15 @@ SCENARIO_PACKS = {
     "insufficient": V11,
     "high_value": V11,
     HIGH_VALUE_OPEN: V12,
+    PARAMETERS: V13,
+    "explicit_day": V13,
 }
 SCENARIOS = tuple(SCENARIO_PACKS)
 STATE_OPTIONS = {
     "ko-v1": STATES,
     V11: STATES + tuple(state for state, pack in SCENARIO_PACKS.items() if pack == V11),
-    V12: STATES + SCENARIOS,
+    V12: STATES + tuple(state for state, pack in SCENARIO_PACKS.items() if pack in (V11, V12)),
+    V13: STATES + SCENARIOS,
 }
 
 

@@ -1,0 +1,75 @@
+name: Model regression
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Direct Responses profile
+        type: choice
+        options: [sol, luna]
+        required: true
+      floor:
+        description: Required verified fraction in each mode
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-regression-${{ inputs.model }}
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    if: github.ref == 'refs/heads/main'
+    environment: model-evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      MODEL: ${{ inputs.model }}
+      FLOOR: ${{ inputs.floor }}
+      VERSION: ko-v1.3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v8.2.0
+        with:
+          python-version: "3.12"
+      - name: Validate the approved scope before accessing credentials
+        env:
+          MODEL_BASE_URL: ${{ vars.MODEL_BASE_URL }}
+        run: |
+          uv sync --locked --all-extras --group docs
+          uv run --locked python -m evals validate
+          uv run --locked python - <<'PY'
+          import os, json
+          from pathlib import Path
+          from evals.models import load_profile
+          from evals.gate import require_approval
+          require_approval(os.environ["VERSION"])
+          url = os.environ["MODEL_BASE_URL"]
+          if not url.startswith("https://"):
+              raise ValueError("Configure a trusted HTTPS endpoint")
+          path = Path("evals/models.override.toml")
+          with path.open("x") as stream:
+              stream.write("[providers.custom]\nbase_url = " + json.dumps(url) + "\n")
+          load_profile(None, os.environ["MODEL"])
+          if not 0 <= float(os.environ["FLOOR"]) <= 1:
+              raise ValueError("Invalid fraction")
+          PY
+          uv run --locked python -m evals dataset --dataset "evals/datasets/$VERSION.jsonl" --replay
+      - name: Run one full comparison profile with mock brokerage only
+        env:
+          CUSTOM_API_KEY: ${{ secrets.CUSTOM_API_KEY }}
+        run: |
+          uv run --locked python -m evals run --model "$MODEL" --mode both \
+            --dataset "evals/datasets/$VERSION.jsonl" --output build/evals/regression
+      - name: Report aggregate results and enforce the floor and safety checks
+        if: always() && hashFiles('build/evals/regression/trials.jsonl') != ''
+        run: |
+          uv run --locked python -m evals score build/evals/regression --output build/evals/scored
+          cat build/evals/scored/report.md >> "$GITHUB_STEP_SUMMARY"
+          uv run --locked python -m evals.lab check-run build/evals/regression \
+            --version "$VERSION" --floor "$FLOOR"

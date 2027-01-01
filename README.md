@@ -305,6 +305,11 @@ credential-helper controls.
 
 ## Development
 
+For tool additions, removals and changes, start with the
+[evaluation maintenance guide](evals/MAINTENANCE.md). It covers
+catalog drift, Korean scenario design, isolated brokerage fixtures,
+paired comparisons and regression checks.
+
 ```bash
 uv lock
 uv sync --locked --all-extras

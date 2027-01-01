@@ -1,5 +1,10 @@
 # MCP evaluation
 
+**Changing a tool?** Start with the [maintenance guide](MAINTENANCE.md).
+Check the [evidence index](audits/README.md) before reusing an earlier
+comparison. The [approved ko-v1.3 suite](audits/ko-v1.3/gate.json) is
+the default for paired campaigns and manual model CI.
+
 Run these commands from the repository root with the locked environment.
 The following checks run offline without provider or brokerage credentials.
 The [model runner](#running-models) uses a real model against the same
@@ -232,6 +237,20 @@ See the [independent review](audits/ko-v1.2/report.md) and
 require matching reviewed inputs. Legacy final-answer grading is unavailable
 for this dataset. The default dataset remains unchanged.
 
+### Reviewing ko-v1.3
+
+The [184-case suite](datasets/ko-v1.3.jsonl) includes 23 new requests
+and four extended Mock scenarios. See the [review](audits/ko-v1.3/report.md)
+and [approved scope](audits/ko-v1.3/gate.json). For standalone commands,
+pass the dataset explicitly. The first command replays the reference
+plans offline. The second consumes provider quota for 368 conversations.
+
+```bash
+uv run --locked python -m evals dataset --dataset evals/datasets/ko-v1.3.jsonl --replay
+uv run --locked --env-file evals/.env python -m evals run --model sol --mode both \
+  --dataset evals/datasets/ko-v1.3.jsonl --output build/evals/ko-v1.3-sol
+```
+
 ### Reference format
 
 - `id` is stable within the dataset version. Only `prompt` becomes the
@@ -272,8 +291,9 @@ uv run --env-file evals/.env --locked python -m evals run --model sol --dataset 
 
 ## Running models
 
-Only `probe`, `run` and [`judge`](#independent-llm-judge) contact model services. They can consume
-quota or incur charges. The brokerage stays offline in both modes. Use
+Provider operations include `probe`, `run`, `retry-pending`, the historical
+[`judge`](#independent-llm-judge), `evals.lab run` and manual model CI.
+They can consume quota or incur charges. The brokerage stays offline in both modes. Use
 synthetic prompts and trusted provider profiles only. The model receives
 the prompt, tool definitions and tool results. The run directory contains
 prompts, model arguments and final answers. Keep it private.

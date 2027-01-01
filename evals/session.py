@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sys
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import timedelta
 from pathlib import Path
@@ -22,6 +23,9 @@ if TYPE_CHECKING:
 ROOT = Path(__file__).resolve().parents[1]
 
 
+SERVER_SOURCE: ContextVar[Path] = ContextVar("server_source", default=ROOT / "src")
+
+
 def worker_parameters(
     trace: Path, *, mock_orders: bool, resolve_account: bool, order_state: str = "initial"
 ) -> StdioServerParameters:
@@ -34,7 +38,7 @@ def worker_parameters(
     if order_state != "initial":
         args.extend(["--order-state", order_state])
     return StdioServerParameters(
-        command=sys.executable, args=args, cwd=ROOT, env={"PYTHONPATH": str(ROOT / "src")}
+        command=sys.executable, args=args, cwd=ROOT, env={"PYTHONPATH": str(SERVER_SOURCE.get())}
     )
 
 

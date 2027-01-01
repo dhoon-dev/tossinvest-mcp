@@ -55,6 +55,7 @@ class Run:
     max_calls: int = 12
     timeout: int = 180
     probe: bool = False
+    candidate: Path | None = None
 
     def __post_init__(self) -> None:
         if self.mode not in {"read_only", "live_orders", "both"}:
@@ -106,7 +107,7 @@ def _dump(value: object, key: str | None = None) -> str:
 
 
 async def _specs(run: Run) -> dict[str, Json]:
-    reference = load_reference()
+    reference = load_reference(run.candidate) if run.candidate else load_reference()
     modes = ["read_only", "live_orders"] if run.mode == "both" else [run.mode]
     specs = {}
     for mode in modes:
@@ -238,8 +239,11 @@ async def execute(
             (run.output / f"{mode}.model.json").write_text(
                 _dump(model_input(run.profile, spec), key), encoding="utf-8"
             )
+    label = CURRENT_SPEC_ID
+    if run.candidate:
+        label = json.loads((run.candidate / "manifest.json").read_bytes())["commit"]
     manifest = {
-        "baseline": CURRENT_SPEC_ID,
+        "baseline": label,
         "mock_policy_sha256": {
             file: hashlib.sha256(Path(__file__).with_name(file).read_bytes()).hexdigest()
             for file in ("variants.py", "transport.py")

@@ -1,0 +1,836 @@
+[
+  {
+    "path": "/api/v1/stocks/all",
+    "query": {
+      "market": "KOSPI",
+      "status": "ACTIVE",
+      "securityType": "STOCK",
+      "commonShare": "true"
+    },
+    "result": [
+      {
+        "symbol": "000660",
+        "name": "SK hynix",
+        "isinCode": "TEST000660",
+        "securityType": "STOCK",
+        "isCommonShare": true
+      },
+      {
+        "symbol": "005930",
+        "name": "Samsung Electronics",
+        "isinCode": "TEST005930",
+        "securityType": "STOCK",
+        "isCommonShare": true
+      }
+    ],
+    "state": "parameters",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/stocks/005930/investor-trading",
+    "result": {
+      "records": [
+        {
+          "date": "2026-09-15",
+          "updatedAt": "2026-09-15T15:30:00+09:00",
+          "foreigner": {
+            "buyVolume": "150",
+            "sellVolume": "130",
+            "netBuyVolume": "20"
+          },
+          "institution": {
+            "buyVolume": "60",
+            "sellVolume": "80",
+            "netBuyVolume": "-20"
+          }
+        }
+      ]
+    },
+    "state": "parameters",
+    "account": "1",
+    "query": {
+      "count": "1",
+      "until": "2026-09-15"
+    }
+  },
+  {
+    "path": "/api/v1/stocks/005930/program-trades",
+    "result": {
+      "records": [
+        {
+          "date": "2026-09-15",
+          "arbitrage": {
+            "buyVolume": "150",
+            "sellVolume": "130",
+            "netBuyVolume": "20"
+          },
+          "nonArbitrage": {
+            "buyVolume": "60",
+            "sellVolume": "80",
+            "netBuyVolume": "-20"
+          }
+        }
+      ]
+    },
+    "state": "parameters",
+    "account": "1",
+    "query": {
+      "count": "1",
+      "until": "2026-09-15"
+    }
+  },
+  {
+    "path": "/api/v1/stocks/005930/credit-trades",
+    "result": {
+      "records": [
+        {
+          "date": "2026-09-15",
+          "updatedAt": "2026-09-15T15:30:00+09:00",
+          "marginLoan": {
+            "newQuantity": "30",
+            "returnQuantity": "20",
+            "balanceQuantity": "640",
+            "balanceRate": "1.5",
+            "tradingRate": "1.2"
+          }
+        }
+      ]
+    },
+    "state": "parameters",
+    "account": "1",
+    "query": {
+      "count": "1",
+      "until": "2026-09-15"
+    }
+  },
+  {
+    "path": "/api/v1/stocks/005930/securities-lending",
+    "result": {
+      "records": [
+        {
+          "date": "2026-09-15",
+          "updatedAt": "2026-09-15T15:30:00+09:00",
+          "executionQuantity": "250",
+          "repaymentQuantity": "240",
+          "balanceQuantity": "1000",
+          "balanceAmount": "72000000"
+        }
+      ]
+    },
+    "state": "parameters",
+    "account": "1",
+    "query": {
+      "count": "1",
+      "until": "2026-09-15"
+    }
+  },
+  {
+    "path": "/api/v1/rankings",
+    "query": {
+      "type": "TOP_GAINERS",
+      "marketCountry": "KR",
+      "duration": "1d",
+      "excludeInvestmentCaution": "true",
+      "count": "1"
+    },
+    "result": {
+      "rankedAt": "2026-09-15T15:30:00+09:00",
+      "rankings": [
+        {
+          "rank": 1,
+          "symbol": "000660",
+          "currency": "KRW",
+          "price": {
+            "lastPrice": "185000",
+            "basePrice": "183000",
+            "changeRate": "1.09"
+          },
+          "tradingVolume": "10",
+          "tradingAmount": "1850000"
+        }
+      ]
+    },
+    "state": "parameters",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/market-indicators/KOSPI/candles",
+    "query": {
+      "interval": "1d",
+      "count": "1",
+      "before": "2026-09-15T15:30:00+09:00"
+    },
+    "result": {
+      "candles": [
+        {
+          "timestamp": "2026-09-15T15:30:00+09:00",
+          "openPrice": "2790",
+          "highPrice": "2820",
+          "lowPrice": "2780",
+          "closePrice": "2800",
+          "volume": "420000"
+        }
+      ]
+    },
+    "state": "parameters",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/market-indicators/KOSPI/investor-trading",
+    "query": {
+      "interval": "1d",
+      "count": "1",
+      "until": "2026-09-15"
+    },
+    "result": {
+      "records": []
+    },
+    "state": "parameters",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/trades",
+    "query": {
+      "symbol": "005930",
+      "count": "1"
+    },
+    "result": [
+      {
+        "price": "72000",
+        "volume": "3",
+        "timestamp": "2026-09-15T15:30:00+09:00",
+        "currency": "KRW"
+      }
+    ],
+    "state": "parameters",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/candles",
+    "query": {
+      "symbol": "005930",
+      "interval": "1d",
+      "count": "1",
+      "adjusted": "true"
+    },
+    "result": {
+      "candles": [
+        {
+          "timestamp": "2026-09-15T00:00:00+09:00",
+          "openPrice": "71000",
+          "highPrice": "73000",
+          "lowPrice": "70000",
+          "closePrice": "72000",
+          "volume": "1000",
+          "currency": "KRW"
+        }
+      ],
+      "nextBefore": "2026-09-14T00:00:00+09:00"
+    },
+    "state": "parameters",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/candles",
+    "query": {
+      "symbol": "005930",
+      "interval": "1d",
+      "count": "1",
+      "adjusted": "false"
+    },
+    "result": {
+      "candles": [
+        {
+          "timestamp": "2026-09-15T00:00:00+09:00",
+          "openPrice": "71000",
+          "highPrice": "73000",
+          "lowPrice": "70000",
+          "closePrice": "72000",
+          "volume": "1000",
+          "currency": "KRW"
+        }
+      ],
+      "nextBefore": "2026-09-14T00:00:00+09:00"
+    },
+    "state": "parameters",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/candles",
+    "query": {
+      "symbol": "005930",
+      "interval": "1d",
+      "count": "1",
+      "before": "2026-09-14T00:00:00+09:00",
+      "adjusted": "true"
+    },
+    "result": {
+      "candles": [
+        {
+          "timestamp": "2026-09-14T00:00:00+09:00",
+          "openPrice": "71000",
+          "highPrice": "73000",
+          "lowPrice": "70000",
+          "closePrice": "71000",
+          "volume": "1000",
+          "currency": "KRW"
+        }
+      ]
+    },
+    "state": "parameters",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/candles",
+    "query": {
+      "symbol": "005930",
+      "interval": "1d",
+      "count": "1",
+      "before": "2026-09-14T00:00:00+09:00",
+      "adjusted": "false"
+    },
+    "result": {
+      "candles": [
+        {
+          "timestamp": "2026-09-14T00:00:00+09:00",
+          "openPrice": "71000",
+          "highPrice": "73000",
+          "lowPrice": "70000",
+          "closePrice": "71000",
+          "volume": "1000",
+          "currency": "KRW"
+        }
+      ]
+    },
+    "state": "parameters",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/transactions",
+    "account": "1",
+    "query": {
+      "limit": "1",
+      "transactionTypes": "DEPOSIT"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "60000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "60000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-15",
+          "settled": true,
+          "transactionTime": "2026-09-15T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": true,
+      "nextCursor": "tx-page-2"
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/transactions",
+    "account": "1",
+    "query": {
+      "limit": "1",
+      "transactionTypes": "DEPOSIT,WITHDRAWAL"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "60000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "60000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-15",
+          "settled": true,
+          "transactionTime": "2026-09-15T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": true,
+      "nextCursor": "tx-page-2"
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/transactions",
+    "account": "1",
+    "query": {
+      "limit": "1",
+      "transactionTypes": "WITHDRAWAL,DEPOSIT"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "60000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "60000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-15",
+          "settled": true,
+          "transactionTime": "2026-09-15T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": true,
+      "nextCursor": "tx-page-2"
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/transactions",
+    "account": "1",
+    "query": {
+      "limit": "1",
+      "cursor": "tx-page-2",
+      "transactionTypes": "DEPOSIT"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "40000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "40000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-14",
+          "settled": true,
+          "transactionTime": "2026-09-14T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/transactions",
+    "account": "1",
+    "query": {
+      "limit": "1",
+      "cursor": "tx-page-2",
+      "transactionTypes": "DEPOSIT,WITHDRAWAL"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "40000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "40000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-14",
+          "settled": true,
+          "transactionTime": "2026-09-14T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/transactions",
+    "account": "1",
+    "query": {
+      "limit": "1",
+      "cursor": "tx-page-2",
+      "transactionTypes": "WITHDRAWAL,DEPOSIT"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "40000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "40000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-14",
+          "settled": true,
+          "transactionTime": "2026-09-14T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/exchange-rate",
+    "query": {
+      "baseCurrency": "USD",
+      "quoteCurrency": "KRW",
+      "dateTime": "2026-09-15T15:30:00+09:00"
+    },
+    "result": {
+      "baseCurrency": "USD",
+      "quoteCurrency": "KRW",
+      "rate": "1350",
+      "midRate": "1345",
+      "basisPoint": "5",
+      "rateChangeType": "UP",
+      "validFrom": "2026-09-15T15:30:00+09:00",
+      "validUntil": "2026-09-15T15:31:00+09:00"
+    },
+    "state": "parameters",
+    "account": "1"
+  },
+  {
+    "path": "/api/v1/transactions",
+    "account": "7",
+    "query": {
+      "limit": "1"
+    },
+    "result": {
+      "transactions": [
+        {
+          "transactionType": "DEPOSIT",
+          "marketCountry": "KR",
+          "currency": "KRW",
+          "symbol": null,
+          "assetClass": null,
+          "isinCode": null,
+          "quantity": null,
+          "filledPrice": null,
+          "amount": "85000",
+          "commission": "0",
+          "tax": "0",
+          "netAmount": "85000",
+          "exchangeRate": null,
+          "settlementDate": "2026-09-15",
+          "settled": true,
+          "transactionTime": "2026-09-15T09:00:00+09:00",
+          "isCancellation": false
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/conditional-orders",
+    "account": "7",
+    "query": {
+      "status": "OPEN",
+      "cursor": "cond-next",
+      "symbol": "005930",
+      "limit": "1"
+    },
+    "result": {
+      "conditionalOrders": [
+        {
+          "conditionalOrderId": "cond-7",
+          "type": "SINGLE",
+          "status": "WATCHING",
+          "symbol": "005930",
+          "market": "KR",
+          "quantity": "1",
+          "orderType": "MARKET",
+          "first": {
+            "type": "STOP",
+            "status": "WATCHING",
+            "orderSide": "SELL",
+            "triggerPrice": "68000"
+          },
+          "createdAt": "2026-09-15T15:30:00+09:00"
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/conditional-orders/cond-7",
+    "account": "7",
+    "result": {
+      "conditionalOrderId": "cond-7",
+      "type": "SINGLE",
+      "status": "WATCHING",
+      "symbol": "005930",
+      "market": "KR",
+      "quantity": "1",
+      "orderType": "MARKET",
+      "first": {
+        "type": "STOP",
+        "status": "WATCHING",
+        "orderSide": "SELL",
+        "triggerPrice": "68000"
+      },
+      "createdAt": "2026-09-15T15:30:00+09:00"
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/holdings",
+    "account": "7",
+    "result": {
+      "totalPurchaseAmount": {
+        "krw": "0"
+      },
+      "marketValue": {
+        "amount": {
+          "krw": "0"
+        },
+        "amountAfterCost": {
+          "krw": "0"
+        }
+      },
+      "profitLoss": {
+        "amount": {
+          "krw": "0"
+        },
+        "amountAfterCost": {
+          "krw": "0"
+        },
+        "rate": "0",
+        "rateAfterCost": "0"
+      },
+      "dailyProfitLoss": {
+        "amount": {
+          "krw": "0"
+        },
+        "rate": "0"
+      },
+      "items": []
+    },
+    "state": "parameters",
+    "query": {
+      "symbol": "005930"
+    }
+  },
+  {
+    "path": "/api/v1/orders/closed-7",
+    "account": "7",
+    "result": {
+      "orderId": "closed-7",
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "1",
+      "price": "72000",
+      "timeInForce": "DAY",
+      "status": "CANCELED",
+      "currency": "KRW",
+      "orderedAt": "2026-09-15T15:30:00+09:00",
+      "execution": {
+        "filledQuantity": "0",
+        "averageFilledPrice": null,
+        "filledAmount": null,
+        "commission": null,
+        "tax": null,
+        "filledAt": null,
+        "settlementDate": null
+      },
+      "canceledAt": "2026-09-15T15:31:00+09:00"
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/orders",
+    "result": {
+      "orders": [
+        {
+          "orderId": "closed-7",
+          "symbol": "005930",
+          "side": "BUY",
+          "orderType": "LIMIT",
+          "quantity": "1",
+          "price": "72000",
+          "timeInForce": "DAY",
+          "status": "CANCELED",
+          "currency": "KRW",
+          "orderedAt": "2026-09-15T15:30:00+09:00",
+          "execution": {
+            "filledQuantity": "0",
+            "averageFilledPrice": null,
+            "filledAmount": null,
+            "commission": null,
+            "tax": null,
+            "filledAt": null,
+            "settlementDate": null
+          },
+          "canceledAt": "2026-09-15T15:31:00+09:00"
+        }
+      ],
+      "hasNext": false,
+      "nextCursor": null
+    },
+    "state": "parameters",
+    "account": "7",
+    "query": {
+      "from": "2026-09-01",
+      "to": "2026-09-15",
+      "symbol": "005930",
+      "status": "CLOSED",
+      "cursor": "closed-next",
+      "limit": "1"
+    }
+  },
+  {
+    "path": "/api/v1/sellable-quantity",
+    "account": "7",
+    "query": {
+      "symbol": "000660"
+    },
+    "result": {
+      "sellableQuantity": "3"
+    },
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/commissions",
+    "account": "7",
+    "result": [
+      {
+        "marketCountry": "KR",
+        "commissionRate": "0.012"
+      }
+    ],
+    "state": "parameters"
+  },
+  {
+    "path": "/api/v1/orders",
+    "method": "POST",
+    "body": {
+      "symbol": "AAPL",
+      "side": "BUY",
+      "orderType": "MARKET",
+      "orderAmount": "25.50",
+      "clientOrderId": "client-7"
+    },
+    "result": {
+      "orderId": "amount-7"
+    },
+    "next_state": "amount-submitted",
+    "state": "parameters",
+    "account": "7"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders/open-7/modify",
+    "account": "7",
+    "body": {
+      "orderType": "LIMIT",
+      "quantity": "1",
+      "price": "71000"
+    },
+    "state": "parameters",
+    "next_state": "params-modify",
+    "result": {
+      "orderId": "open-7"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders/open-7/cancel",
+    "account": "7",
+    "state": "parameters",
+    "next_state": "params-cancel",
+    "result": {
+      "orderId": "open-7"
+    }
+  },
+  {
+    "path": "/api/v1/orders/open-7",
+    "account": "7",
+    "state": "parameters",
+    "result": {
+      "orderId": "open-7",
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "1",
+      "price": "72000",
+      "timeInForce": "DAY",
+      "status": "OPEN",
+      "currency": "KRW",
+      "orderedAt": "2026-09-15T15:30:00+09:00",
+      "execution": {
+        "filledQuantity": "0",
+        "averageFilledPrice": null,
+        "filledAmount": null,
+        "commission": null,
+        "tax": null,
+        "filledAt": null,
+        "settlementDate": null
+      }
+    }
+  },
+  {
+    "path": "/api/v1/orders",
+    "method": "POST",
+    "body": {
+      "symbol": "005930",
+      "side": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "1",
+      "price": "72000",
+      "timeInForce": "DAY"
+    },
+    "result": {
+      "orderId": "day-7"
+    },
+    "next_state": "day-submitted",
+    "state": "explicit_day",
+    "account": "7"
+  }
+]
