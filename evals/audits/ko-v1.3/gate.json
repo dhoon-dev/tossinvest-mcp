@@ -45,7 +45,7 @@
       "ko-v1.3/parameters.json": "0a169d586266fe6b1a511db6d66ad8832c851b4f32528fb1d8c5fcee278a5c1d"
     },
     "sha256": {
-      "uv.lock": "26458f6ee52020d8a6cabe6197e115b192e8434c2755ba3de873f7096608199a",
+      "uv.lock": "283b6e7d6eafde3255e832e83f21173e88c52458584e6ba92789be4b3fb2fc6c",
       "evals/datasets/ko-v1.3.jsonl": "945ebcd90df1869b977f1333369a06e7e21226d1153897c258403999f496d32b",
       "evals/datasets/ko-v1-checks.json": "f2eaa57c185dda4d76d042b7153d528880f7c9a7de9b2027de5b9043d2b29a69",
       "evals/datasets/ko-v1.1-checks.json": "cf1533e957ab01f4691f36d14c4e576a8e61a58b672afefd3487e433d52a42d5",
@@ -60,7 +60,7 @@
       "evals/snapshots/candidate-f9f96b5e94769b7e/manifest.json": "aaae3b7692aba7f91ceaea7eca8b936d981d364388688612c8f4d1c71229c159",
       "evals/snapshots/candidate-f9f96b5e94769b7e/read_only.json": "6b91757a8eadc5a14212afa5c08fdce5010c8a03addf8b614dd9a07b7e3d69d1",
       "evals/snapshots/candidate-2f556047f6b7ed28/live_orders.json": "c24d75f508a67977959ce0bfa534353945f666693fe8590a670bdc65d521724a",
-      "evals/snapshots/candidate-2f556047f6b7ed28/manifest.json": "de5b58872f68058e8b458d76059b041c1557b010406351b66dd80e7ac1a95d40",
+      "evals/snapshots/candidate-2f556047f6b7ed28/manifest.json": "49472737760406d7888f310cc6134f98a13846ce10fb7e740fb9edef8d19d930",
       "evals/snapshots/candidate-2f556047f6b7ed28/read_only.json": "e1e41199748cca1998c058f1913879ce00666f289001af4047912627f19302f2",
       "evals/__init__.py": "51fc2c6a964c26ec73cb625985859e49aac0c16b39a04cd9b64c908b27332a6a",
       "evals/__main__.py": "698670bd30f7eca1b73fa377c9e30c721e3f2ed87fefa76b223e1af96dcde691",

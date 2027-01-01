@@ -28,3 +28,12 @@ decisions. The three independent reviews found no cases to change.
 
 The user authorized the existing synthetic evaluation scope conditional on
 all three replays passing. No provider or live brokerage runs were used.
+
+## MCP 0.5.0 release verification
+
+Compared with `e478f75`, only the local package version changed in
+`uv.lock`. The active manifest records that version and the new lock
+digest. Both STDIO catalogs matched byte for byte. All 461 probes and
+1,008 offline plans passed again. Only the lock and active manifest
+digests changed in the three existing decisions. The approved scenarios,
+fixtures, scoring rules and scope are unchanged.
